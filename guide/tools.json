@@ -298,6 +298,97 @@
     ]
   },
   {
+    "id": "transcription",
+    "title": "Transcription and meeting notes",
+    "short": "Transcription",
+    "intro": "Turning interviews, meetings, press conferences, and footage into text. It's grunt work with a right answer, so check names, numbers, and quotes against the recording. The big difference between these tools is where the recording goes: some keep it on your device, and others upload it or send a bot into your calls, which matters when you're protecting a source. Descript and Riverside, under Creative software, also transcribe as part of editing.",
+    "items": [
+      {
+        "name": "MacWhisper",
+        "maker": "Jordi Bruin (Good Snooze)",
+        "url": "https://goodsnooze.gumroad.com/l/macwhisper",
+        "what": "A Mac app that transcribes audio and video on your own computer, using open speech models like OpenAI's Whisper and NVIDIA's Parakeet.",
+        "good_for": "Transcribing interviews, meetings, and footage without uploading them, which matters for sources and unpublished reporting; caption files (SRT and VTT) for video; speaker labels; dictation into any Mac app. You can also send files to cloud services when you want them.",
+        "new": "MacWhisper 14 (July) added a new transcript editor and faster performance; 14.1 added more cloud services.",
+        "price": "Free version for local transcription and caption export; Pro is a one-time purchase (also sold through the App Store). Mac only.",
+        "tags": [
+          "pick your model",
+          "on your computer",
+          "free"
+        ],
+        "sources": [
+          {
+            "title": "9to5Mac, July 2026",
+            "url": "https://9to5mac.com/2026/07/14/macwhisper-14-launches-with-a-new-transcript-editor-faster-performance-more/"
+          }
+        ]
+      },
+      {
+        "name": "Otter",
+        "maker": "Otter.ai",
+        "url": "https://otter.ai",
+        "what": "Live transcription and meeting notes, with an assistant that joins your Zoom, Teams, or Meet calls.",
+        "good_for": "Live transcripts of lectures, meetings, and press conferences; searchable notes and summaries; asking questions across many recordings at once.",
+        "new": "A voice-activated meeting agent that takes part in calls; an API and MCP connector so tools like Claude can use your meeting notes. Its assistant can join calls on its own, so check its settings before recording anyone.",
+        "price": "Free plan with monthly and per-meeting limits; Pro and Business plans.",
+        "tags": [
+          "agent",
+          "free"
+        ],
+        "sources": [
+          {
+            "title": "ITPro",
+            "url": "https://www.itpro.com/uk/technology/artificial-intelligence/otter-ai-wants-to-bring-agents-to-third-party-systems"
+          }
+        ]
+      },
+      {
+        "name": "Trint",
+        "maker": "Trint",
+        "url": "https://trint.com",
+        "what": "Transcription built for newsrooms.",
+        "good_for": "Interviews and live events for news: timecoded transcripts you can search, quote, and share with editors; a verification mode for checking quotes against the audio; turning transcripts into story drafts.",
+        "new": "Better accuracy across languages (spring); a Story Object Model, an open standard for passing stories between newsroom tools (IBC, September).",
+        "price": "Paid plans.",
+        "sources": [
+          {
+            "title": "Trint release notes, spring 2026",
+            "url": "https://info.trint.com/knowledge/release-update-spring-2026"
+          }
+        ]
+      },
+      {
+        "name": "Rev",
+        "maker": "Rev",
+        "url": "https://www.rev.com",
+        "what": "AI transcription, with paid human transcription when accuracy has to be near perfect.",
+        "good_for": "Choosing per file: fast, cheap AI transcripts for notes, or human-checked transcripts and captions for anything you'll publish or quote at length.",
+        "price": "Free tier with a small number of AI minutes; pay per minute (human transcription costs several times more than AI) or subscribe."
+      },
+      {
+        "name": "Built into your phone and calls",
+        "maker": "Apple; Google; Zoom, Microsoft, and Google Meet",
+        "what": "Transcription you may already have: Voice Memos and Notes on iPhone (including recorded phone calls, split by speaker), Google's Recorder app on Pixel phones, and transcripts in Zoom, Teams, and Meet.",
+        "good_for": "Quick interview and lecture transcripts without another account. Apple's and Google's phone apps transcribe on the device.",
+        "new": "iPhone call recording saves to Notes with a transcript split by speaker.",
+        "price": "Included with the phone or the meeting service.",
+        "tags": [
+          "free"
+        ],
+        "sources": [
+          {
+            "title": "MacRumors",
+            "url": "https://www.macrumors.com/how-to/ios-record-audio-transcribe-notes-app"
+          },
+          {
+            "title": "Engadget",
+            "url": "https://www.engadget.com/mobile/smartphones/how-to-record-a-phone-call-on-an-iphone-120058707.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "studios",
     "title": "Media studios",
     "short": "Studios",
@@ -581,7 +672,7 @@
     "id": "aggregators",
     "title": "Aggregators: many models in one place",
     "short": "Aggregators",
-    "intro": "Sites and apps that run models from many companies in one place. Good for comparing models on the same prompt, for reaching models that don't have their own app, and, with ComfyUI, LM Studio, Ollama, and MacWhisper, for running open models on your own computer.",
+    "intro": "Sites and apps that run models from many companies in one place. Good for comparing models on the same prompt, for reaching models that don't have their own app, and, with ComfyUI, LM Studio, and Ollama, for running open models on your own computer.",
     "items": [
       {
         "name": "Krea",
@@ -724,26 +815,6 @@
           "pick your model",
           "on your computer",
           "free"
-        ]
-      },
-      {
-        "name": "MacWhisper",
-        "maker": "Jordi Bruin (Good Snooze)",
-        "url": "https://goodsnooze.gumroad.com/l/macwhisper",
-        "what": "A Mac app that transcribes audio and video on your own computer, using open speech models like OpenAI's Whisper and NVIDIA's Parakeet.",
-        "good_for": "Transcribing interviews, meetings, and footage without uploading them, which matters for sources and unpublished reporting; caption files (SRT and VTT) for video; speaker labels; dictation into any Mac app. You can also send files to cloud services when you want them.",
-        "new": "MacWhisper 14 (July) added a new transcript editor and faster performance; 14.1 added more cloud services.",
-        "price": "Free version for local transcription and caption export; Pro is a one-time purchase (also sold through the App Store). Mac only.",
-        "tags": [
-          "pick your model",
-          "on your computer",
-          "free"
-        ],
-        "sources": [
-          {
-            "title": "9to5Mac, July 2026",
-            "url": "https://9to5mac.com/2026/07/14/macwhisper-14-launches-with-a-new-transcript-editor-faster-performance-more/"
-          }
         ]
       },
       {
