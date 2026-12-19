@@ -22,11 +22,19 @@ def e(x):
     return html.escape(str(x or ""), quote=True)
 
 
+# Links out to makers and sources open in a new tab; screen readers hear that.
+NEW_TAB = '<span class="sr"> (opens in a new tab)</span>'
+
+
+def ext(url, label):
+    return f'<a href="{e(url)}" target="_blank" rel="noopener">{label}{NEW_TAB}</a>'
+
+
 def srcs(item):
     s = item.get("sources") or []
     if not s:
         return ""
-    links = ", ".join(f'<a href="{e(x["url"])}">{e(x["title"])}</a>' for x in s)
+    links = ", ".join(ext(x["url"], e(x["title"])) for x in s)
     return f'<p class="src">Sources: {links}</p>'
 
 
@@ -64,7 +72,7 @@ def model(it):
 def entry(it, meta, body):
     name = e(it.get("name"))
     if it.get("url"):
-        name = f'<a href="{e(it["url"])}">{name}</a>'
+        name = ext(it["url"], name)
     text = " ".join(str(v) for k, v in it.items() if isinstance(v, str)).lower()
     if it.get("open") is True:
         text += " open weights"
@@ -134,6 +142,7 @@ main{padding-top:var(--sh,60px)}
 .foot{margin-top:72px;padding-top:20px;padding-bottom:48px;border-top:1px solid #111;font-size:14px;color:var(--muted)}
 .foot p{grid-column:1 / 9;margin:0 0 8px}
 [hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (max-width:760px){
   .grid{padding:0 20px}
   .hero h1,.hero .intro,.part > .p-intro,.how h2,.how .cols,.foot p{grid-column:1 / 13}
