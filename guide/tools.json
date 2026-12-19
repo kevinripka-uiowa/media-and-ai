@@ -309,7 +309,7 @@
         "url": "https://firefly.adobe.com",
         "what": "Adobe's browser studio for images, video, audio, and design, with Adobe's own models and partner models from Google, OpenAI, Kling, ByteDance, Runway, ElevenLabs, and others.",
         "good_for": "Mood boards and storyboards in Boards; a rough cut in the browser video editor, with titles, captions, and generated b-roll; quick fixes like Edit Text, Relight, and Retouch; comparing models side by side on the same prompt.",
-        "new": "The Firefly AI Assistant (April, beta), which plans multistep work and picks models; Quick Cut and audio enhancement in the video editor (September); at MAX in November, Firefly Design, Graph (node workflows), and Builder (prompt to website prototype).",
+        "new": "The Firefly AI Assistant (April, beta), which plans multistep work and picks models; Quick Cut and audio enhancement in the video editor (September); at MAX in November, Firefly Design, Graph (a node canvas, still in beta), and Builder (prompt to website prototype).",
         "price": "Free tier; paid plans from about $10 a month. Video, audio, and partner models use credits.",
         "sources": [
           {
@@ -322,7 +322,7 @@
           }
         ],
         "tags": [
-          "nodes",
+          "chat",
           "agent",
           "pick your model",
           "free"
