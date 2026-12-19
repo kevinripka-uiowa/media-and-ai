@@ -449,7 +449,7 @@
     "id": "aggregators",
     "title": "Aggregators: many models in one place",
     "short": "Aggregators",
-    "intro": "Sites that host models from many companies under one account. Good for comparing models on the same prompt, and for reaching models that don't have their own app.",
+    "intro": "Sites and apps that run models from many companies in one place. Good for comparing models on the same prompt, for reaching models that don't have their own app, and, with ComfyUI, for running open models on your own computer.",
     "items": [
       {
         "name": "Krea",
@@ -501,6 +501,25 @@
         "good_for": "Branching visual exploration: try one idea through several models and keep the paths visible. FAUNA, its agent, works on the canvas with you.",
         "new": "FAUNA (March); on-canvas edits.",
         "price": "Paid usage pools; see site."
+      },
+      {
+        "name": "ComfyUI",
+        "maker": "Comfy Org",
+        "url": "https://www.comfy.org",
+        "what": "A free, open-source node canvas for image, video, and audio models. It runs open models on your own computer, or hosted models through Comfy Cloud.",
+        "good_for": "Repeatable workflows you can see and share: generate, upscale, and restyle in one chain; run open models like FLUX Klein, Wan, and LTX with no per-image cost and no uploads leaving your machine; teaching how these models actually work, step by step. Most new open models work in it on release day.",
+        "new": "App Mode and App Builder (March) turn a node graph into a simple app anyone can use, and ComfyHub shares them; a redesigned Comfy Desktop (June) manages local and cloud setups; $30 million in funding (April), with more than 4 million users.",
+        "price": "Free and open source; local use needs a strong graphics card. Comfy Cloud is paid.",
+        "sources": [
+          {
+            "title": "GlobeNewswire, March 2026",
+            "url": "https://www.globenewswire.com/news-release/2026/03/10/3253141/0/en/ComfyUI-Launches-App-Mode-App-Builder-and-ComfyHub-Enabling-Anyone-to-Run-AI-Workflows-Without-Touching-a-Node-Graph.html"
+          },
+          {
+            "title": "Comfy blog, April 2026",
+            "url": "https://blog.comfy.org/p/comfyui-raises-30m-to-scale-open"
+          }
+        ]
       },
       {
         "name": "Leonardo.ai",
