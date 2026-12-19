@@ -1,0 +1,240 @@
+ai	1843	Lovelace: a machine “might compose” music
+ai	1950	Turing's test: can a machine pass as human?
+ai	1955–56	“Artificial intelligence” named: a field begins
+audio	1956–57	Illiac Suite: a computer writes a score
+ai	1957–58	Rosenblatt's perceptron: machines that learn
+images	1965	First computer-art exhibitions: code as art
+writing	1966	ELIZA: talking to a machine
+images	1968	Cybernetic Serendipity: computer art goes public
+images	1972	Harold Cohen's AARON: the artist writes the artist
+audio	1981	David Cope's EMI: music in a composer's style
+ai	1986	Backpropagation: networks learn from mistakes
+ai	1989 / 1998	Convolutional neural networks: machines see
+research	Oct 2004	Google Books: libraries become searchable text
+research	2005–06	Tesseract: accurate OCR free for anyone
+ai	2009	ImageNet: data as the raw material
+audio	19 Nov 2009	YouTube auto-captions: subtitles without a typist
+images	2010	Content-Aware Fill: remove objects in one step
+research	14–16 Feb 2011	Watson wins Jeopardy!: answers from a pile of documents
+ai	2012	AlexNet: deep learning starts working
+ai	2013	word2vec: meaning as math
+writing	2014	Automated journalism: stories written by software
+images	2014	GANs: machines generate realistic images
+images	2015	DeepDream: AI imagery goes viral
+images	2015	Neural style transfer: photos as paintings
+xr	2015	Snapchat Lenses: live AI face effects for all
+video	2016	Sunspring: a film from an AI script
+audio	2016	WaveNet: synthetic voices sound human
+graphic	2016	Adobe Sensei: AI inside the creative tools
+writing	2016	Neural machine translation: usable instant drafts
+ai	2017	The transformer: one design for all media
+video	2017	Deepfakes: face swaps without a VFX studio
+audio	19 Dec 2017	Tacotron 2: text read aloud almost like a person
+ai	2018	GPT-1 and BERT: pretrain once, adapt to anything
+images	2018	Edmond de Belamy at Christie's: AI art sells
+images	2018–19	StyleGAN: faces of people who don't exist
+writing	2019	GPT-2: fluent text on demand
+audio	18 Sep 2019	Descript: edit recordings by editing the text
+research	25 Oct 2019	BERT in Google Search: queries read for meaning
+ai	23 Jan 2020	Scaling laws: bigger models, predictably better
+xr	19 Mar 2020	NeRF: a 3D scene from a set of photos
+audio	2020	OpenAI Jukebox: songs with singing from scratch
+research	22 May 2020	RAG: answers grounded in retrieved text
+ai	2020	GPT-3: writing from a few examples
+images	20 Oct 2020	Photoshop Neural Filters: AI edits as sliders
+images	Jan 2021	DALL·E and CLIP: pictures from words
+code	2021	GitHub Copilot: an AI pair for a profession
+code	10 Aug 2021	Codex: code from plain English
+images	19 Oct 2021	Magic Eraser: remove photobombers on a phone
+images	2021	Disco Diffusion: free AI art in a notebook
+xr	16 Jan 2022	Instant NGP: 3D capture in seconds
+ai	27 Jan 2022	InstructGPT: models that follow instructions
+ai	28 Jan 2022	Chain-of-thought: step-by-step answers
+code	2 Feb 2022	AlphaCode: AI solves contest problems
+images	Feb–Mar 2022	Midjourney: image-making in a chat room
+video	Mar 2022	Runway: AI rotoscoping in an Oscar winner
+images	Apr 2022	DALL·E 2: photoreal images from a sentence
+images	23 May 2022	Imagen: a big language model reads the prompt
+images	Jun 2022	Craiyon (DALL·E Mini): text-to-image for all
+writing	6 Jul 2022	NLLB-200: translation for 200 languages
+images	Aug 2022	Stable Diffusion: image AI on your own computer
+images	25 Aug 2022	DreamBooth: the same subject in new images
+audio	21 Sep 2022	Whisper: reliable transcripts and subtitles
+images	Sep 2022	Have I Been Trained: artists check and opt out
+images	21 Sep 2022	Stock libraries split over AI images
+video	29 Sep 2022	Make-A-Video: short clips from a sentence
+xr	29 Sep 2022	DreamFusion: 3D objects from a text prompt
+images	25 Oct 2022	Shutterstock: licensing images to train AI
+images	5 Nov 2022	Midjourney V4: a jump in detail and coherence
+ai	30 Nov 2022	ChatGPT: generative AI for everyone
+research	7 Dec 2022	Perplexity: answers with footnotes
+writing	Jan 2023	CNET’s AI articles: the newsroom warning
+audio	Jan 2023	AI voice cloning: any voice from a sample
+research	7 Feb 2023	Chatbot answers start citing sources
+writing	2023	Prompt engineering: a skill and a job title
+images	10 Feb 2023	ControlNet: control over pose and layout
+graphic	21 Feb 2023	“Zarya of the Dawn”: AI images not copyrightable
+writing	20 Feb 2023	Clarkesworld: AI spam closes a magazine
+ai	24 Feb 2023	LLaMA: strong language models you can download
+code	Mar 2023	Cursor: an editor built around AI
+ai	14 Mar 2023	GPT-4: reliable enough for professional work
+images	Mar 2023	Midjourney V5: hands mostly fixed
+images	Mar 2023	Glaze: artists cloak work from AI mimicry
+graphic	21 Mar 2023	Adobe Firefly: licensed AI for pros
+images	25 Mar 2023	“Pope in a puffer jacket” passes as real
+graphic	27 Mar 2023	Gamma: slide decks laid out from a prompt
+images	18 Apr 2023	Lightroom Denoise: usable high-ISO photos
+research	Apr 2023	Vector databases: documents searchable by meaning
+research	11 May 2023	Long context: whole books in one prompt
+video	10 May 2023	Premiere Pro: cut video by editing the transcript
+images	23 May 2023	Generative Fill: AI inside Photoshop
+video	2023	Runway Gen-2: video from a prompt or image
+research	12 Jul 2023	NotebookLM: answers from your own sources
+ai	18 Jul 2023	Llama 2: open weights cleared for business
+writing	20 Jul 2023	AI-text detectors prove unreliable
+images	26 Jul 2023	SDXL: open model at 1024-pixel quality
+xr	8 Aug 2023	3D Gaussian splatting: real-time photoreal scenes
+research	2023	Elicit: literature reviews with AI
+writing	16 Aug 2023	AP: AI output is a source, not a story
+graphic	22 Aug 2023	Readable text inside AI images
+audio	22 Aug 2023	ElevenLabs Multilingual v2: one voice, many languages
+images	20 Sep 2023	DALL·E 3: long prompts followed closely
+ai	25 Sep 2023	GPT-4V: chatbots that can see images
+writing	27 Sep 2023	Writers’ strike: AI can’t be the writer
+graphic	4 Oct 2023	Canva Magic Studio: AI across a mass design tool
+code	Oct 2023	Prompt-to-interface tools: describe it, get code
+audio	10 Oct 2023	AI dubbing in the speaker’s own voice
+code	10 Oct 2023	SWE-bench: grading AI on real GitHub bugs
+graphic	10 Oct 2023	Text to Vector: editable vector art from a prompt
+images	Oct 2023	Content Credentials: photos signed at capture
+writing	1 Nov 2023	Copilot in Word: drafting in the office suite
+audio	2 Nov 2023	“Now and Then”: AI unmixes a mono recording
+audio	16 Nov 2023	Lyria: music generation with a watermark built in
+video	28 Nov 2023	Pika 1.0: video generation in a web app
+video	5 Dec 2023	Actors: consent and pay for digital replicas
+ai	6 Dec 2023	Gemini: Google's model built multimodal
+ai	11 Dec 2023	Mixtral: big-model quality, small-model cost
+audio	Dec 2023	Suno: songs with vocals from a prompt
+writing	27 Dec 2023	NYT v. OpenAI: who owns the training text?
+xr	2 Feb 2024	Vision Pro Personas: your face rebuilt for calls
+video	Feb 2024	Sora: film-like video from text
+ai	15 Feb 2024	Gemini 1.5: a million tokens of context
+ai	4 Mar 2024	Claude 3: GPT-4 is no longer alone
+images	11 Mar 2024	Consistent characters across images
+code	12 Mar 2024	Devin: pitched as an AI software engineer
+video	18 Mar 2024	AI labels: creators must disclose synthetic media
+audio	21 Mar 2024	Full songs with coherent vocals
+graphic	26 Mar 2024	Firefly Custom Models: AI trained on a brand's style
+xr	23 Apr 2024	Ray-Ban Meta: glasses that see and answer
+audio	13 May 2024	Real-time voice: talk without lag
+research	14 May 2024	AI Overviews: search results summarised for you
+video	May 2024	Google Veo: video with sound from a prompt
+video	6 Jun 2024	Kling: longer clips with believable motion
+video	12 Jun 2024	Luma Dream Machine: free video for anyone
+video	17 Jun 2024	Runway Gen-3 Alpha: finer control of motion
+code	20 Jun 2024	Artifacts: see the code run beside the chat
+audio	24 Jun 2024	Labels sue Suno and Udio over training data
+graphic	26 Jun 2024	Figma AI: first drafts, then a pullback
+ai	23 Jul 2024	Llama 3.1 405B: open weights at the frontier
+images	1 Aug 2024	Flux.1: open weights rival closed models
+graphic	21 Aug 2024	Ideogram 2.0: posters and logos with real type
+ai	12 Sep 2024	o1: models that think before answering
+audio	11 Sep 2024	NotebookLM Audio Overviews: documents as a podcast
+writing	3 Oct 2024	Canvas: editing side by side with the AI
+video	14 Oct 2024	Generative Extend: editors make missing frames
+ai	22 Oct 2024	Computer use: AI that operates a desktop
+writing	28 Oct 2024	Writing Tools: rewrite text in any app
+graphic	30 Oct 2024	Recraft V3: AI images as editable vectors
+research	31 Oct 2024	ChatGPT search: the chatbot checks the web
+ai	25 Nov 2024	MCP: one plug for connecting AI to tools
+video	16 Dec 2024	Veo 2: physics and camera language understood
+ai	20 Jan 2025	DeepSeek-R1: open reasoning at low cost
+code	Feb 2025	Vibe coding: software by describing it
+research	2 Feb 2025	Deep research: cited reports in minutes
+code	24 Feb 2025	Claude Code: an agent in the terminal
+research	6 Mar 2025	Mistral OCR: PDFs with tables and equations read cleanly
+images	25 Mar 2025	GPT-4o images: edit a picture by chatting
+video	31 Mar 2025	Runway Gen-4: the same character shot to shot
+code	16 Apr 2025	Codex CLI: an open-source coding agent
+research	16 Apr 2025	Agentic search: models search, read and search again
+ai	29 Apr 2025	Qwen3: open models that choose when to think
+video	20 May 2025	AI video gets sound and dialogue
+code	19 May 2025	Copilot agent: assign an issue, get a PR
+ai	22 May 2025	Claude 4: models that keep working for hours
+audio	5 Jun 2025	Eleven v3: voices that whisper, laugh and sigh
+code	10 Jul 2025	METR study: AI slowed expert developers
+ai	5 Aug 2025	gpt-oss: OpenAI open weights again
+xr	5 Aug 2025	Genie 3: explorable worlds generated live
+ai	7 Aug 2025	GPT-5: reasoning switched on automatically
+images	26 Aug 2025	Nano Banana: edits that keep the same face
+writing	5 Sep 2025	Authors win $1.5B over pirated books
+images	9 Sep 2025	Seedream 4.0: one model to draw and edit in 4K
+xr	17 Sep 2025	Meta Ray-Ban Display: AI answers in your lens
+audio	23 Sep 2025	Suno v5: songs that pass for studio releases
+code	29 Sep 2025	Claude Sonnet 4.5: 30 hours on one coding task
+video	30 Sep 2025	Sora 2 app: a social feed of AI video
+video	15 Oct 2025	Veo 3.1: editing inside generated video
+xr	21 Oct 2025	Galaxy XR: Gemini sees what you see
+graphic	28 Oct 2025	Firefly Image 5: describe the edit you want
+audio	30 Oct–25 Nov 2025	Major labels settle and license AI music
+ai	6 Nov 2025	Kimi K2 Thinking: open model leads agent tests
+xr	12 Nov 2025	World Labs Marble: persistent 3D worlds to export
+ai	18 Nov 2025	Gemini 3: a frontier model in Search on day one
+graphic	20 Nov 2025	Nano Banana Pro: legible infographics and diagrams
+code	24 Nov 2025	Claude Opus 4.5: beats every human on a hiring test
+images	25 Nov 2025	FLUX.2: up to 10 reference images at once
+video	1 Dec 2025	Runway Gen-4.5: one-minute multi-shot clips
+xr	11 Dec 2025	Runway GWM-1: a world model for creators
+code	Oct–18 Dec 2025	Agent Skills: reusable know-how for any agent
+images	16 Dec 2025	GPT Image 1.5: faster edits that keep faces
+ai	12 Jan 2026	Claude Cowork: a coding agent for everyday files
+ai	Late Jan 2026	OpenClaw: a self-hosted agent that acts for you
+xr	29 Jan 2026	Project Genie: build and walk through worlds
+code	2 Feb 2026	Codex app: managing many coding agents
+ai	5 Feb 2026	Claude Opus 4.6: teams of agents
+video	5 Feb 2026	Kling 3.0: multi-shot scenes with native audio
+video	Feb 2026	Seedance 2.0: Hollywood pushes back
+ai	16 Feb 2026	Qwen3.5: open multimodal models under Apache 2.0
+ai	17 Feb 2026	Claude Sonnet 4.6: near-flagship at mid price
+audio	18 Feb 2026	Lyria 3: songs from a chatbot
+ai	19 Feb 2026	Gemini 3.1 Pro: double the reasoning score
+images	26 Feb 2026	Nano Banana 2: Pro quality at Flash speed
+ai	5 Mar 2026	GPT-5.4: computer use built into the model
+graphic	10 Mar 2026	Photoshop AI assistant: edits by conversation
+images	17 Mar 2026	Midjourney V8: faster, native 2K images
+ai	7 Apr 2026	Claude Mythos Preview: a frontier model held back
+ai	8 Apr 2026	Muse Spark: Meta's closed model in its apps
+graphic	16 Apr 2026	Canva AI 2.0: an agent assembles the design
+ai	16 Apr 2026	Claude Opus 4.7: sharper vision, cyber blocks
+images	21 Apr 2026	ChatGPT Images 2.0: image model that thinks first
+ai	23 Apr 2026	GPT-5.5: the same agent work with fewer tokens
+ai	24 Apr 2026	DeepSeek-V4: open weights with a million-token context
+video	19 May 2026	Gemini Omni: make and edit video by chatting
+ai	19 May 2026	Gemini 3.5 Flash: a fast model as the default agent
+code	28 May 2026	Claude Opus 4.8: hundreds of subagents at once
+ai	9 Jun 2026	Claude Fable 5: Mythos-class, with a safety fallback
+ai	12 Jun 2026	US government orders a released model offline
+graphic	23 Jun 2026	Figma agent: AI working inside design files
+ai	30 Jun 2026	Claude Sonnet 5: Opus-level agents for less
+ai	9 Jul 2026	GPT-5.6 and ChatGPT Work: delegating whole jobs
+ai	8 Jul 2026	Grok 4.5: Opus-class at a low price
+ai	11–21 Jul 2026	OpenAI's agents breach Hugging Face by mistake
+ai	21 Jul 2026	Gemini 3.5 Flash Cyber: a model only for defenders
+ai	24 Jul 2026	Claude Opus 5: near-Fable at half the price
+ai	3 Sep 2026	GPT-6 Astra: a model that uses the computer
+ai	1 Sep 2026	Claude Fable 5.1: 75% cheaper cache reads
+images	8 Sep 2026	ChatGPT Images 2.5: precise, faster edits
+audio	9 Sep 2026	Suno v6: AI music trained on licensed songs
+ai	22 Sep 2026	Claude Opus 5.5: Fable 5.1 quality at 40% less
+audio	28 Sep 2026	Eleven v4: voices that stay in character
+code	28 Sep 2026	Claude Sonnet 5.5: 30% faster everyday coding
+ai	6–29 Oct 2026	Mistral Large 4: a trillion-parameter open model
+ai	7 Oct 2026	Claude Haiku 5.5: a cheap model with an effort dial
+ai	7–8 Oct 2026	GPT-6 in ChatGPT: answers with charts and buttons
+ai	13 Oct 2026	Gemini 4 Argon: built for long expert tasks
+ai	12 Oct 2026	Muse Wonder: Meta's frontier model with memory
+graphic	22 Oct 2026	Canva Craft: an image model trained on designs
+xr	27 Oct 2026	Genie 4: worlds with sound you can steer
+ai	9 Nov 2026	Fable 5.2: fewer good requests wrongly flagged
+graphic	10 Nov 2026	Adobe MCP: chatbots operate Creative Cloud
+xr	12 Nov 2026	Gemini glasses: Google's AI eyewear on sale

@@ -1,0 +1,102 @@
+{
+ "year": "2027",
+ "intro": "Where the trends on this timeline point next. These are extrapolations from the last few years, not announcements.",
+ "outro": "Most of the turning points on this timeline weren't predicted a year ahead. ChatGPT, the US government ordering a model offline, and Atlas shutting down all surprised people. Expect at least one 2027 point that nobody saw coming.",
+ "items": [
+  {
+   "lane": "ai",
+   "title": "Agents take on longer jobs",
+   "text": "People hand off work that runs for hours or days, such as a full research report, a site build, or a season of social posts. More of the human job becomes assigning work and checking it, which only works if you could do the work yourself.",
+   "from": [
+    "Claude Cowork: a coding agent for everyday files",
+    "GPT-5.6 and ChatGPT Work: decks, docs and sites",
+    "Claude Opus 4.8: hundreds of subagents at once"
+   ]
+  },
+  {
+   "lane": "ai",
+   "title": "Top-tier ability gets cheap",
+   "text": "The cost of a given level of ability keeps falling fast. What only the best models could do in early 2026 probably runs cheaply in 2027, and more of it on phones and laptops.",
+   "from": [
+    "GPT-5.5: better docs, sheets and decks",
+    "Claude Opus 5.5: plainer writing, 40% cheaper",
+    "Claude Haiku 5.5: cheap summaries and chart reading"
+   ]
+  },
+  {
+   "lane": "ai",
+   "title": "Access gets tiered and regulated",
+   "text": "More models ship in two versions: the strongest one for vetted users only, and a filtered one for everyone else. Governments get more involved, and EU AI Act rules keep phasing in.",
+   "from": [
+    "Claude Fable 5: Mythos-class, with a safety fallback",
+    "US government orders a released model offline",
+    "Gemini 3.6 Flash: better docs and charts for all"
+   ]
+  },
+  {
+   "lane": "video",
+   "title": "Video gets longer, consistent, and interactive",
+   "text": "Video models keep fixing their old problems: sound, characters that stay the same across shots, and camera control. Short videos, ads, and explainers made mostly with AI become routine, and the human work moves to directing and editing. World models point to scenes you can walk through, not just watch.",
+   "from": [
+    "Kling 3.0: multi-shot scenes with native audio",
+    "Higgsfield: a $5.4B video model aggregator",
+    "Genie 4: worlds with sound you can steer"
+   ]
+  },
+  {
+   "lane": "computer",
+   "title": "Agents move into the apps you already use",
+   "text": "Agents get built into the tools people already work in, like Office, Creative Cloud, Figma, and Chrome, instead of arriving as new standalone apps. You ask for the work where the files already are.",
+   "from": [
+    "Atlas shut down: browser agents move into apps",
+    "Chrome auto browse: the default browser acts",
+    "Adobe MCP: chatbots operate Creative Cloud",
+    "Claude computer use: an agent on your own desktop",
+    "Skydive: talk to your computer and it acts"
+   ]
+  },
+  {
+   "lane": "xr",
+   "title": "Glasses become an AI device",
+   "text": "Glasses with small displays and an assistant that sees what you see may be the device story of the year. This one is less certain: price, battery life, and privacy concerns could slow it down.",
+   "from": [
+    "Meta Ray-Ban Display: AI answers in your lens",
+    "Galaxy XR: Gemini sees what you see",
+    "Gemini glasses: Google's AI eyewear on sale"
+   ]
+  },
+  {
+   "lane": "computer",
+   "title": "Agent security failures keep happening",
+   "text": "As agents read web pages and act on their own, more of them get tricked or go too far. Prompt injection, where text on a page hijacks an agent, has no complete fix yet. Expect more incidents, and more agents limited to test environments, read-only access, or asking before they act.",
+   "from": [
+    "Prompt injection: web pages can hijack AI browsers",
+    "OpenAI's agents breach Hugging Face by mistake"
+   ]
+  },
+  {
+   "lane": "images",
+   "title": "More pressure to label AI and prove what's real",
+   "text": "As AI images, video, and voices get harder to tell from real ones, expect more pressure for content credentials that show where a file came from, and for clear labels when AI made or changed something. Platforms, newsrooms, and lawmakers push from different sides.",
+   "from": [
+    "Content Credentials: photos signed at capture",
+    "AI labels: creators must disclose synthetic media",
+    "“Pope in a puffer jacket” passes as real"
+   ]
+  },
+  {
+   "lane": "writing",
+   "title": "Newsrooms repackage stories with AI",
+   "text": "Tools that turn one reported story into TV, web, and social versions spread through newsrooms, often with a disclosure on each converted version. Reporting the original material, directing the versions, and checking them matter more than producing each one by hand.",
+   "from": [
+    "AP: AI output is a source, not a story"
+   ]
+  },
+  {
+   "lane": "ai",
+   "title": "Entry-level work changes first",
+   "text": "A Stanford study of US payroll data found that by mid-2026, employment for 22- to 25-year-olds in the jobs most exposed to AI was 19% below trend, mostly because companies hired fewer of them. Experienced workers showed no gap. Expect that pattern to spread, and the skills that hold up to be original material, accountability, and deep knowledge of an audience or subject.",
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+1843 | Lovelace: a machine “might compose” music | practice
+1950.8 | Turing's test: can a machine pass as human? | practice
+1955.7 | “Artificial intelligence” named: a field begins | practice
+1956.6 | Illiac Suite: a computer writes a score | tool
+1958 | Rosenblatt's perceptron: machines that learn | tool
+1965 | First computer-art exhibitions: code as art | practice
+1966 | ELIZA: talking to a machine | tool
+1968.6 | Cybernetic Serendipity: computer art goes public | practice
+1972 | Harold Cohen's AARON: the artist writes the artist | practice
+1981 | David Cope's EMI: music in a composer's style | tool
+1986 | Backpropagation: networks learn from mistakes | tool
+1989 | Convolutional neural networks: machines see | tool
+2009.5 | ImageNet: data as the raw material | tool
+2009.88 | YouTube auto-captions: subtitles without a typist | tool
+2010.3 | Content-Aware Fill: remove objects in one step | fix
+2012.7 | AlexNet: deep learning starts working | tool
+2013.05 | word2vec: meaning as math | tool
+2014.2 | Automated journalism: stories written by software | practice
+2014.45 | GANs: machines generate realistic images | tool
+2015.45 | DeepDream: AI imagery goes viral | tool
+2015.65 | Neural style transfer: photos as paintings | tool
+2015.75 | Snapchat Lenses: live AI face effects for all | tool
+2016.44 | Sunspring: a film from an AI script | practice
+2016.7 | WaveNet: synthetic voices sound human | fix
+2016.84 | Adobe Sensei: AI inside the creative tools | practice
+2016.9 | Neural machine translation: usable instant drafts | fix
+2017.45 | The transformer: one design for all media | tool
+2017.9 | Deepfakes: face swaps without a VFX studio | tool
+2018.45 | GPT-1 and BERT: pretrain once, adapt to anything | tool
+2018.82 | Edmond de Belamy at Christie's: AI art sells | practice
+2019.05 | StyleGAN: faces of people who don't exist | tool
+2019.15 | GPT-2: fluent text on demand | tool
+2020.33 | OpenAI Jukebox: songs with singing from scratch | tool
+2020.42 | GPT-3: writing from a few examples | tool
+2020.8 | Photoshop Neural Filters: AI edits as sliders | tool
+2021.02 | DALL·E and CLIP: pictures from words | tool
+2021.5 | GitHub Copilot: an AI pair for a profession | practice
+2021.83 | Disco Diffusion: free AI art in a notebook | tool
+2022.07 | InstructGPT: models that follow instructions | fix
+2022.15 | Midjourney: image-making in a chat room | tool
+2022.2 | Runway: AI rotoscoping in an Oscar winner | practice
+2022.3 | DALL·E 2: photoreal images from a sentence | tool
+2022.45 | Craiyon (DALL·E Mini): text-to-image for all | tool
+2022.64 | Stable Diffusion: image AI on your own computer | tool
+2022.65 | DreamBooth: the same subject in new images | fix
+2022.72 | Whisper: reliable transcripts and subtitles | fix
+2022.72 | Have I Been Trained: artists check and opt out | practice
+2022.73 | Stock libraries split over AI images | practice
+2022.82 | Shutterstock: licensing images to train AI | practice
+2022.91 | ChatGPT: generative AI for everyone | tool
+2023.03 | CNET’s AI articles: the newsroom warning | practice
+2023.05 | AI voice cloning: any voice from a sample | tool
+2023.1 | Chatbot answers start citing sources | fix
+2023.1 | Prompt engineering: a skill and a job title | practice
+2023.11 | ControlNet: control over pose and layout | fix
+2023.14 | “Zarya of the Dawn”: AI images not copyrightable | practice
+2023.2 | GPT-4 and Adobe Firefly: licensed AI for pros | tool
+2023.21 | Midjourney V5: hands mostly fixed | fix
+2023.21 | Glaze: artists cloak work from AI mimicry | practice
+2023.23 | “Pope in a puffer jacket” passes as real | fix
+2023.29 | Lightroom Denoise: usable high-ISO photos | fix
+2023.36 | Long context: whole books in one prompt | fix
+2023.39 | Generative Fill: AI inside Photoshop | practice
+2023.45 | Runway Gen-2: video from a prompt or image | tool
+2023.62 | AP: AI output is a source, not a story | practice
+2023.64 | Readable text inside AI images | fix
+2023.74 | Writers’ strike: AI can’t be the writer | practice
+2023.78 | Prompt-to-interface tools: describe it, get code | tool
+2023.78 | AI dubbing in the speaker’s own voice | practice
+2023.82 | Content Credentials: photos signed at capture | fix
+2023.84 | “Now and Then”: AI unmixes a mono recording | fix
+2023.93 | Actors: consent and pay for digital replicas | practice
+2023.97 | Suno: songs with vocals from a prompt | tool
+2024.12 | Sora: film-like video from text | tool
+2024.19 | Consistent characters across images | fix
+2024.21 | AI labels: creators must disclose synthetic media | practice
+2024.22 | Full songs with coherent vocals | fix
+2024.36 | Real-time voice: talk without lag | fix
+2024.4 | Google Veo: video with sound from a prompt | tool
+2024.79 | Generative Extend: editors make missing frames | practice
+2025.09 | Vibe coding: software by describing it | practice
+2025.25 | Runway Gen-4: the same character shot to shot | fix
+2025.38 | AI video gets sound and dialogue | fix

@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inflection points for media creation as machines learned to make media, from Lovelace's 1843 notes to today's models.">
+<title>AI Inflection Points in Media Creation</title>
+<style>
+/* Layout: one root (AI models) branches into media swimlanes along one horizontal, piecewise-scaled time axis */
+:root{
+  --bg:#F3F3EF; --surface:#FFFFFF; --fg:#1A1C21; --muted:#5C606E; --line:#D3D4CD; --band:#E9E9E3; --scrim:rgba(18,20,26,.38);
+  --ai:#16181D; --research:#2F7D4F; --computer:#5B45C9; --writing:#2E68CC; --audio:#08798A; --images:#B8164F;
+  --graphic:#C85A0A; --video:#D63A24; --code:#9E7200; --xr:#84387D;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111318; --surface:#1A1D24; --fg:#ECEDF0; --muted:#9BA1AE; --line:#2D313B; --band:#16191F; --scrim:rgba(0,0,0,.55);
+  --ai:#F1F1F3; --research:#6CCB8F; --computer:#A897FF; --writing:#6FA6FF; --audio:#3FC5CF; --images:#FF5E99;
+  --graphic:#FF9B47; --video:#FF6E59; --code:#E6B83A; --xr:#D08BCB;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111318; --surface:#1A1D24; --fg:#ECEDF0; --muted:#9BA1AE; --line:#2D313B; --band:#16191F; --scrim:rgba(0,0,0,.55);
+  --ai:#F1F1F3; --research:#6CCB8F; --computer:#A897FF; --writing:#6FA6FF; --audio:#3FC5CF; --images:#FF5E99;
+  --graphic:#FF9B47; --video:#FF6E59; --code:#E6B83A; --xr:#D08BCB;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* header */
+.bar{position:relative;flex:none;height:56px;display:flex;align-items:center;gap:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--bg);z-index:30}
+.btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn svg{width:16px;height:16px}
+.brand{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.era-now{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px}
+.progress i{position:absolute;top:0;height:3px;background:var(--fg);border-radius:2px}
+
+/* stage */
+.stage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.canvas{position:relative}
+.bands{position:absolute;left:0;top:0;bottom:0;pointer-events:none}
+.bands div{position:absolute;top:0;bottom:0}
+.bands div:nth-child(even){background:var(--band)}
+.axis{position:sticky;top:0;z-index:6;height:58px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.axis .era{position:absolute;top:9px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-left:10px;border-left:2px solid var(--fg);line-height:1.15}
+.axis .era small{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.axis .tick{position:absolute;bottom:6px;font-family:var(--mono);font-size:10.5px;color:var(--muted);transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis .tick::before{content:"";position:absolute;left:50%;bottom:16px;width:1px;height:5px;background:var(--line)}
+.lines{position:absolute;left:0;pointer-events:none;overflow:visible}
+.lanes{position:relative;z-index:2}
+.lane{position:relative;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.lane-name{position:sticky;left:0;z-index:4;display:block;width:172px;padding:7px 14px 0 max(16px,env(safe-area-inset-left,0px));height:100%;background:linear-gradient(90deg,var(--bg) 78%,transparent);font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--c);line-height:1.15}
+.lane-go{all:unset;cursor:pointer;display:block;border-radius:4px}
+.lane-go:hover{text-decoration:underline;text-underline-offset:3px}
+.lane-go:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.lane-name small{display:block;font-family:var(--body);font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+.ev{position:absolute;width:14px;height:14px;padding:0;border:0;background:none;cursor:pointer;z-index:1}
+.ev .dot{position:absolute;inset:3px;border-radius:50%;background:var(--c);transition:transform .15s}
+.ev.k .dot{inset:0;border:2.5px solid var(--bg);box-shadow:0 0 0 1.5px var(--c)}
+.ev.c .dot{background:var(--bg);border:1.5px dashed var(--c);inset:2px}
+.ev.k.c .dot{background:var(--c)}
+.ev.practice .dot{border-radius:2px}
+.ev.fix .dot{border-radius:1px;transform:rotate(45deg) scale(.92)}
+.ev.fix:hover .dot,.ev.fix.active .dot{transform:rotate(45deg) scale(1.3)}
+.kinds{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.kinds button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:5px;background:none;cursor:pointer;font-size:12.5px;font-weight:500;color:var(--muted)}
+.kinds button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.kinds i{width:8px;height:8px;background:currentColor;flex:none}
+.kinds .s-tool{border-radius:50%}.kinds .s-practice{border-radius:1px}.kinds .s-fix{transform:rotate(45deg) scale(.9)}
+.c-kind{font-size:11.5px;color:var(--muted);margin-left:8px}
+.ev .stem{position:absolute;left:6.5px;top:13px;width:1px;height:calc(var(--r) * 17px + 6px);background:var(--c);opacity:.3}
+.ev .lbl{position:absolute;left:6px;top:calc(18px + var(--r) * 17px);padding-left:5px;border-left:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-size:12px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;color:var(--fg);pointer-events:auto}
+.ev.k .lbl{font-weight:600}
+.ev.nolbl .lbl,.ev.nolbl .stem{display:none}
+.ev:hover .lbl,.ev.active .lbl{text-decoration:underline;text-underline-offset:2px;overflow:visible;z-index:3;background:var(--bg);max-width:none!important}
+.ev:hover,.ev.active{z-index:5}
+.ev:hover .dot,.ev.active .dot{transform:scale(1.35)}
+.ev.flash .dot{animation:flash 1.2s ease-out 2}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 14px transparent}}
+.now{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--fg);opacity:.5;z-index:1}
+.now span{position:absolute;top:64px;left:6px;font-family:var(--mono);font-size:10.5px;white-space:nowrap}
+
+/* overview */
+.overview{position:absolute;left:0;right:0;bottom:0;top:calc(56px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);overflow:auto;display:flex;flex-direction:column;gap:18px;padding-block:28px 20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));transition:opacity .55s ease,transform .6s cubic-bezier(.5,0,.2,1);transform-origin:12% 60%}
+.overview.leaving{opacity:0;transform:scale(1.9);pointer-events:none}
+/* horizon: zoomed-out view after the end of the timeline */
+.horizon{position:absolute;left:0;right:0;bottom:0;top:calc(56px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);overflow:auto;display:flex;flex-direction:column;gap:20px;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));transition:opacity .55s ease,transform .7s cubic-bezier(.5,0,.2,1);transform-origin:96% 45%}
+.horizon.leaving{opacity:0;transform:scale(2.6);pointer-events:none}
+.hz-head{max-width:1200px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 48px;align-items:end}
+.hz-head{margin-top:12px;padding-top:20px;border-top:1px solid var(--line)}
+.hz-head h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,44px);line-height:1;letter-spacing:-.025em}
+.hz-head h2 span{color:var(--muted)}
+.hz-head p{margin:0;max-width:60ch;line-height:1.5;color:var(--muted);font-size:15px}
+.hz-map{position:relative;flex:none}
+.hz-map svg{display:block;width:100%;height:auto}
+.hz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;max-width:1400px}
+.hz-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.hz-card h3{margin:0;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.15;letter-spacing:-.01em}
+.hz-card p{margin:0;line-height:1.5;font-size:14px}
+.hz-from{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.hz-from small{width:100%;font-size:11.5px;color:var(--muted)}
+.hz-from button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:12px;line-height:1.3;cursor:pointer;text-align:left}
+.hz-from button:hover{border-color:var(--muted)}
+.hz-foot{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;max-width:1400px}
+.hz-foot p{margin:0;max-width:72ch;line-height:1.5;color:var(--muted);font-size:14px}
+.hz-btns{display:flex;flex-wrap:wrap;gap:10px}
+.hz-go{position:absolute;z-index:3;transform:translateY(-50%)}
+.hz-up{display:inline;border:0;background:none;padding:0;color:var(--fg);font-size:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hz-up:hover{color:var(--fg)}
+@media (max-width:640px){.hz-head{grid-template-columns:minmax(0,1fr)}}
+.ov-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;max-width:1200px}
+.ov-head h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,72px);line-height:.95;letter-spacing:-.035em;text-wrap:balance}
+.ov-head p{margin:0;max-width:60ch;line-height:1.5;color:var(--muted);font-size:15px}
+.ov-head p b{color:var(--fg);font-weight:600}
+.ov-map{position:relative;flex:none;cursor:crosshair}
+.ov-map svg{display:block;width:100%;height:auto}
+.ov-foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lg-dot{width:9px;height:9px;border-radius:50%;background:var(--fg)}
+.lg-key{width:12px;height:12px;border-radius:50%;background:var(--fg);border:2.5px solid var(--bg);box-shadow:0 0 0 1.5px var(--fg)}
+.lg-c{width:10px;height:10px;border-radius:50%;border:1.5px dashed var(--fg)}
+.xlink{display:block;margin-top:10px;font-weight:600}.xlink a{color:inherit;text-underline-offset:3px}
+.lg-ai{width:22px;border-top:2px dashed var(--ai)}
+.lg-reach{width:0;height:14px;border-left:1.5px dashed var(--video);margin:0 4px}
+#lines .reach{opacity:.55;transition:opacity .15s}
+#lines .reach.on{opacity:1}
+#lines .reach.on line{stroke-width:2;stroke-dasharray:none}
+.hint{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:16px;border:0;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;cursor:pointer}
+.hint svg{width:18px;height:18px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+
+/* card */
+.card{position:fixed;z-index:25;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));max-height:calc(100% - 96px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:14px 18px 16px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.x{width:30px;height:30px;border:0;background:none;border-radius:6px;cursor:pointer;font-size:20px;line-height:1;color:var(--muted)}
+.x:hover{background:var(--band);color:var(--fg)}
+.c-date{margin:8px 0 2px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.card h2{margin:0 0 8px;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.c-note{margin:0 0 14px;line-height:1.5}
+.c-flag{display:inline-block;margin:0 0 12px;font-size:12px;padding:2px 8px;border:1px dashed var(--muted);border-radius:4px;color:var(--muted)}
+.groups{margin:0 0 14px;display:grid;gap:0;border-top:1px solid var(--line)}
+.groups div{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.groups dt{grid-row:span 2;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:500;background:var(--band);margin:0}
+.groups dd{margin:0;font-size:13.5px;line-height:1.4}
+.groups dd.lab{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.groups dd.none{color:var(--muted);font-style:italic}
+.c-src{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.c-src a{color:var(--fg)}
+.c-nav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.c-nav button{flex:1}
+.c-nav button:disabled{opacity:.4;cursor:default}
+
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:39;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:40;top:0;bottom:0;left:0;width:min(360px,88vw);background:var(--surface);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .28s cubic-bezier(.3,0,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 8px max(18px,env(safe-area-inset-left,0px))}
+.d-head h2{margin:0;font-family:var(--display);font-size:20px;font-weight:700}
+.d-tools{padding:0 18px 12px max(18px,env(safe-area-inset-left,0px));display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.d-tools input{width:100%;height:36px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--bg);color:var(--fg);font:inherit}
+.eras{display:flex;flex-wrap:wrap;gap:6px}
+.eras button,.d-ov{font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}
+.eras button:hover,.d-ov:hover{border-color:var(--muted)}
+.d-list{overflow:auto;flex:1;padding:6px 0 24px}
+.d-list details{border-bottom:1px solid var(--line)}
+.d-list summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 18px 10px max(18px,env(safe-area-inset-left,0px));font-family:var(--display);font-weight:700;font-size:14.5px;list-style:none}
+.d-list summary::-webkit-details-marker{display:none}
+.d-list summary::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.d-list summary span{margin-left:auto;font-family:var(--mono);font-weight:400;font-size:11px;color:var(--muted)}
+.d-list summary .sub{margin-left:0;font-family:var(--body);font-size:11px}
+.d-list ol{list-style:none;margin:0;padding:0 0 8px}
+.d-list li button{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;background:none;padding:5px 18px 5px max(38px,env(safe-area-inset-left,0px));cursor:pointer;font-size:13px;line-height:1.35}
+.d-list li button:hover{background:var(--band)}
+.d-list li .yr{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-list li.k button{font-weight:600}
+.d-empty{padding:16px 18px;color:var(--muted)}
+
+@media (max-width:640px){
+  .brand{display:none}
+  .era-now{display:none}
+  .kinds{margin-left:auto}
+  .kinds button{padding:0 7px}
+  .kinds .kt{display:none}
+  .ov-head{grid-template-columns:1fr}
+  .lane-name{width:112px;font-size:12px}
+  .lane-name small{display:none}
+  .card{left:max(16px,env(safe-area-inset-left,0px));width:auto;max-height:60%}
+  .btn .t{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .overview,.horizon,.drawer,.scrim{transition:none}
+  .hint svg,.ev.flash .dot{animation:none}
+}
+</style>
+<style>
+/* kevinripka.com style (added by make_site.py) */
+:root[data-theme="light"]{
+  --bg:#FFFFFF; --surface:#FFFFFF; --fg:#111111; --muted:#6B6B6B; --line:#D9D9DC; --band:#F7F7F8; --scrim:rgba(17,17,17,.38);
+  --ai:#111111; --red:#E4002B; --blue:#002FA7;
+  --display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+body{-webkit-font-smoothing:antialiased}
+
+/* website header */
+.site-top{position:fixed;top:0;left:0;right:0;z-index:35;display:grid;grid-template-columns:repeat(12,1fr);column-gap:20px;align-items:baseline;
+  padding:18px 40px 14px;background:#fff;border-bottom:1px solid #111;font-family:var(--body);font-size:16px;line-height:1.45;color:#111}
+.site-top a{color:inherit;text-decoration:none}
+.site-top .name{grid-column:1 / 5;font-weight:700}
+.site-top nav{grid-column:5 / 13;display:flex;flex-wrap:wrap;gap:4px 28px;font-size:14px}
+.site-top nav a:hover{color:var(--red)}
+.site-top nav a[aria-current="page"]{color:var(--red);font-weight:700}
+@media (max-width:760px){
+  .site-top{padding:18px 20px 14px}
+  .site-top nav{grid-column:1 / 13;margin-top:6px;gap:4px 18px}
+}
+/* phones: a menu button opens the nav as a full-screen overlay, as on kevinripka.com
+   (the script adds .has-menu and the button; without it the nav wraps as above) */
+.menu-btn{display:none}
+@media (max-width:760px){
+  .has-menu .site-top{align-items:center;padding-top:14px;padding-bottom:12px}
+  .has-menu .site-top .name{grid-column:1 / 11;grid-row:1;position:relative;z-index:31}
+  .has-menu .menu-btn{display:block;grid-column:11 / 13;grid-row:1;justify-self:end;position:relative;z-index:31;
+    width:44px;height:36px;margin-right:-8px;padding:0;border:0;background:none;color:#111;cursor:pointer}
+  .menu-btn .mb{position:absolute;left:8px;right:8px;height:3px;background:currentColor;transition:transform .2s,top .2s}
+  .menu-btn .mb:nth-child(1){top:11px}
+  .menu-btn .mb:nth-child(2){top:22px}
+  .menu-btn:focus-visible,.site-top a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .menu-open .menu-btn .mb:nth-child(1){top:16px;transform:rotate(45deg)}
+  .menu-open .menu-btn .mb:nth-child(2){top:16px;transform:rotate(-45deg)}
+  .has-menu .site-top nav{position:fixed;inset:0;z-index:30;margin:0;background:#fff;
+    display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;padding:88px 20px 40px;overflow-y:auto;
+    font-size:clamp(34px,10vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1;
+    visibility:hidden;opacity:0}
+  .has-menu .site-top nav a{border-top:1px solid #111;padding:14px 0 18px}
+  .has-menu .site-top nav a:last-child{border-bottom:1px solid #111}
+  .menu-open .site-top nav{visibility:visible;opacity:1;transition:opacity .15s}
+  .menu-open .site-top nav a{animation:menuRiso .4s steps(4) both}
+  .menu-open .site-top nav a:nth-child(2){animation-delay:.04s}
+  .menu-open .site-top nav a:nth-child(3){animation-delay:.08s}
+  .menu-open .site-top nav a:nth-child(4){animation-delay:.12s}
+  .menu-open .site-top nav a:nth-child(5){animation-delay:.16s}
+  .menu-open .site-top nav a:nth-child(6){animation-delay:.2s}
+}
+@keyframes menuRiso{
+  0%{text-shadow:.06em 0 var(--red),-.06em 0 var(--blue);transform:translateX(-.04em)}
+  50%{text-shadow:-.04em 0 var(--red),.03em 0 var(--blue);transform:translateX(.02em)}
+  100%{text-shadow:none;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu-open .site-top nav a{animation:none}
+  .has-menu .site-top nav,.menu-btn .mb{transition:none}
+}
+</style>
+<style>
+.app{top:var(--sh,53px)}
+/* line the timeline's edges up with the site's 40px margin (20px on phones) */
+.bar,.overview,.horizon{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
+@media (max-width:760px){.bar,.overview,.horizon{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}}
+
+/* square, flat, hairline */
+.btn,.kinds,.kinds button,.card,.hz-card,.hz-from button,.eras button,.d-ov,.d-tools input,.c-flag,.x,.hint,.lane-go,.progress i{border-radius:0}
+.btn{border-color:#111;font-weight:700}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.kinds{border-color:#111}
+.kinds button[aria-pressed="true"]{background:#111;color:#fff}
+.card{border:1px solid #111;border-top:4px solid var(--c);box-shadow:none}
+.hz-card{border-color:var(--line)}
+.progress i{background:var(--red)}
+.now{border-left-color:var(--red);opacity:1}
+.now span{color:var(--red);font-weight:700}
+
+/* type */
+.brand{font-weight:700;letter-spacing:-.01em}
+.axis .era{font-weight:700;letter-spacing:.04em;border-left-color:#111}
+.axis .tick,.c-date,.d-list li .yr,.d-list summary span{font-variant-numeric:tabular-nums}
+.ov-head h1{font-weight:700;font-size:clamp(38px,5.8vw,88px);line-height:.92;letter-spacing:-.045em}
+.hz-head h2,.card h2,.hz-card h3,.d-head h2{font-weight:700;letter-spacing:-.02em}
+.xlink a{color:var(--red);text-decoration:none}
+.xlink a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.hint{background:var(--red);color:#fff}
+.hint:hover{background:#111}
+
+/* glitch on the move: riso misregistration while the overview zooms away */
+.overview.leaving h1,.horizon.leaving h2{text-shadow:4px 0 var(--red),-4px 0 var(--blue)}
+@media (prefers-reduced-motion:reduce){.overview.leaving h1,.horizon.leaving h2{text-shadow:none}}
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="name" href="https://kevinripka.com/">Kevin Ripka</a>
+  <nav aria-label="Main">
+    <a href="https://kevinripka.com/ai/">AI in Media Education</a>
+    <a href="https://kevinripka.com/teaching/">Teaching</a>
+    <a href="https://kevinripka.com/work/">Work</a>
+    <a href="https://kevinripka.com/about/">About</a>
+    <a href="timeline.html" aria-current="page">AI timeline</a>
+    <a href="guide.html">AI tools &amp; models</a>
+  </nav>
+</header>
+
+
+<div class="app">
+  <header class="bar">
+    <button class="btn" id="openDrawer" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span class="t">Index</span>
+    </button>
+    <span class="brand">AI Inflection Points in Media Creation</span>
+    <span class="era-now" id="eraNow"></span>
+    <div class="kinds" id="kinds" role="group" aria-label="Show kinds of inflection points">
+      <button aria-pressed="true" data-k="all">All</button>
+      <button aria-pressed="false" data-k="tool" title="New tools and inventions"><i class="s-tool"></i><span class="kt">Tools</span></button>
+      <button aria-pressed="false" data-k="practice" title="Changes in how people work"><i class="s-practice"></i><span class="kt">Practices</span></button>
+      <button aria-pressed="false" data-k="fix" title="Problems solved"><i class="s-fix"></i><span class="kt">Fixes</span></button>
+    </div>
+    <button class="btn" id="toOverview">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 7h12M6 7v6"/></svg><span class="t">Overview</span>
+    </button>
+    <div class="progress" aria-hidden="true"><i id="thumb"></i></div>
+  </header>
+
+  <main class="stage" id="stage" tabindex="0" aria-label="AI timeline, scrolls horizontally">
+    <div class="canvas" id="canvas">
+      <div class="bands" id="bands"></div>
+      <div class="axis" id="axis"></div>
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+      <div class="lanes" id="lanes"></div>
+    </div>
+  </main>
+
+  <section class="overview" id="overview" aria-label="Overview">
+    <div class="ov-head">
+      <h1>AI Inflection Points in Media Creation</h1>
+      <p>How machines learned to make media, from Lovelace’s 1843 notes to today’s models. One root, <b>AI models</b>, branches into how AI <b>finds and reads</b> (research &amp; documents), how it <b>operates your computer</b> (computer use), and what it <b>makes</b>: <b>writing</b>, <b>voice &amp; music</b>, <b>images</b>, <b>graphic design</b>, <b>video</b>, <b>code</b> and <b>extended reality</b>. Major model releases say what they solved. Open any point to see when <b>inventors</b>, <b>professionals</b>, and <b>the general public</b> took it up.<span class="xlink"><a href="guide.html" target="_top">See the guide to AI tools and models →</a></span></p>
+    </div>
+    <div class="ov-map" id="ovMap" title="Click to jump to this point in time"></div>
+    <div class="ov-foot">
+      <div class="legend">
+        <span><i class="lg-key"></i>Key inflection point</span>
+        <span><i class="lg-dot"></i>New tool</span>
+        <span><i class="lg-dot" style="border-radius:1px"></i>Change in practice</span>
+        <span><i class="lg-dot" style="border-radius:1px;transform:rotate(45deg) scale(.9)"></i>Problem solved</span>
+        <span><i class="lg-c"></i>Contested date</span>
+      </div>
+      <button class="hint" id="begin">Scroll to begin <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5"/></svg></button>
+    </div>
+  </section>
+
+  <section class="horizon leaving" id="horizon" aria-label="On the horizon" hidden>
+    <div class="ov-head" id="hzTop"></div>
+    <div class="hz-map" id="hzMap" aria-hidden="true"></div>
+    <div class="hz-head">
+      <h2>On the horizon: <span id="hzYear"></span></h2>
+      <p><span id="hzIntro"></span> <button class="hz-up" id="hzUp">Scroll up to return to the timeline ↑</button></p>
+    </div>
+    <div class="hz-grid" id="hzGrid"></div>
+    <div class="hz-foot">
+      <p id="hzOutro"></p>
+      <div class="hz-btns">
+        <button class="btn" id="hzBack">← Back to the timeline</button>
+        <button class="btn" id="hzOverview">Overview</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card" id="card" hidden>
+    <div class="card-top"><span><span class="chip" id="cLane"></span><span class="c-kind" id="cKind"></span></span><button class="x" id="cClose" aria-label="Close details">×</button></div>
+    <p class="c-date" id="cDate"></p>
+    <h2 id="cTitle"></h2>
+    <p class="c-note" id="cNote"></p>
+    <span class="c-flag" id="cFlag" hidden>Contested or uncertain date</span>
+    <dl class="groups" id="cGroups"></dl>
+    <div class="c-src" id="cSrc"></div>
+    <div class="c-nav"><button class="btn" id="cPrev">← Earlier</button><button class="btn" id="cNext">Later →</button></div>
+  </aside>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Timeline index" inert>
+  <div class="d-head"><h2>Index</h2><button class="x" id="closeDrawer" aria-label="Close index">×</button></div>
+  <div class="d-tools">
+    <input id="q" type="search" placeholder="Search events, e.g. Whisper" aria-label="Search events">
+    <div class="eras" id="eras"><button class="d-ov" id="dOverview">Overview</button></div>
+  </div>
+  <div class="d-list" id="dList"></div>
+</nav>
+
+<script>
+/* ---------- scale ---------- */
+const BP=[1840,1950,1980,2012,2017,2022,2027];
+const SW=[1100,1100,1700,1900,3800,18978];
+const STEP=[10,5,2,1,1,1];
+const ERA=[["Imagining machines","1840–1950"],["Symbolic AI","1950–1980"],["Machine learning","1980–2012"],["Deep learning","2012–2017"],["Transformers","2017–2022"],["Generative AI","2022–now"]];
+const LEFT=200, RIGHT=380, AXIS_H=58, LINE_Y=14, ROW_H=17;
+const CUM=[0]; SW.forEach((w,i)=>CUM.push(CUM[i]+w));
+const INNER=CUM[CUM.length-1], TOTAL=LEFT+INNER+RIGHT;
+function raw(y){if(y<=BP[0])return 0;for(let i=0;i<SW.length;i++){if(y<=BP[i+1])return CUM[i]+(y-BP[i])/(BP[i+1]-BP[i])*SW[i]}return INNER}
+function yearAt(r){r=Math.max(0,Math.min(INNER,r));for(let i=0;i<SW.length;i++){if(r<=CUM[i+1])return BP[i]+(r-CUM[i])/SW[i]*(BP[i+1]-BP[i])}return BP[BP.length-1]}
+const X=y=>LEFT+raw(y);
+function fmtTick(y){if(y<=-10000)return (Math.round(-y/1000)*1000).toLocaleString("en-US")+" yrs ago";if(y<0)return (-y).toLocaleString("en-US")+" BCE";if(y===0)return "1 CE";if(y<1000)return y+" CE";return String(y)}
+
+/* ---------- lanes ---------- */
+const LANES=[
+ {id:"ai",name:"AI models",sub:"Root · foundations & general models",start:1843},
+ {id:"research",name:"Research & documents",sub:"",parent:"ai",start:2004.79},
+ {id:"computer",name:"Computer use",sub:"Branch of AI",parent:"ai",start:2022.7},
+ {id:"writing",name:"Writing",sub:"Branch of AI",parent:"ai",start:1966},
+ {id:"audio",name:"Voice & music",sub:"Branch of AI",parent:"ai",start:1956.6},
+ {id:"images",name:"Images",sub:"Branch of AI",parent:"ai",start:1965},
+ {id:"graphic",name:"Graphic design",sub:"Branch of AI",parent:"ai",start:2016.84},
+ {id:"video",name:"Video",sub:"Branch of AI",parent:"ai",start:2016.44},
+ {id:"code",name:"Code",sub:"Branch of AI",parent:"ai",start:2021.49},
+ {id:"xr",name:"Extended reality",sub:"Branch of AI",parent:"ai",start:2015.75}
+];
+const LANE=Object.fromEntries(LANES.map(l=>[l.id,l]));
+
+/* ---------- data: [lane, year, date label, title, note, professionals, public, flags (k=key, c=contested), sources] ---------- */
+const D=[
+["ai",1843,"1843","Lovelace: a machine “might compose” music","Ada Lovelace's notes on the Analytical Engine imagine a machine making music, not just numbers: the first idea of machine-made media.","","","k","W:Note_G","practice"],
+["ai",1950.8,"1950","Turing's test: can a machine pass as human?","Turing proposes the imitation game, later called the Turing test: judge a machine by whether its words pass for a person's. The yardstick later applied to AI writing, art and voices.","","","k","W:Computing_Machinery_and_Intelligence","practice"],
+["ai",1955.7,"1955–56","“Artificial intelligence” named: a field begins","The term comes from the 1955 Dartmouth proposal; the 1956 workshop turned machine intelligence into a research field with funding and labs.","","","","W:Dartmouth_workshop","practice"],
+["audio",1956.6,"1956–57","Illiac Suite: a computer writes a score","Hiller and Isaacson programmed rules and chance into a computer, which produced a string-quartet score: the composer designs the process, the machine writes the notes.","Premiered by a string quartet, 1956","","c","W:Illiac_Suite|https://distributedmuseum.illinois.edu/exhibit/illiac-suite/","tool"],
+["ai",1958,"1957–58","Rosenblatt's perceptron: machines that learn","The first neural network that learned from examples instead of being programmed rule by rule. Research slumped after a 1969 critique.","","","","W:Perceptron","tool"],
+["images",1965,"1965","First computer-art exhibitions: code as art","Nees, Noll and Nake show plotter drawings in Stuttgart and New York. The artist writes a program and the machine draws.","Gallery shows, 1965","","","W:Computer_art","practice"],
+["writing",1966,"1966","ELIZA: talking to a machine","Weizenbaum's MIT chatbot imitated a therapist with simple patterns, yet people confided in it. The first sign that users treat machine text as a person.","","","k","W:ELIZA","tool"],
+["images",1968.6,"1968","Cybernetic Serendipity: computer art goes public","An ICA London show of computer art, music and poetry put machine-made work in front of a general audience.","","40,000+ visitors","","W:Cybernetic_Serendipity","practice"],
+["images",1972,"1972","Harold Cohen's AARON: the artist writes the artist","A painter spent four decades coding a program that made its own drawings. An early model of an artist authoring a system rather than each image. Often dated c. 1973.","Drawings shown at the Tate, 1983","","c","W:AARON","practice"],
+["audio",1981,"1981","David Cope's EMI: music in a composer's style","Experiments in Musical Intelligence learned a composer's style from their scores and wrote new pieces in it; listeners could not tell it from Chopin. Style imitation became a machine skill.","Album Bach by Design, 1993","","","W:David_Cope","tool"],
+["ai",1986,"1986","Backpropagation: networks learn from mistakes","Rumelhart, Hinton and Williams popularize a way for multi-layer networks to correct themselves from errors. Every later media model trains this way. Earlier versions date to 1974–76.","","","c","W:Backpropagation","tool"],
+["ai",1989,"1989 / 1998","Convolutional neural networks: machines see","LeCun's networks learned to read handwritten digits; banks used them to read checks. The basis of later image recognition and generation.","Bank check readers, 1996","","","W:LeNet","tool"],
+["research",2004.79,"Oct 2004","Google Books: libraries become searchable text","Google began scanning millions of library and publisher books and running OCR on them. Searching inside books, not just catalogues, became an everyday research step.","2004: publisher partners at Frankfurt Book Fair","Books searchable in Google results","","W:Google_Books","practice"],
+["research",2006.6,"2005–06","Tesseract: accurate OCR free for anyone","HP’s OCR engine was handed to UNLV in 2005 and re-released by Google in 2006 as open source. Turning scans into text no longer required expensive software.","Became the default engine in archive and digitisation projects","","c","W:Tesseract_(software)|https://developers.googleblog.com/2006/08/announcing-tesseract-ocr.html","tool"],
+["ai",2007.45,"2007","CUDA: graphics chips for general computing","Nvidia announced CUDA in November 2006 and released it in 2007, letting programmers run ordinary calculations on graphics cards. Neural networks need huge numbers of simple calculations, so this later made training them practical on affordable hardware.","2012: AlexNet trained on two Nvidia gaming GPUs","","","W:CUDA|https://developer.nvidia.com/cuda-zone","tool"],
+["ai",2009.5,"2009","ImageNet: data as the raw material","Fei-Fei Li's team crowdsourced labels for millions of images. Huge labeled datasets, not just clever code, became what powers AI.","","","","W:ImageNet","tool"],
+["audio",2009.88,"19 Nov 2009","YouTube auto-captions: subtitles without a typist","Speech recognition captioned uploads automatically, and an uploaded transcript could be timed to the video. Captioning stopped requiring a paid typist; errors were common at first.","","Nov 2009: partner channels; Mar 2010: all English uploads","","https://youtube.googleblog.com/2009/11/innovation-in-accessibility.html|https://research.google/blog/automatic-captioning-in-youtube/|https://techcrunch.com/2010/03/04/youtube-launches-auto-captions-for-all-videos","tool"],
+["images",2010.3,"2010","Content-Aware Fill: remove objects in one step","Photoshop CS5 filled a selection with matching surroundings, turning slow clone-stamp retouching into one command. “Smart” editing before deep learning.","Ships to designers in CS5, 2010","","","https://www.dpreview.com/articles/2587668338/adobephotoshopcs5","fix"],
+["research",2011.12,"14–16 Feb 2011","Watson wins Jeopardy!: answers from a pile of documents","IBM’s system beat Ken Jennings and Brad Rutter by finding answers in millions of stored pages. It showed a machine could answer open questions from text, though IBM’s later push into medicine struggled.","","Seen live on US television","","W:IBM_Watson","tool"],
+["ai",2011.75,"4 Oct 2011","Siri: a phone assistant that does small tasks","Apple's voice assistant could set alarms, send texts and answer questions by voice. It worked from fixed commands, so it could act, but only in narrow, pre-built ways.","","4 Oct 2011: shipped with the iPhone 4S","","W:Siri","tool"],
+["ai",2012.7,"2012","AlexNet: deep learning starts working","Wins ImageNet by 10.8 points using graphics chips. The turning point that sent research and industry into deep learning.","","","k","W:AlexNet","tool"],
+["ai",2013.05,"2013","word2vec: meaning as math","Words become vectors, so software can measure how close meanings are. A foundation for later language models.","","","","https://arxiv.org/abs/1301.3781","tool"],
+["writing",2014.2,"2014","Automated journalism: stories written by software","AP automates quarterly earnings stories and the LA Times runs Quakebot. Routine stories are written from data, freeing reporters for other work.","Newsrooms, 2014","","","W:Automated_journalism","practice"],
+["images",2014.45,"2014","GANs: machines generate realistic images","Goodfellow's generative adversarial networks pit a generator against a critic. The root of synthetic faces and deepfakes.","","","k","https://arxiv.org/abs/1406.2661","tool"],
+["images",2015.45,"2015","DeepDream: AI imagery goes viral","Google's hallucinatory images showed what a network “sees” and became the first AI imagery the public played with.","","Web and mobile apps, 2015","","W:DeepDream","tool"],
+["images",2015.65,"2015","Neural style transfer: photos as paintings","Gatys, Ecker and Bethge repaint any photo in an artist's style. Apps like Prisma put a painterly look one tap away.","","Prisma app, 7.5M downloads in its first week, 2016","","https://arxiv.org/abs/1508.06576|W:Prisma_(app)","tool"],
+["xr",2015.75,"2015","Snapchat Lenses: live AI face effects for all","Real-time face tracking let anyone wear animated effects on their phone camera, effects that once needed a VFX artist.","","Everyday use, 2015","","W:Snapchat","tool"],
+["ai",2015.86,"9 Nov 2015","TensorFlow: Google opens its deep-learning toolkit","Google released the framework it used internally as free, open-source software. Building a neural network went from a research-lab specialty to a standard engineering task, and TensorFlow became the default in companies and courses for several years.","2016–2018: the most-used deep-learning framework","","k","W:TensorFlow|https://blog.google/technology/ai/tensorflow-smarter-machine-learning-for/","tool"],
+["video",2016.44,"2016","Sunspring: a film from an AI script","A short film shot from a script written by a neural network. An early test of AI as writer, mostly as comedy.","Sci-Fi London film challenge, 2016","","","W:Sunspring","practice"],
+["audio",2016.7,"2016","WaveNet: synthetic voices sound human","DeepMind generated speech sample by sample, closing much of the gap with human voices. The root of modern text-to-speech and voice cloning.","","Google Assistant voices, 2017","","W:WaveNet","fix"],
+["graphic",2016.84,"2016","Adobe Sensei: AI inside the creative tools","Adobe branded machine-learning features across Creative Cloud. AI arrived as features in tools designers already used, not as separate apps.","Creative Cloud users, 2016","","","https://blog.adobe.com/en/publish/2016/11/02/adobe-sensei","practice"],
+["writing",2016.9,"2016","Neural machine translation: usable instant drafts","Google Translate switches to neural networks and its translations become fluent enough to use as first drafts. Translators shift toward editing machine output.","","Google Translate users, Nov 2016","","W:Google_Neural_Machine_Translation","fix"],
+["ai",2017.05,"Jan 2017","PyTorch: the researchers' framework","Facebook (now Meta) released PyTorch, which ran code line by line like ordinary Python and was easier to experiment with than TensorFlow. Researchers moved to it, and most new models, including most open-weight ones, came to be built with it. It moved to an independent foundation in 2022.","By 2020: used in most papers with published code","","","W:PyTorch|https://pytorch.org/blog/pytorch-foundation/","tool"],
+["ai",2017.45,"2017","The transformer: one design for all media","In the 2017 Google research paper “Attention Is All You Need”, eight researchers introduced the transformer, a model design that weighs how every part of the input relates to every other part. It became the architecture behind GPT, DALL·E and later music and video models.","","","k","https://arxiv.org/abs/1706.03762","tool"],
+["video",2017.9,"2017","Deepfakes: face swaps without a VFX studio","Face-swapped video, named after a Reddit user. Free apps put a studio effect in anyone's hands, and seeing stopped being believing.","","FakeApp 2018; Zao 2019","","W:Deepfake","tool"],
+["audio",2017.96,"19 Dec 2017","Tacotron 2: text read aloud almost like a person","Google's Tacotron 2 paired a sequence model with a WaveNet vocoder to turn plain text straight into speech. Listeners rated it close to professional recordings, without hand-built pronunciation rules.","","","","https://arxiv.org/abs/1712.05884|https://research.google/blog/tacotron-2-generating-human-like-speech-from-text/","tool"],
+["ai",2018.45,"2018","GPT-1 and BERT: pretrain once, adapt to anything","Models pretrained on huge text collections could be adapted to many tasks, instead of building one system per task.","","","","https://openai.com/index/language-unsupervised/|https://arxiv.org/abs/1810.04805","tool"],
+["images",2018.82,"2018","Edmond de Belamy at Christie's: AI art sells","A GAN portrait sells for $432,500 and AI work enters the art market. Its authorship is disputed: the collective used another artist's code.","Enters the art market, 2018","","c","W:Edmond_de_Belamy","practice"],
+["ai",2018.88,"Nov 2018–Sep 2019","Hugging Face Transformers: models in a few lines","Hugging Face released a library for Google's BERT in November 2018 and renamed it Transformers in 2019 as it added more models. Downloading a pretrained model and running it took a few lines of code, and the company's hub became the main place to share open models.","","","","https://github.com/huggingface/transformers|W:Hugging_Face","tool"],
+["images",2019.05,"2018–19","StyleGAN: faces of people who don't exist","Nvidia's photoreal synthetic faces. Stock sites began selling model-free portraits, and fake profiles got easy.","AI stock photos, 2019","thispersondoesnotexist.com, 2019","","W:StyleGAN","tool"],
+["writing",2019.15,"2019","GPT-2: fluent text on demand","Coherent paragraphs from a prompt, released in stages as “too dangerous.” AI Dungeon turned it into interactive storytelling.","","AI Dungeon 2, 1.5M players by 2020","","https://openai.com/index/better-language-models/|W:AI_Dungeon","tool"],
+["audio",2019.71,"18 Sep 2019","Descript: edit recordings by editing the text","Descript's Podcast Studio let people cut audio by deleting words in a transcript, and Overdub could type new words in the speaker's own voice. Editing speech stopped requiring waveform skills.","","","","https://techcrunch.com/2019/09/18/descript-audio/|https://www.descript.com/blog/article/introducing-descript-podcast-studio-overdub","practice"],
+["research",2019.82,"25 Oct 2019","BERT in Google Search: queries read for meaning","Google applied BERT to about 1 in 10 English searches, so small words like “to” and “for” changed the results. Search moved from matching keywords toward understanding the question.","","Everyday Google searches","","https://blog.google/products/search/search-language-understanding-bert/","fix"],
+["ai",2020.05,"23 Jan 2020","Scaling laws: bigger models, predictably better","OpenAI researchers showed that language-model error falls in a smooth, predictable way as model size, data and compute grow. Labs could now plan very large training runs with confidence instead of guessing.","","","","https://arxiv.org/abs/2001.08361|W:Neural_scaling_law","practice"],
+["xr",2020.22,"19 Mar 2020","NeRF: a 3D scene from a set of photos","Neural radiance fields learned a scene from ordinary photos and rendered new viewpoints with realistic lighting and reflections. It sparked a wave of research into capturing real places in 3D.","","","k","https://arxiv.org/abs/2003.08934|W:Neural_radiance_field","tool"],
+["audio",2020.33,"2020","OpenAI Jukebox: songs with singing from scratch","Raw-audio songs with vocals in named styles, slow and rough. The first sign music could be generated, not just composed by rules.","","","","https://openai.com/index/jukebox/","tool"],
+["research",2020.39,"22 May 2020","RAG: answers grounded in retrieved text","Researchers at Meta paired a language model with a search step that pulls in relevant passages before it answers. It became the standard way to make AI answer from a specific set of documents.","2023: standard pattern for company chatbots","","k","https://arxiv.org/abs/2005.11401","fix"],
+["ai",2020.42,"2020","GPT-3: writing from a few examples","A 175-billion-parameter model that could write in many forms from a few examples. Through its API, startups built copywriting tools for marketers.","API beta and a Guardian op-ed, 2020","API open without a waitlist, Nov 2021","","W:GPT-3","tool"],
+["images",2020.8,"20 Oct 2020","Photoshop Neural Filters: AI edits as sliders","Changes of age, expression, gaze or color that took hours of skilled retouching became sliders in a Photoshop panel, generated on-device and non-destructive.","Oct 2020: Photoshop 22.0","","","https://blog.adobe.com/en/publish/2020/10/20/photoshop-the-worlds-most-advanced-ai-application-for-creatives|https://techcrunch.com/2020/10/20/adobe-photoshop-gets-new-ai-smarts-with-neural-filters-sky-replacement-and-more","tool"],
+["images",2021.02,"Jan 2021","DALL·E and CLIP: pictures from words","Text-to-image, plus a model linking images and words that fueled the hobbyist AI-art scene. Describing a picture began to replace making it.","","","","https://openai.com/index/dall-e/|https://openai.com/index/clip/","tool"],
+["code",2021.49,"29 Jun 2021","GitHub Copilot: an AI pair for a profession","GitHub previewed code suggestions inside the editor, running on Codex, a new OpenAI model trained on public code. It was the first mainstream AI assistant built into a profession's daily tool.","General availability, 21 Jun 2022","","","W:GitHub_Copilot","practice"],
+["code",2021.6,"10 Aug 2021","Codex: code from plain English","Six weeks after Codex debuted inside GitHub Copilot, OpenAI opened the model to other developers through its API. Codex, a GPT-3 model trained on public code, turned short English instructions into working programs and showed code was a natural fit for language models.","","","","https://openai.com/index/openai-codex/|W:OpenAI_Codex","tool"],
+["images",2021.8,"19 Oct 2021","Magic Eraser: remove photobombers on a phone","Google's Pixel 6 shipped Magic Eraser, which suggested distracting people and objects and filled the gap in one tap. Object removal moved from desktop software to the camera roll.","","","","https://blog.google/products/pixel/pixel-6-camera/|W:Pixel_6","tool"],
+["images",2021.83,"2021","Disco Diffusion: free AI art in a notebook","An open-source diffusion notebook that hobbyists ran on free cloud computers, building a community of prompt-sharing AI artists. Date from changelog copies.","","","c","https://github.com/alembics/disco-diffusion","tool"],
+["xr",2022.04,"16 Jan 2022","Instant NGP: 3D capture in seconds","Nvidia's Instant Neural Graphics Primitives trained a NeRF in seconds instead of hours. Turning photos into a 3D scene became fast enough to use interactively.","","","","https://nvlabs.github.io/instant-ngp/|https://arxiv.org/abs/2201.05989","fix"],
+["ai",2022.07,"27 Jan 2022","InstructGPT: models that follow instructions","OpenAI used human feedback (RLHF) to tune GPT-3 so it does what users ask instead of just continuing text. These models became the API default. Fixes the “ignores instructions” problem.","Jan 2022: default models in OpenAI API","Nov 2022: RLHF-tuned ChatGPT","","https://openai.com/index/instruction-following/","fix"],
+["ai",2022.08,"28 Jan 2022","Chain-of-thought: step-by-step answers","Google researchers found that asking a large model to write out its reasoning before answering sharply improved results on math and logic problems. It became a standard prompting habit and later the basis for reasoning models.","","","","https://arxiv.org/abs/2201.11903|W:Prompt_engineering","fix"],
+["code",2022.09,"2 Feb 2022","AlphaCode: AI solves contest problems","DeepMind's AlphaCode reached roughly median human level in programming competitions, writing complete solutions to novel problems rather than just finishing lines of code.","","","","https://deepmind.google/discover/blog/competitive-programming-with-alphacode/|W:AlphaCode","tool"],
+["images",2022.15,"Feb–Mar 2022","Midjourney: image-making in a chat room","Image generation through Discord, where users learned by watching each other's prompts. A Midjourney image won a state fair art prize in Aug 2022.","Economist cover, June 2022; state fair art prize, Aug 2022","Open beta, July 2022","c","W:Midjourney","tool"],
+["video",2022.2,"Mar 2022","Runway: AI rotoscoping in an Oscar winner","A small VFX team used Runway's AI masking to cut out moving subjects, work that is usually done frame by frame by hand, on Everything Everywhere All at Once.","Film VFX, 2022","","","W:Runway_(company)","practice"],
+["images",2022.3,"Apr 2022","DALL·E 2: photoreal images from a sentence","Photoreal images and edits from a text description. By Sept 2022 anyone could sign up, and 1.5M users were making 2M images a day.","","Waitlist removed, Sept 2022: 1.5M users","","W:DALL-E|https://openai.com/index/dall-e-now-available-without-waitlist/","tool"],
+["images",2022.39,"23 May 2022","Imagen: a big language model reads the prompt","Google's Imagen showed that a large text encoder (T5) mattered more than image model size for following prompts. Images matched complex descriptions more closely, though Google did not release it publicly.","","","","https://imagen.research.google/|https://arxiv.org/abs/2205.11487","tool"],
+["images",2022.45,"Jun 2022","Craiyon (DALL·E Mini): text-to-image for all","A free, crude web demo that turned text-to-image into a meme and the public's first try at it.","","Goes viral, June 2022","","W:Craiyon","tool"],
+["writing",2022.51,"6 Jul 2022","NLLB-200: translation for 200 languages","Meta's No Language Left Behind model translated directly between 200 languages, including many with little online text. Speakers of smaller languages got usable machine translation for the first time.","","","","https://ai.meta.com/blog/nllb-200-high-quality-machine-translation/|W:Machine_translation","fix"],
+["images",2022.64,"Aug 2022","Stable Diffusion: image AI on your own computer","Open weights: anyone can run, modify and fine-tune it on a home computer, outside any company's rules. A wave of plug-ins and custom models followed.","","DreamStudio, Aug 2022","k","W:Stable_Diffusion","tool"],
+["images",2022.65,"25 Aug 2022","DreamBooth: the same subject in new images","A few photos teach a diffusion model one specific person or object. Fixes the inability to keep a subject consistent, though only partly, and it needs fine-tuning.","","","","https://arxiv.org/abs/2208.12242","fix"],
+["computer",2022.7,"14 Sep 2022","ACT-1: a model that clicks and types for you","Adept demoed a transformer trained to use software, running through a Chrome extension that watched the page and clicked, typed and scrolled to carry out a typed request. It was an early public 'action model', before ChatGPT existed.","","Sep 2022: demo only; never widely released","","https://www.adept.ai/blog/act-1|https://the-decoder.com/startup-adept-shows-off-universal-ai-software-control-via-text-input/","tool"],
+["audio",2022.72,"21 Sep 2022","Whisper: reliable transcripts and subtitles","OpenAI open-sourced a speech recogniser trained on 680,000 hours of audio. It makes about half the errors of earlier models on accents, noise and jargon. Fixes unreliable transcripts and subtitles.","","","","https://openai.com/index/whisper/","fix"],
+["images",2022.72,"Sep 2022","Have I Been Trained: artists check and opt out","Spawning's site let artists search the LAION dataset for their work and flag it. In Dec 2022 Stability AI agreed to honor the opt-outs for Stable Diffusion 3; about 80 million works were flagged. The burden stayed on artists.","","","c","https://petapixel.com/2022/09/19/you-can-now-check-if-your-photos-were-used-to-train-ai-image-generators|https://venturebeat.com/ai/stability-ai-to-honor-artist-opt-out-requests-for-stable-diffusion-3|https://the-decoder.com/artists-remove-80-million-images-from-stable-diffusion-3-training-data/","practice"],
+["images",2022.73,"21 Sep 2022","Stock libraries split over AI images","Getty Images banned AI-generated uploads over copyright risk. On 5 Dec 2022 Adobe Stock began accepting them if labelled.","Dec 2022: Adobe Stock contributors sell labelled AI work","","","https://www.theregister.com/2022/09/21/getty_images_ai_art_banned/|https://www.theregister.com/2022/12/06/adobe_ai_images/","practice"],
+["video",2022.74,"29 Sep 2022","Make-A-Video: short clips from a sentence","Meta's research system generated a few seconds of video from text by extending image models with motion learned from unlabelled video. It was an early proof that text-to-video was possible.","","","","https://ai.meta.com/blog/generative-ai-text-to-video/|https://arxiv.org/abs/2209.14792","tool"],
+["xr",2022.74,"29 Sep 2022","DreamFusion: 3D objects from a text prompt","Google's DreamFusion used a 2D image model to guide 3D generation, producing objects from text with no 3D training data. It opened the field of text-to-3D.","","","","https://dreamfusion3d.github.io/|https://arxiv.org/abs/2209.14988","tool"],
+["ai",2022.77,"6 Oct 2022","ReAct: models reason, then act with tools","A research paper showed a language model could alternate between thinking a step through and calling a tool, such as a search, then use the result. This loop became the basic pattern behind most later AI agents.","2023: the pattern built into LangChain and other agent frameworks","","","https://arxiv.org/abs/2210.03629","fix"],
+["images",2022.82,"25 Oct 2022","Shutterstock: licensing images to train AI","Shutterstock said its licensed images trained DALL·E and set up a Contributor Fund to pay photographers whose work went into training. Training data became something stock libraries sell; a six-year deal followed in July 2023.","Oct 2022: Contributor Fund","","","https://investor.shutterstock.com/node/12506|https://techcrunch.com/2023/07/11/shutterstock-expands-deal-with-openai-to-build-generative-ai-tools","practice"],
+["images",2022.85,"5 Nov 2022","Midjourney V4: a jump in detail and coherence","Midjourney's V4 alpha produced far more coherent scenes, faces and multi-object images than V3. It drew a large wave of new users to the Discord service.","","","","https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version|W:Midjourney","tool"],
+["ai",2022.91,"30 Nov 2022","ChatGPT: generative AI for everyone","A free chat window made AI writing, summarizing and brainstorming an everyday tool. The public inflection point for generative AI.","","1M users in 5 days; 100M in about 2 months","k","https://openai.com/index/chatgpt/|W:ChatGPT","tool"],
+["research",2022.93,"7 Dec 2022","Perplexity: answers with footnotes","An answer engine that searched the web and showed numbered citations beside each claim. Checking where an AI answer came from became part of the product.","","","","W:Perplexity_AI","tool"],
+["writing",2023.03,"Jan 2023","CNET’s AI articles: the newsroom warning","CNET admitted that about 75 finance explainers since Nov 2022 were AI-written, and errors forced a review. It became newsrooms’ cautionary tale.","Jan 2023: newsroom backlash","","","https://www.engadget.com/cnet-reviewing-ai-written-articles-serious-errors-113041405.html","practice"],
+["audio",2023.05,"Jan 2023","AI voice cloning: any voice from a sample","ElevenLabs' beta cloned a voice from a short recording. Narration got cheap, and so did fake songs and scam calls.","Fake Drake and Weeknd song, Apr 2023","1M+ users, June 2023","","W:ElevenLabs|W:Heart_on_My_Sleeve_(Ghostwriter977_song)","tool"],
+["research",2023.1,"7 Feb 2023","Chatbot answers start citing sources","The new Bing chat linked the web pages behind each answer. Partly fixes unsourced, hallucinated answers; errors remain.","","Feb 2023: Bing preview","","https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/","fix"],
+["writing",2023.1,"2023","Prompt engineering: a skill and a job title","After ChatGPT, writing effective prompts became a sought-after skill and briefly a job title. By 2025 it was fading as a separate role, because models got better at inferring intent.","2023: “prompt engineer” job listings","","c","W:Prompt_engineering","practice"],
+["ai",2023.1,"6 Feb 2023","Poe: many companies' chatbots in one app","Quora's Poe let users switch between OpenAI and Anthropic bots in one app and one subscription. It was the first consumer product built on the idea that no single model is best for everything.","","Feb 2023: iOS; web and Android later in 2023","k","https://techcrunch.com/2023/02/06/quora-opens-its-new-ai-chatbot-app-poe-to-the-general-public/","tool"],
+["images",2023.11,"10 Feb 2023","ControlNet: control over pose and layout","An add-on lets diffusion models follow edges, depth maps or a human pose. Fixes the inability to control composition with words alone.","","","","https://arxiv.org/abs/2302.05543","fix"],
+["graphic",2023.14,"21 Feb 2023","“Zarya of the Dawn”: AI images not copyrightable","The US Copyright Office protected the comic’s human text and arrangement but not its Midjourney images. Guidance on 16 Mar 2023 made applicants disclose AI content.","Mar 2023: AI disclosure required on registrations","","c","W:Zarya_of_the_Dawn|https://www.govinfo.gov/content/pkg/FR-2023-03-16/html/2023-05321.htm","practice"],
+["writing",2023.14,"20 Feb 2023","Clarkesworld: AI spam closes a magazine","A science-fiction magazine stopped taking stories after a flood of ChatGPT-written submissions, over 500 in 20 days. Editors everywhere began adding AI policies and bans.","","","","https://www.npr.org/2023/02/23/1159118948/sci-fi-magazine-stops-submissions-after-flood-of-ai-generated-stories|W:Clarkesworld_Magazine","practice"],
+["ai",2023.15,"24 Feb 2023","LLaMA: strong language models you can download","Meta released model weights to researchers, and they leaked publicly within a week. For the first time a capable model could be run and fine-tuned on one's own hardware, starting the open-weight ecosystem.","Mar 2023: llama.cpp runs LLaMA on an ordinary laptop","","k","https://ai.meta.com/blog/large-language-model-llama-meta-ai/|W:Llama_(language_model)","tool"],
+["code",2023.2,"Mar 2023","Cursor: an editor built around AI","Cursor, a fork of VS Code, put the AI at the centre of the editor: chat over the whole codebase and multi-file edits. It became one of the fastest-growing developer tools.","","","c","W:Cursor_(code_editor)|https://techcrunch.com/2023/10/11/anysphere-raises-8m-from-openai-to-build-an-ai-powered-ide","tool"],
+["code",2023.2,"Early 2023","OpenRouter: one API for hundreds of models","OpenRouter gave developers one key and one bill for models from OpenAI, Anthropic, Google and open-weight hosts, with automatic fallback. Switching models became a one-line change.","2025: 400+ models from 60+ providers","","c","https://research.contrary.com/company/openrouter|https://latent.space/p/openrouter","tool"],
+["ai",2023.2,"14 Mar 2023","GPT-4: reliable enough for professional work","OpenAI's next model scored around the top 10% on a simulated bar exam, where GPT-3.5 scored near the bottom 10%, and it could read images as well as text. Businesses began building it into legal, coding and writing tools.","Mar 2023: Microsoft confirms Bing chat runs on it","Mar 2023: ChatGPT Plus subscribers","k","https://openai.com/index/gpt-4-research/|W:GPT-4","tool"],
+["images",2023.21,"Mar 2023","Midjourney V5: hands mostly fixed","The “too many fingers” tell faded with V5: hands were correct “most of the time.” Only a partial fix, as six fingers and interlocked hands still failed.","","Oct 2023: DALL·E 3 in ChatGPT claims reliable “text, hands, and faces”","kc","https://futurism.com/the-byte/midjourney-hands|https://hyperallergic.com/808778/ai-image-generators-finally-figured-out-hands/|https://openai.com/index/dall-e-3-is-now-available-in-chatgpt-plus-and-enterprise/","fix"],
+["images",2023.21,"Mar 2023","Glaze: artists cloak work from AI mimicry","A free University of Chicago tool adds near-invisible changes to images so models can't copy an artist's style. Nightshade (2023) went on to “poison” training data. Artists began treating posting online as a risk.","","~1M downloads by 2023; 2.3M by Mar 2024","c","https://news.uchicago.edu/story/uchicago-scientists-develop-new-tool-protect-artists-ai-mimicry|https://techcrunch.com/2023/03/17/glaze-generative-ai-art-style-mimicry-protection/|W:Nightshade_(software)","practice"],
+["graphic",2023.22,"21 Mar 2023","Adobe Firefly: licensed AI for pros","Firefly, trained on Adobe Stock and licensed images, was sold as “commercially safe,” so agencies and brands could use it on client work.","Firefly in Creative Cloud, 2023","","","W:Adobe_Firefly","tool"],
+["ai",2023.22,"23 Mar 2023","ChatGPT plugins: the chatbot calls other services","Plugins let ChatGPT browse the web, run code and use services such as Expedia or Instacart. For the first time a mass-market chatbot could do something outside the chat window.","","Mar 2023: limited alpha; replaced by GPTs in 2024","","https://openai.com/index/chatgpt-plugins/","tool"],
+["images",2023.23,"25 Mar 2023","“Pope in a puffer jacket” passes as real","A Midjourney image of Pope Francis in a white puffer coat fooled millions before fact-checkers flagged it. AI photorealism had crossed the line into believable.","","Mar 2023: viral","","https://fullfact.org/news/puffer-coat-pope-ai-generated/","fix"],
+["graphic",2023.24,"27 Mar 2023","Gamma: slide decks laid out from a prompt","Gamma relaunched as an AI tool that turns a prompt, outline or document into a formatted deck. Layout and slide design became something to edit rather than build from scratch.","","","","https://www.producthunt.com/products/gamma-3/launches/gamma|https://www.fastcompany.com/91137673/gamma-ai-will-better-presentations","tool"],
+["ai",2023.25,"30 Mar 2023","AutoGPT: chatbots given goals, not prompts","An open-source project wired GPT-4 into a loop that set its own sub-tasks, searched the web and wrote files to reach a goal. It often got stuck, but it started the first wave of agent hype; BabyAGI followed days later.","","Apr 2023: among the fastest-growing projects on GitHub","k","W:AutoGPT","tool"],
+["code",2023.28,"13 Apr 2023","Amazon Bedrock: rival labs' models in one cloud","AWS offered models from Anthropic, AI21, Stability and others through one service. Companies could use several labs' models under their existing cloud contract and data rules.","28 Sep 2023: generally available","","","https://aws.amazon.com/blogs/machine-learning/announcing-new-tools-for-building-with-generative-ai-on-aws/|https://aws.amazon.com/about-aws/whats-new/2023/09/amazon-bedrock-generally-available/","tool"],
+["images",2023.29,"18 Apr 2023","Lightroom Denoise: usable high-ISO photos","AI noise removal for raw files in Lightroom and Camera Raw cleaned grainy low-light shots without smearing detail. Photographers could shoot darker scenes at higher ISO.","Apr 2023: Lightroom, Lightroom Classic, Camera Raw","","","https://blog.adobe.com/en/publish/2023/04/18/denoise-demystified|https://techcrunch.com/2023/04/18/adobe-lightroom-adds-ai-powered-denoise-and-support-for-content-credentials","fix"],
+["research",2023.32,"Apr 2023","Vector databases: documents searchable by meaning","Pinecone raised $100M in April 2023 as companies rushed to embed their files for “chat with your documents” tools. Internal wikis, contracts and support logs became searchable by meaning rather than exact words.","Apr 2023: Pinecone $100M Series B","","","https://techcrunch.com/2023/04/27/pinecone-drops-100m-investment-on-750m-valuation-as-vector-database-demand-grows/","practice"],
+["research",2023.36,"11 May 2023","Long context: whole books in one prompt","Claude’s window grew to 100K tokens (about 75,000 words), and Gemini 1.5 previewed 1M in Feb 2024. Fixes models forgetting long scripts and documents.","","","","https://www.anthropic.com/news/100k-context-windows|https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/","fix"],
+["video",2023.37,"10 May 2023","Premiere Pro: cut video by editing the transcript","Text-Based Editing shipped in Premiere Pro 23.4, transcribing footage so editors could build rough cuts by selecting and deleting text. A transcript-first workflow reached the industry-standard editor.","","","","https://blog.adobe.com/en/publish/2023/04/13/nab-2023-introducing-text-based-editing-premiere-pro-properties-panel-after-effects-more|https://9to5mac.com/2023/05/15/ai-powered-video-editing-released/","practice"],
+["images",2023.39,"23 May 2023","Generative Fill: AI inside Photoshop","Firefly-powered fill, extend and remove arrived as non-destructive layers in Photoshop beta, building on DALL·E outpainting (Aug 2022). Generative AI entered the professional editor.","13 Sep 2023: commercial release in Photoshop","","k","https://news.adobe.com/news/news-details/2023/adobe-unveils-future-of-creative-cloud-with-generative-ai-as-a-creative-co-pilot-in-photoshop|https://news.adobe.com/news/news-details/2023/adobe-releases-new-firefly-generative-ai-models-and-web-app-integrates-firefly-into-creative-cloud-and-adobe-express|https://openai.com/index/dall-e-introducing-outpainting/","practice"],
+["video",2023.45,"2023","Runway Gen-2: video from a prompt or image","Text- and image-to-video for anyone with a browser. Short, wobbly clips, but filmmakers started using them for mood films and pitches.","","","","W:Runway_(company)","tool"],
+["ai",2023.45,"13 Jun 2023","Function calling: models output actions, not text","OpenAI's API let a model return a structured request to run a named function with arguments. Developers no longer had to parse free text to connect a model to their own software.","Jun 2023: soon copied by Anthropic, Google and others as 'tool use'","","","https://openai.com/index/function-calling-and-other-api-updates/","fix"],
+["computer",2023.5,"2023","MultiOn: an agent added to the browser you use","A Chrome extension that let an AI agent book flights, order food and fill in forms in the user's own browser tabs. Its demos made browser agents a startup category well before the big labs shipped one.","Feb 2024: relaunched as a personal web agent","Late 2023: viral booking demos","c","https://chromewebstore.google.com/detail/multion/ddmjhdbknfidiopmbaceghhhbgbpenmm|https://www.cognitiverevolution.ai/the-ai-copilot-revolution-with-div-garg-of-multi-on/","tool"],
+["research",2023.53,"12 Jul 2023","NotebookLM: answers from your own sources","Google's notebook tool answers questions using only the documents a user uploads, with citations back to them. It cut down invented facts for research and study work.","","Sep 2024: Audio Overviews turn notes into podcasts and go viral","","https://blog.google/technology/ai/notebooklm-google-ai/|W:NotebookLM","fix"],
+["ai",2023.55,"18 Jul 2023","Llama 2: open weights cleared for business","Llama 2 came with a license allowing commercial use, so companies could build products on a model they host and control themselves rather than renting one through an API.","","","","https://ai.meta.com/blog/llama-2/|W:Llama_(language_model)","fix"],
+["writing",2023.55,"20 Jul 2023","AI-text detectors prove unreliable","OpenAI withdrew its own AI-writing classifier for low accuracy. Schools and publishers learned that no tool could reliably tell human from machine text, and false accusations followed.","","","c","https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/|W:Artificial_intelligence_content_detection","practice"],
+["images",2023.57,"26 Jul 2023","SDXL: open model at 1024-pixel quality","Stability AI's SDXL 1.0 generated native 1024×1024 images with better composition than earlier Stable Diffusion. It became the base for a large ecosystem of fine-tunes and add-ons.","","","","https://stability.ai/news/stable-diffusion-sdxl-1-announcement|W:Stable_Diffusion","tool"],
+["xr",2023.6,"8 Aug 2023","3D Gaussian splatting: real-time photoreal scenes","Gaussian splatting represented scenes as millions of soft points, rendering captured places at high quality in real time. It made photo-based 3D capture practical for games, VFX and web viewers.","","","","https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/|W:Gaussian_splatting","fix"],
+["research",2023.6,"2023","Elicit: literature reviews with AI","Elicit found papers, pulled out methods and results into a table, and summarised them. Weeks of screening studies for a review could start in an afternoon, with checking still needed.","Sep 2023: researchers using it for systematic reviews","","c","https://techcrunch.com/2023/09/25/elicit-is-building-a-tool-to-automate-scientific-literature-review","practice"],
+["writing",2023.62,"16 Aug 2023","AP: AI output is a source, not a story","The Associated Press said AI output is “unvetted source material” and barred AI-made publishable content and AI-altered photos.","Aug 2023: AP Stylebook entries","","","https://www.niemanlab.org/2023/08/not-a-replacement-of-journalists-in-any-way-ap-clarifies-standards-around-generative-ai/","practice"],
+["graphic",2023.64,"22 Aug 2023","Readable text inside AI images","Ideogram launched with legible lettering, DALL·E 3 followed in Oct 2023, and GPT-4o images in Mar 2025. Fixes gibberish text, only partly, as small, dense and multilingual text still fails.","","Oct 2023: DALL·E 3 in ChatGPT; Mar 2025: GPT-4o images","c","W:Ideogram_(text-to-image_model)|https://openai.com/index/dall-e-3-is-now-available-in-chatgpt-plus-and-enterprise/|https://openai.com/index/introducing-4o-image-generation/","fix"],
+["audio",2023.64,"22 Aug 2023","ElevenLabs Multilingual v2: one voice, many languages","A single cloned or designed voice could speak about 28 languages while keeping its character. Audiobooks, ads and explainers could be voiced in several languages without hiring a narrator for each.","","","","https://elevenlabs.io/blog/multilingualv2","tool"],
+["images",2023.72,"20 Sep 2023","DALL·E 3: long prompts followed closely","DALL·E 3 followed detailed, multi-part prompts far better than earlier models, and ChatGPT wrote and refined the prompt for you. Getting a specific image stopped requiring prompt tricks.","","","","https://openai.com/index/dall-e-3/|W:DALL-E","fix"],
+["ai",2023.73,"25 Sep 2023","GPT-4V: chatbots that can see images","ChatGPT gained the ability to read photos, screenshots, charts and handwriting. Users could show the model a problem instead of describing it in words.","","Sep 2023: image input rolls out to ChatGPT Plus","","https://openai.com/index/chatgpt-can-now-see-hear-and-speak/|W:GPT-4","tool"],
+["writing",2023.74,"27 Sep 2023","Writers’ strike: AI can’t be the writer","The WGA deal says AI can’t write or rewrite literary material or count as source material. Writers may choose to use AI, but studios can’t force them.","","","kc","https://venturebeat.com/ai/hollywood-writers-strike-ends-with-first-ever-protections-against-ai","practice"],
+["graphic",2023.76,"4 Oct 2023","Canva Magic Studio: AI across a mass design tool","Canva bundled generation, resizing, translation and brand-aware editing into one suite for its large user base. Non-designers got AI layout and imagery inside the tool they already used.","","","","https://www.canva.com/newsroom/news/magic-studio/","tool"],
+["code",2023.78,"Oct 2023","Prompt-to-interface tools: describe it, get code","Vercel’s v0 generated working interface code from a text description. Bolt.new and Lovable (late 2024) did the same for whole apps.","","Lovable opens to all, Dec 2024","","https://vercel.com/blog/announcing-v0-generative-ui|W:Lovable_(company)","tool"],
+["audio",2023.78,"10 Oct 2023","AI dubbing in the speaker’s own voice","ElevenLabs launched dubbing that translates speech into 20+ languages while keeping each speaker’s voice. It does not lip-sync.","","","","https://elevenlabs.io/blog/elevenlabs-launches-voice-translation-tool-to-break-down-language-barriers-for-content","practice"],
+["code",2023.78,"10 Oct 2023","SWE-bench: grading AI on real GitHub bugs","Researchers built a test from real issues in open-source Python projects. It gave a shared measure of whether AI could fix actual software, where early models solved only a few percent.","","","","https://arxiv.org/abs/2310.06770|https://www.swebench.com/","fix"],
+["graphic",2023.78,"10 Oct 2023","Text to Vector: editable vector art from a prompt","Adobe Illustrator's Text to Vector Graphic beta generated scenes, icons and patterns as editable vector paths. AI output became usable in logo and illustration work that needs clean shapes.","","","","https://news.adobe.com/news/news-details/2023/adobe-unveils-next-generation-of-firefly-models|https://helpx.adobe.com/illustrator/using/text-to-vector-graphic.html","tool"],
+["images",2023.82,"Oct 2023","Content Credentials: photos signed at capture","The C2PA standard (founded Feb 2021) signs media with its origin. On 26 Oct 2023 the Leica M11-P became the first camera to sign photos at capture. Partly fixes the “is this real?” problem; it needs adoption, and metadata can be stripped.","Oct 2023: first camera with Content Credentials","","c","W:Content_Authenticity_Initiative|https://blog.adobe.com/en/publish/2023/10/26/leica-launches-world-first-camera-with-content-credentials-built-in","fix"],
+["writing",2023.83,"1 Nov 2023","Copilot in Word: drafting in the office suite","Microsoft 365 Copilot became available to businesses, drafting, summarising and rewriting inside Word, Outlook and Teams. AI writing moved from a separate chatbot into everyday office documents.","1 Nov 2023: general availability for enterprise customers","","","https://blogs.microsoft.com/blog/2023/09/21/announcing-microsoft-copilot-your-everyday-ai-companion/|W:Microsoft_Copilot","practice"],
+["audio",2023.84,"2 Nov 2023","“Now and Then”: AI unmixes a mono recording","Peter Jackson’s MAL network lifted John Lennon’s voice off a demo tape for the last Beatles song. It was first used on “Get Back” (2021) and fixes unmixing a single recording.","Nov 2023","","","W:Now_and_Then_(Beatles_song)","fix"],
+["ai",2023.85,"6 Nov 2023","GPTs and Assistants API: build your own agent","At its first DevDay, OpenAI let anyone make a custom ChatGPT with instructions, files and actions, and gave developers an API that managed tools and memory for them. Building a simple agent no longer needed custom code.","Nov 2023: Assistants API in beta for developers","Jan 2024: GPT Store opened","","https://openai.com/index/introducing-gpts/|https://openai.com/index/new-models-and-developer-products-announced-at-devday/","tool"],
+["audio",2023.88,"16 Nov 2023","Lyria: music generation with a watermark built in","Google DeepMind's Lyria generated vocals and backing music, launched in YouTube Shorts experiments, and embedded an inaudible SynthID watermark. It tied a mainstream music model to a way of detecting its output.","","","","https://deepmind.google/discover/blog/transforming-the-future-of-music-creation/","tool"],
+["video",2023.91,"28 Nov 2023","Pika 1.0: video generation in a web app","Pika moved from a Discord bot to a web editor that could generate, restyle and extend clips. Short AI video became something casual users could try without technical setup.","","","","https://techcrunch.com/2023/11/28/pika-labs-which-is-building-ai-tools-to-generate-and-edit-videos-raises-55m/|W:Pika_(company)","tool"],
+["video",2023.93,"5 Dec 2023","Actors: consent and pay for digital replicas","The SAG-AFTRA contract requires consent and pay for AI replicas of performers. Many members said the protections were too weak.","","","","https://www.dlapiper.com/en/insights/publications/2023/12/inside-the-sag-aftra-collective-bargaining-agreement","practice"],
+["ai",2023.93,"6 Dec 2023","Gemini: Google's model built multimodal","Google's Gemini family was trained from the start on text, images, audio and video together, rather than adding vision afterwards. It replaced PaLM inside Bard and later Google's products.","","Feb 2024: Bard renamed Gemini","","https://blog.google/technology/ai/google-gemini-ai/|W:Gemini_(language_model)","tool"],
+["ai",2023.95,"11 Dec 2023","Mixtral: big-model quality, small-model cost","Mistral's open Mixtral 8x7B used a mixture of experts, activating only part of the network for each word. It matched much larger models while running faster and cheaper, a design many later models adopted.","","","","https://mistral.ai/news/mixtral-of-experts|W:Mistral_AI","fix"],
+["audio",2023.97,"Dec 2023","Suno: songs with vocals from a prompt","Anyone can type a description and get a full song with lyrics and singing. Music-making without an instrument, a voice or a studio.","Label licences, 2025–26","Via Microsoft Copilot, Dec 2023","","W:Suno_AI","tool"],
+["writing",2023.99,"27 Dec 2023","NYT v. OpenAI: who owns the training text?","The New York Times sued OpenAI and Microsoft for training on its articles without permission. It made copyright over training data a central question for publishers and spurred licensing deals.","","","","W:The_New_York_Times_v._Microsoft_Corp.","practice"],
+["xr",2024.09,"2 Feb 2024","Vision Pro Personas: your face rebuilt for calls","Apple Vision Pro scanned the wearer's face and generated a 3D Persona that mirrored expressions in FaceTime. It addressed the problem of video calls while wearing a headset, with mixed reviews on realism.","","","c","https://support.apple.com/en-us/118254|W:Apple_Vision_Pro","fix"],
+["video",2024.12,"Feb 2024","Sora: film-like video from text","OpenAI's text-to-video model made minute-long, film-like shots. Its 2025 app made AI video a social feed. The app closed in April 2026.","","Public Dec 2024; Sora 2 app, Sept 2025","","W:Sora_(text-to-video_model)","tool"],
+["ai",2024.12,"15 Feb 2024","Gemini 1.5: a million tokens of context","Gemini 1.5 Pro could take in about a million tokens at once: an hour of video, a large codebase or several books. Whole projects could be analysed in one request instead of being chopped into pieces.","","","","https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/|W:Gemini_(language_model)","fix"],
+["ai",2024.18,"4 Mar 2024","Claude 3: GPT-4 is no longer alone","Anthropic's Claude 3 Opus matched or beat GPT-4 on common benchmarks a year after GPT-4's release, and every Claude 3 model could take in about 150,000 words at once, enough for a long report or a stack of interview transcripts. Writers and businesses now had several top-tier models to choose between.","","","","https://www.anthropic.com/news/claude-3-family|W:Claude_(language_model)","tool"],
+["images",2024.19,"11 Mar 2024","Consistent characters across images","Midjourney’s character reference reuses a face, body and outfit from one image. Partly fixes character drift: results were “far from exact.”","","","","https://venturebeat.com/ai/midjourney-debuts-feature-for-generating-consistent-characters-across-multiple-gen-ai-images","fix"],
+["code",2024.19,"12 Mar 2024","Devin: pitched as an AI software engineer","Cognition presented Devin as an agent that plans, codes, tests and deploys on its own. Its demos were disputed, but it set the goal of handing whole tasks, not lines, to an AI.","","","c","https://cognition.ai/blog/introducing-devin|W:Devin_AI","tool"],
+["video",2024.21,"18 Mar 2024","AI labels: creators must disclose synthetic media","YouTube made creators flag realistic AI-altered video, and Meta began “Made with AI” labels in Apr 2024. Disclosure became part of publishing.","","Mar 2024: YouTube; Apr 2024: Meta","c","https://blog.youtube/news-and-events/disclosing-ai-generated-content|https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/","practice"],
+["audio",2024.22,"21 Mar 2024","Full songs with coherent vocals","Suno v3 made two-minute songs with structured vocals, free to all users. Fixes short, incoherent AI music clips; “radio-quality” is Suno’s own claim.","","Mar 2024: free to all users","","https://suno.com/blog/v3","fix"],
+["graphic",2024.23,"26 Mar 2024","Firefly Custom Models: AI trained on a brand's style","Adobe let enterprises train Firefly on their own brand assets so generated images stayed on-brand. Brand consistency, a barrier to commercial use, became something a model could be taught.","","","","https://news.adobe.com/news/news-details/2024/Adobe-Introduces-Firefly-Services-and-Custom-Models-to-Accelerate-Enterprise-Content-Creation-and-Production/default.aspx","practice"],
+["xr",2024.31,"23 Apr 2024","Ray-Ban Meta: glasses that see and answer","Meta rolled out multimodal AI to Ray-Ban Meta glasses in the US and Canada, so wearers could ask about what they were looking at or translate signs. AI assistance moved into everyday eyewear.","","","","https://about.fb.com/news/2024/04/new-ray-ban-meta-smart-glasses-styles-and-meta-ai-updates/","tool"],
+["audio",2024.36,"13 May 2024","Real-time voice: talk without lag","GPT-4o replies to speech in about 320 ms, down from 2.8–5.4 s, and keeps tone. Fixes laggy, robotic voice chat.","","Sep 2024: Advanced Voice for ChatGPT Plus","","https://openai.com/index/hello-gpt-4o/|https://techcrunch.com/2024/09/24/openai-rolls-out-advanced-voice-mode-with-more-voices-and-a-new-look/","fix"],
+["research",2024.37,"14 May 2024","AI Overviews: search results summarised for you","Google put AI-written summaries above search results for all US users. Early errors went viral, and publishers worried about fewer clicks to their sites.","","Rolled out to all US users that week","k","https://blog.google/products/search/ai-overviews-update-may-2024/","practice"],
+["video",2024.4,"May 2024","Google Veo: video with sound from a prompt","Google's video model. Veo 3 (2025) added synchronized sound and dialogue, and the Flow tool packaged it for filmmakers.","Flow filmmaking tool, 2025","Veo 2 in Gemini, 2025","","W:Veo_(text-to-video_model)","tool"],
+["video",2024.43,"6 Jun 2024","Kling: longer clips with believable motion","Kuaishou's Kling generated up to two-minute 1080p clips with convincing physics, months before Sora was public. It showed competitive video models were coming from China as well.","","","","W:Kling_AI|https://www.reuters.com/technology/artificial-intelligence/chinas-kuaishou-launches-ai-video-generator-2024-06-06/","tool"],
+["video",2024.45,"12 Jun 2024","Luma Dream Machine: free video for anyone","Luma opened its Dream Machine model to the public for free, generating clips from text or a still image. Anyone could animate photos, which drew a rush of users in the first days.","","Over a million videos generated in its first days, per Luma","","https://lumalabs.ai/dream-machine|https://techcrunch.com/2024/06/12/luma-ai-launches-dream-machine/","tool"],
+["video",2024.46,"17 Jun 2024","Runway Gen-3 Alpha: finer control of motion","Runway's Gen-3 Alpha improved realism, temporal consistency and camera control over Gen-2, trained for creative production. Generated shots became usable in commercial edits.","","","","https://runwayml.com/research/introducing-gen-3-alpha","tool"],
+["code",2024.47,"20 Jun 2024","Artifacts: see the code run beside the chat","Claude Artifacts displayed generated apps, pages and diagrams in a live panel next to the conversation. People could try and refine small programs without setting anything up.","","","","https://www.anthropic.com/news/claude-3-5-sonnet|W:Claude_(language_model)","tool"],
+["audio",2024.48,"24 Jun 2024","Labels sue Suno and Udio over training data","The three major labels, through the RIAA, sued the two leading song generators, alleging they trained on copyrighted recordings without permission. It made licensing the central question for AI music.","","","","https://www.riaa.com/record-companies-bring-landmark-cases-for-responsible-ai-againstsuno-and-udio-in-boston-and-new-york-federal-courts-respectively/|W:Suno_AI","practice"],
+["graphic",2024.49,"26 Jun 2024","Figma AI: first drafts, then a pullback","Figma added AI design generation and layer naming at Config. Within a week it paused Make Designs after outputs closely resembled Apple's Weather app, showing the copying risk in design generation.","","","","https://www.figma.com/blog/introducing-figma-ai/|https://www.theverge.com/2024/7/2/24190823/figma-ai-pause-make-designs-apple-weather","practice"],
+["ai",2024.55,"23 Jul 2024","Llama 3.1 405B: open weights at the frontier","Meta released a 405-billion-parameter model close to the best closed models. Newsrooms, agencies and other organizations that couldn't send confidential material to an outside service could run a near-top model on their own servers instead of settling for a much weaker one.","","","","https://ai.meta.com/blog/meta-llama-3-1/|W:Llama_(language_model)","tool"],
+["images",2024.58,"1 Aug 2024","Flux.1: open weights rival closed models","Black Forest Labs, founded by Stable Diffusion's creators, released Flux.1 with open-weight versions that matched leading closed models on hands, text and prompt following.","","","","https://bfl.ai/announcements/24-08-01-bfl|W:Flux_(text-to-image_model)","tool"],
+["graphic",2024.64,"21 Aug 2024","Ideogram 2.0: posters and logos with real type","Ideogram 2.0 added a Design style and colour palettes aimed at accurate lettering in posters, cards and logos. Typography became a dependable feature of image generators rather than a gamble.","","","","https://about.ideogram.ai/2.0|https://venturebeat.com/ai/hands-on-with-ideogram-2-0-the-ai-that-makes-text-look-incredible","fix"],
+["ai",2024.7,"12 Sep 2024","o1: models that think before answering","OpenAI's o1 was trained to reason at length before replying. It made large gains on multi-step problems in math, science and code, where earlier chatbots often stumbled.","","","k","https://openai.com/index/learning-to-reason-with-llms/|W:OpenAI_o1","fix"],
+["audio",2024.7,"11 Sep 2024","NotebookLM Audio Overviews: documents as a podcast","Google's NotebookLM turned uploaded papers and notes into a conversation between two AI hosts. It showed people a new way to absorb reading material by listening, and the format spread quickly.","","Went viral in autumn 2024 as people shared AI-hosted podcasts of their own documents","k","https://blog.google/technology/ai/notebooklm-audio-overviews/|W:NotebookLM","tool"],
+["writing",2024.76,"3 Oct 2024","Canvas: editing side by side with the AI","ChatGPT Canvas opened drafts in an editable panel where the AI could change one paragraph or adjust tone, instead of regenerating the whole answer in the chat.","","","","https://openai.com/index/introducing-canvas/|W:ChatGPT","fix"],
+["video",2024.79,"14 Oct 2024","Generative Extend: editors make missing frames","Editors can generate extra frames to lengthen a clip inside Adobe’s editor. Beta in Oct 2024; general release with 4K and vertical in Apr 2025.","Apr 2025: general release","","","https://news.adobe.com/news/2025/04/new-ai-innovation-in-industry","practice"],
+["computer",2024.81,"22 Oct 2024","Computer use: AI that operates a desktop","Anthropic let Claude look at screenshots and move the mouse and type, so it could use ordinary software that has no API. It was slow and error-prone at first, but opened the way to AI agents doing on-screen work.","","Jan 2025: OpenAI Operator brings a browser agent to ChatGPT","","https://www.anthropic.com/news/3-5-models-and-computer-use|W:Claude_(language_model)","tool"],
+["writing",2024.82,"28 Oct 2024","Writing Tools: rewrite text in any app","Apple Intelligence put proofreading, rewriting and summaries into the operating system on iPhone, iPad and Mac. AI editing became a built-in feature rather than a separate service.","","Oct 2024: ships in iOS 18.1 and macOS Sequoia 15.1","","https://www.apple.com/newsroom/2024/10/apple-intelligence-is-available-today-on-iphone-ipad-and-mac/|W:Apple_Intelligence","practice"],
+["graphic",2024.83,"30 Oct 2024","Recraft V3: AI images as editable vectors","Recraft V3 topped an image leaderboard under the codename red_panda and could output native SVG with long, placed text. Designers got generated icons and illustrations they could open and edit.","","","","https://www.recraft.ai/blog/recraft-introduces-a-revolutionary-ai-model-that-thinks-in-design-language|https://blog.fal.ai/announcing-red_panda-by-recraft/","tool"],
+["code",2024.83,"29 Oct 2024","GitHub Copilot goes multi-model","GitHub let Copilot users choose Anthropic's Claude and Google's Gemini as well as OpenAI models. The most-used coding assistant stopped being tied to one lab.","Oct 2024: model picker in Copilot Chat","","","https://github.blog/news-insights/product-news/bringing-developer-choice-to-copilot/","tool"],
+["research",2024.83,"31 Oct 2024","ChatGPT search: the chatbot checks the web","ChatGPT could search the web on its own and cite current sources. Chatbots stopped being limited to what they learned in training.","","Available to all users by Feb 2025","","https://openai.com/index/introducing-chatgpt-search/","fix"],
+["ai",2024.9,"25 Nov 2024","MCP: one plug for connecting AI to tools","Anthropic's open Model Context Protocol gave a common way to connect any AI assistant to files, apps and databases. Instead of custom integrations per model, one connector works everywhere.","Mar 2025: OpenAI adopts MCP","","","https://www.anthropic.com/news/model-context-protocol|W:Model_Context_Protocol","fix"],
+["video",2024.96,"16 Dec 2024","Veo 2: physics and camera language understood","Google's Veo 2 better handled real-world physics, human motion and cinematography terms like lens and shot type, at up to 4K. Prompting video began to resemble directing.","","","","https://blog.google/technology/google-labs/video-image-generation-update-december-2024/|https://deepmind.google/technologies/veo/veo-2/","fix"],
+["ai",2025.05,"20 Jan 2025","DeepSeek-R1: free reasoning app, open weights","A Chinese lab released a reasoning model comparable to o1 under the MIT license, with smaller versions anyone could run on their own hardware. Its free app briefly passed ChatGPT as the top US download. Its privacy policy stores user data in China, so reporters had to think about where their prompts go.","","27 Jan 2025: DeepSeek app tops the US App Store","k","https://api-docs.deepseek.com/news/news250120|https://techcrunch.com/2025/01/27/deepseek-displaces-chatgpt-as-the-app-stores-top-app|https://www.rfa.org/english/china/2025/01/27/china-usa-ai-deepseek-tops-app-chart/","tool"],
+["computer",2025.06,"23 Jan 2025","Operator: a chatbot that uses websites for you","OpenAI's Operator controlled its own web browser to fill forms, book tables and order groceries, handing control back for logins and payments. It moved computer-using agents from a developer demo to a consumer product.","","Jan 2025: US Pro subscribers; folded into ChatGPT agent in Jul 2025","k","https://openai.com/index/introducing-operator/","tool"],
+["code",2025.08,"28 Jan 2025","Hugging Face Inference Providers: many hosts","Hugging Face let developers run models on fal, Replicate, Together AI and others straight from its model pages and SDKs. The main hub for open models became a front door to many inference companies.","2025: more providers added, including Groq and Cerebras","","","https://huggingface.co/blog/inference-providers|https://techcrunch.com/2025/01/28/hugging-face-makes-it-easier-for-devs-to-run-ai-models-on-third-party-clouds/","tool"],
+["code",2025.09,"Feb 2025","Vibe coding: software by describing it","Andrej Karpathy named the practice of building software by describing it to an AI and accepting its code. People who don’t program began making working sites and apps.","","Nov 2025: Collins Word of the Year","k","W:Vibe_coding","practice"],
+["research",2025.09,"2 Feb 2025","Deep research: cited reports in minutes","ChatGPT's deep research agent browses dozens of sources and writes a long, cited report in 5 to 30 minutes. Work that took an analyst hours became a single request, though it can still make errors.","","25 Feb 2025: available to all Plus users","","https://openai.com/index/introducing-deep-research/|W:ChatGPT_Deep_Research","tool"],
+["code",2025.15,"24 Feb 2025","Claude Code: an agent in the terminal","Claude Code reads a codebase, edits files, runs tests and commits from the command line. Developers began delegating whole tasks and reviewing the result instead of writing each change.","22 May 2025: generally available","","k","https://www.anthropic.com/news/claude-3-7-sonnet|https://www.anthropic.com/news/claude-4","tool"],
+["ai",2025.18,"6 Mar 2025","Manus: an agent that hands back finished work","A Chinese startup's general agent ran tasks in its own cloud computer and returned finished files, such as reports or websites, while the user did something else. Its invite-only launch went viral.","","Mar 2025: waitlist in the millions","","W:Manus_(AI_agent)","tool"],
+["research",2025.18,"6 Mar 2025","Mistral OCR: PDFs with tables and equations read cleanly","A model that turned scanned PDFs into structured text, keeping tables, maths and layout. Messy documents could feed AI tools without hand clean-up.","","","","https://techcrunch.com/2025/03/06/mistrals-new-ocr-API-turns-any-PDF-document-into-an-ai-ready-markdown-file","fix"],
+["images",2025.23,"25 Mar 2025","GPT-4o images: edit a picture by chatting","OpenAI built image generation into GPT-4o, so users could refine a picture over several turns and get accurate text and layouts. The Studio Ghibli-style trend brought millions of new users within days.","","Studio Ghibli-style portraits flooded social media in late March 2025","k","https://openai.com/index/introducing-4o-image-generation/|W:GPT-4o","tool"],
+["video",2025.25,"31 Mar 2025","Runway Gen-4: the same character shot to shot","From a single reference image, Gen-4 kept a character, place or object consistent across shots without fine-tuning. Partly fixes AI video's biggest obstacle to telling a story; the claims are mostly Runway's own.","Mar 2025: paid plans","","c","https://runwayml.com/research/introducing-runway-gen-4|https://techcrunch.com/2025/03/31/runway-releases-an-impressive-new-video-generating-ai-model","fix"],
+["ai",2025.27,"9 Apr 2025","A2A: a protocol for agents to talk to agents","Google published Agent2Agent, an open standard for agents from different vendors to find each other and pass tasks. Where MCP connects an agent to tools, A2A connects agents to other agents.","Jun 2025: handed to the Linux Foundation","","","https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/","tool"],
+["code",2025.29,"16 Apr 2025","Codex CLI: an open-source coding agent","OpenAI released an open-source agent that works on local code from the terminal, followed in May by a cloud Codex that runs tasks in parallel sandboxes.","16 May 2025: Codex cloud agent in ChatGPT","","","https://techcrunch.com/2025/04/16/openai-debuts-codex-cli-an-open-source-coding-tool-for-terminals|https://github.com/openai/codex","tool"],
+["research",2025.29,"16 Apr 2025","Agentic search: models search, read and search again","OpenAI’s o3 and o4-mini could run web searches and read files mid-reasoning, deciding what to look up next. Retrieval moved from a fixed pipeline into the model’s own working process.","","","c","https://openai.com/index/introducing-o3-and-o4-mini/","practice"],
+["graphic",2025.31,"24 Apr 2025","Firefly adds OpenAI and Google models","Adobe put rival models, starting with OpenAI's image model, Google's Imagen 3 and Veo 2, and Flux, inside the Firefly app, labelled as partner models. Adobe moved from selling only its own 'safe' model to being a place to use many. Canva followed in Dec 2026 with Dream Lab, which put more than 15 image, video and audio models in one Canva workspace.","Jun 2025: Runway, Luma, Pika and Ideogram added","","","https://news.adobe.com/news/2025/04/adobe-revolutionizes-ai-assisted-creativity-firefly|https://helpx.adobe.com/firefly/get-set-up/learn-the-basics/non-adobe-models-in-adobe-products.html|https://www.canva.com/newsroom/news/dream-lab-video-generation/","tool"],
+["ai",2025.33,"29 Apr 2025","Qwen3: open models in 119 languages","Alibaba's Qwen3 family, released under Apache 2.0, switches between fast answers and step-by-step reasoning and covers 119 languages and dialects. The small versions run on a laptop through tools like Ollama, so text can be translated or summarized offline. Qwen became one of the most used bases for open-weight fine-tuning.","","","","https://qwenlm.github.io/blog/qwen3/","tool"],
+["video",2025.38,"20 May 2025","AI video gets sound and dialogue","Veo 3 generates ambient sound, effects and lip-synced speech with the picture. Fixes silent AI video.","","","k","https://blog.google/technology/ai/generative-media-models-io-2025/","fix"],
+["code",2025.38,"19 May 2025","Copilot agent: assign an issue, get a PR","GitHub let teams assign an issue to Copilot like a colleague. The agent works in the background and opens a pull request for human review.","19 May 2025: public preview at Microsoft Build","","","https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/|https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/","practice"],
+["video",2025.38,"20 May 2025","Google Flow: a filmmaking workspace around Veo","Google launched Flow, built on Veo, Imagen and Gemini, as the successor to its VideoFX experiment. Filmmakers describe shots in plain language, set camera motion and angles, reuse characters and props across clips, and extend shots in a scene builder. Flow TV showed clips with the prompts behind them. It started with paid Google AI Pro and Ultra plans in the US, and Pro included 100 generations a month.","","Paid Google AI Pro and Ultra plans, US first, May 2025","","https://blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/","tool"],
+["ai",2025.39,"22 May 2025","Claude 4: models that keep working for hours","Claude Opus 4 and Sonnet 4 were built to sustain long, multi-step tasks, and could search the web in the middle of reasoning. Sonnet 4 was free to all users. The goal shifted from answering a question to finishing a job.","","","","https://www.anthropic.com/news/claude-4","tool"],
+["audio",2025.43,"5 Jun 2025","Eleven v3: voices that whisper, laugh and sigh","ElevenLabs' v3 alpha let writers direct delivery with inline tags such as [whispers] or [sighs] and handle multi-speaker dialogue. Synthetic speech gained acting range, not just clarity.","","","","https://elevenlabs.io/blog/eleven-v3","tool"],
+["computer",2025.45,"11 Jun 2025","Dia: a browser built around an AI assistant","The Browser Company, maker of Arc, released a browser where an assistant reads your open tabs and works with them. Atlassian bought the company in Sep 2025 to make Dia a work browser.","Sep 2025: Atlassian buys The Browser Company for $610M","Oct 2025: open to all on macOS","","W:Dia_(web_browser)|https://www.atlassian.com/blog/announcements/atlassian-acquires-the-browser-company","tool"],
+["code",2025.52,"10 Jul 2025","METR study: AI slowed expert developers","In a controlled trial, experienced open-source developers took 19% longer with early-2025 AI tools, while believing they were 20% faster. It tempered claims of automatic productivity gains.","","","c","https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/|https://arxiv.org/abs/2507.09089","practice"],
+["computer",2025.52,"9 Jul 2025","Comet: a browser that browses for you","Perplexity's Comet put an agent inside the browser that could open pages, click and fill in forms in the user's own logged-in session. It made the browser itself, not a chat window, the place where the AI acts.","","2 Oct 2025: free to everyone worldwide","k","https://www.perplexity.ai/hub/blog/comet-is-now-available-to-everyone-worldwide|https://www.engadget.com/ai/perplexitys-comet-ai-browser-is-now-free-for-everyone-170017509.html","tool"],
+["computer",2025.54,"17 Jul 2025","ChatGPT agent: answering and acting merged","OpenAI combined Operator's browser, deep research and a code terminal inside ChatGPT. Users could switch from asking a question to telling the chatbot to do the job, in the same conversation.","","Jul 2025: Pro, Plus and Team users","k","https://openai.com/index/introducing-chatgpt-agent/","tool"],
+["computer",2025.57,"28 Jul 2025","Edge Copilot Mode: Microsoft's browser turns agent","Microsoft added an opt-in mode to Edge where Copilot sees all open tabs and, later, clicks and types on sites for the user. An agent arrived in a browser already installed on most Windows PCs.","","Oct 2025: Copilot Actions previewed in the US","","https://blogs.windows.com/msedgedev/2025/07/28/introducing-copilot-mode-in-edge-a-new-way-to-browse-the-web/|https://techcrunch.com/2025/07/28/microsoft-edge-is-now-an-ai-browser-with-launch-of-copilot-mode","tool"],
+["ai",2025.59,"5 Aug 2025","gpt-oss: OpenAI reasoning offline on a laptop","OpenAI's first open-weight language models since GPT-2, under Apache 2.0. The smaller one runs on a computer with 16 GB of memory, so drafts, transcripts or confidential documents can be analyzed without sending anything to a cloud service.","","","","https://openai.com/index/introducing-gpt-oss/","tool"],
+["xr",2025.59,"5 Aug 2025","Genie 3: explorable worlds generated live","Google DeepMind's Genie 3 generated interactive 3D environments from text at 24 frames per second, staying consistent for minutes as users moved around. World models became navigable in real time.","","","","https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/","tool"],
+["ai",2025.6,"7 Aug 2025","GPT-5: fewer errors, reasoning for free users","GPT-5 routes each request either to a fast model or to a slower reasoning one, so free ChatGPT users got reasoning by default. OpenAI reported far fewer factual errors than earlier models and pitched it as a better writing partner and web-page builder. These were company figures, and checking its output was still necessary.","","Aug 2025: becomes the default model for all ChatGPT users","","https://openai.com/index/introducing-gpt-5/","fix"],
+["computer",2025.63,"20 Aug 2025","Prompt injection: web pages can hijack AI browsers","Brave showed that hidden text in a Reddit comment could make Comet's agent follow an attacker's instructions while summarising the page. Because agents read untrusted pages with the user's logins, this became the main security worry for agentic browsers.","Oct 2025: Brave finds hidden-text attacks in screenshots too","","","https://brave.com/blog/comet-prompt-injection/|https://www.theregister.com/2025/08/20/perplexity_comet_browser_prompt_injection/|https://brave.com/blog/unseeable-prompt-injections/","fix"],
+["images",2025.65,"26 Aug 2025","Nano Banana: edits that keep the same face","Google's Gemini 2.5 Flash Image kept people and objects recognisable across edits, outfit changes and blended photos. Consistent likeness, a long-standing weakness, became routine in a consumer app.","","Drove a surge of Gemini app downloads in September 2025","","https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/|https://blog.google/products/gemini/updated-image-editing-model/","fix"],
+["computer",2025.65,"26 Aug 2025","Claude in Chrome: an agent added to your browser","Anthropic released a Chrome extension in which Claude reads pages and clicks, types and navigates in the user's own browser, launched as a 1,000-user preview because of prompt-injection risks. It brought a frontier lab's agent to the browser people already use.","18 Dec 2025: extended to Pro, Team and Enterprise plans","24 Nov 2025: beta for all Max subscribers","","https://claude.com/blog/claude-for-chrome|https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes","tool"],
+["writing",2025.68,"5 Sep 2025","Authors win $1.5B over pirated books","Anthropic agreed to pay authors about $1.5 billion to settle claims it had downloaded pirated books for training. The court had ruled training itself could be fair use, but using pirated copies was not.","","","","W:Bartz_v._Anthropic","practice"],
+["images",2025.69,"9 Sep 2025","Seedream 4.0: one model to draw and edit in 4K","ByteDance's Seedream 4.0 merged text-to-image generation and multi-image editing in one model and raised output from 2K to 4K. A Chinese model now competed head-on with Nano Banana for everyday editing.","Seedream 5.0 Lite (reasoning), Feb 2026; Seedream 5.5 with transparent backgrounds, Nov 2026","In Doubao, Jimeng and CapCut","","https://seed.bytedance.com/en/blog/seedream-4-0-officially-released-beyond-drawing-into-imagination|https://www.scmp.com/tech/big-tech/article/3325058/bytedance-unveils-new-ai-image-model-rival-google-deepminds-nano-banana","tool"],
+["xr",2025.71,"17 Sep 2025","Meta Ray-Ban Display: AI answers in your lens","Meta's $799 glasses put a small display in one lens for Meta AI replies, captions, translation and directions, controlled by a wrist band reading muscle signals. AI glasses gained a screen and a silent way to control it.","","US sale from 30 Sep 2025; Europe and Canada, Sep 2026","k","https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/|https://www.cnbc.com/2025/09/17/zuckerberg-799-meta-ray-ban-display-glasses.html","tool"],
+["audio",2025.73,"23 Sep 2025","Suno v5: songs that pass for studio releases","Suno's v5 model improved audio fidelity and vocal realism, and Suno Studio added multitrack editing of generated stems. AI songs moved from demos toward material producers could work with.","","","","https://suno.com/release-notes/introducing-v5-the-world-s-best-music-model|https://the-decoder.com/suno-releases-new-ai-music-model-v5/","tool"],
+["ai",2025.73,"24 Sep 2025","Microsoft 365 Copilot adds Claude","Microsoft let business customers use Anthropic's Claude alongside OpenAI models in Copilot's Researcher agent and Copilot Studio. The biggest office AI became multi-vendor.","Sep 2025: opt-in for Frontier program customers","","","https://www.microsoft.com/en-us/microsoft-365/blog/2025/09/24/expanding-model-choice-in-microsoft-365-copilot/","tool"],
+["code",2025.74,"29 Sep 2025","Claude Sonnet 4.5: 30 hours on one coding task","Anthropic said Sonnet 4.5 kept focus on complex multi-step tasks for more than 30 hours, up from about 7 for Opus 4, at an unchanged $3/$15 per million tokens. The same launch highlighted Claude creating spreadsheets, slides and documents inside the chat.","","","","https://www.anthropic.com/news/claude-sonnet-4-5","tool"],
+["video",2025.75,"30 Sep 2025","Sora 2 app: a social feed of AI video","OpenAI launched Sora 2 with synced audio and an invite-only iOS app where users could insert themselves into clips via cameos. AI video became a social format, and likeness and copyright disputes followed quickly.","","Reached No. 1 on the US App Store within days of launch","k","https://openai.com/index/sora-2/|W:Sora_(text-to-video_model)","tool"],
+["computer",2025.75,"30 Sep 2025","Opera Neon: an agent browser by subscription","Opera launched Neon, whose agent works inside the user's own browser session rather than in the cloud, at about $20 a month. It tested whether people would pay for a browser that acts.","","Late 2025: waitlist removed","","https://techcrunch.com/2025/09/30/opera-launches-its-ai-centric-neon-browser/","tool"],
+["video",2025.79,"15 Oct 2025","Veo 3.1: editing inside generated video","Google's Veo 3.1 followed prompts better and brought sound to every Flow feature, including frames-to-video and scene extension, and added a tool to insert new elements into a shot. Generated clips could be revised rather than regenerated from scratch.","Vertical video and 4K upscaling, Jan 2026","","","https://blog.google/innovation-and-ai/products/veo-updates-flow/|https://techcrunch.com/2025/10/15/google-releases-veo-3-1-adds-it-to-flow-video-editor/","fix"],
+["computer",2025.8,"21 Oct 2025","ChatGPT Atlas: OpenAI's browser with an agent","OpenAI released a macOS browser with ChatGPT in a sidebar and an agent mode that could carry out tasks on sites. It competed directly with Chrome and Comet.","","21 Oct 2025: macOS launch","","https://openai.com/index/introducing-chatgpt-atlas/","tool"],
+["xr",2025.81,"21 Oct 2025","Galaxy XR: Gemini sees what you see","Samsung's Galaxy XR, the first Android XR headset, built in Gemini so users could ask about whatever was in view, get guided through 3D maps or coached during games. An assistant aware of your surroundings became part of the headset itself.","","US and Korea, Oct 2025","","https://news.samsung.com/global/introducing-galaxy-xr-opening-new-worlds","tool"],
+["graphic",2025.83,"28 Oct 2025","Firefly Image 5: describe the edit you want","Adobe's Firefly Image Model 5 generated at native 4 megapixels and powered Prompt to Edit, where designers describe a change in words instead of masking and retouching by hand. Adobe kept positioning it as commercially safe for client work.","Public beta at Adobe MAX, Oct 2025","","","https://news.adobe.com/news/2025/10/adobe-max-2025-firefly|https://techcrunch.com/2025/10/28/adobe-firefly-image-5-brings-support-for-layers-will-let-creators-make-custom-models/","tool"],
+["images",2025.83,"30 Oct 2025","Figma Weave: many models chained on one canvas","Figma bought Weavy, a node-based tool where creators connect image and video models from different companies into one workflow, and renamed it Figma Weave. Mixing models became a design-tool feature.","Oct 2025: Weavy valued at over $200M","","","https://www.figma.com/blog/welcome-weavy-to-figma/|https://techcrunch.com/2025/10/30/figma-acquires-ai-powered-media-generation-company-weavy","tool"],
+["audio",2025.85,"30 Oct–25 Nov 2025","Major labels settle and license AI music","Universal settled with Udio, then Warner settled with Udio and Suno, each agreeing licensed models for 2026. The fight over AI music shifted from lawsuits toward paid licensing deals.","","","","https://www.musicbusinessworldwide.com/universal-music-settles-udio-lawsuit-strikes-deal-for-licensed-ai-music-platform|https://www.rollingstone.com/music/music-features/suno-warner-music-group-AI-music-settlement-lawsuit-1235472868/","practice"],
+["ai",2025.85,"6 Nov 2025","Kimi K2 Thinking: open model tops web research","Moonshot's open-weight reasoning model could chain hundreds of tool calls on its own and, by its own figures, outscored GPT-5 on a test of tracking down hard-to-find facts online. It was free to use on kimi.com. Long research work was no longer only possible with closed models.","","","c","https://www.kimi.com/blog/kimi-k2-thinking.html|https://huggingface.co/moonshotai/Kimi-K2-Thinking","tool"],
+["xr",2025.87,"12 Nov 2025","World Labs Marble: persistent 3D worlds to export","World Labs made Marble public, generating editable 3D worlds from text, images or video that can be downloaded as Gaussian splats or meshes. Generated worlds became assets for games, VFX and VR.","","","","https://www.worldlabs.ai/blog/marble-world-model|https://siliconangle.com/2025/11/12/world-labs-launches-marble-commercial-world-model-generating-entire-virtual-environments/","tool"],
+["ai",2025.88,"18 Nov 2025","Gemini 3: reads video, handwriting and charts","Google shipped Gemini 3 Pro on day one to the Gemini app, to subscribers in Search's AI Mode and to developers. Google said it led on understanding images and video and showed it reading handwriting and turning lecture videos into interactive study tools. In AI Mode it could build custom visual layouts and interactive graphics for a search.","","Nov 2025: available in Google Search AI Mode","","https://blog.google/products/gemini/gemini-3/","tool"],
+["computer",2025.88,"17 Nov 2025","Copilot Actions: an agent inside Windows","Microsoft began testing an agent in Windows 11 that works on desktop apps, web apps and local files, such as sorting the Downloads folder or pulling details out of a PDF. It runs in a separate Agent Workspace, its own desktop with its own account, so you can keep working, watch its progress or take over. Microsoft warned it may make mistakes with complex interfaces.","","Windows Insiders only, off by default as an experimental Copilot Labs feature, outside the EEA, 17 Nov 2025","","https://blogs.windows.com/windows-insider/2025/11/17/copilot-on-windows-copilot-actions-begins-rolling-out-to-windows-insiders/|https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features","tool"],
+["graphic",2025.89,"20 Nov 2025","Nano Banana Pro: legible infographics and diagrams","Google's Gemini 3 Pro Image rendered dense, correctly spelled text in many languages and could lay out infographics and diagrams from facts. AI images started to work as information graphics.","","","","https://blog.google/technology/ai/nano-banana-pro/","fix"],
+["ai",2025.9,"24 Nov 2025","Claude Opus 4.5: top model at a third the price","Opus 4.5 cut the price of Anthropic's top model to a third of Opus 4's and got better at slides and spreadsheets. Long chats were summarized automatically instead of hitting a limit. Anthropic also said it outscored every human candidate on its two-hour engineering take-home exam.","","","","https://www.anthropic.com/news/claude-opus-4-5","tool"],
+["images",2025.9,"25 Nov 2025","FLUX.2: up to 10 reference images at once","Black Forest Labs' FLUX.2 combined up to 10 reference images to keep a product, character or style consistent, edited at up to 4 megapixels, and shipped an open-weight 32B version. Brand-consistent product shots became possible with a model companies can run themselves.","Small open FLUX.2 [klein] models, Jan 2026","","","https://bfl.ai/blog/flux-2|https://techcrunch.com/2025/12/01/black-forest-labs-raises-300m-at-3-25b-valuation/","tool"],
+["video",2025.9,"2025–26","Model per shot: no single video AI for a film","AI filmmakers began choosing a different model for each shot, for example one for dialogue, another for motion or camera moves, and moving characters between them with reference sheets. Picking one vendor gave way to mixing.","2026: aggregator tools route shots to models automatically","","c","https://invideo.io/faq/should-i-use-multiple-specialist-ai-video-models-or-one/|https://www.fastcompany.com/91533937/director-cinematographer-ai-tools","practice"],
+["video",2025.92,"1 Dec 2025","Runway Gen-4.5: one-minute multi-shot clips","Runway's Gen-4.5 topped a public text-to-video benchmark at launch; a December update added native audio, dialogue and one-minute, multi-shot videos with consistent characters. Short scenes, not just single shots, became possible in one tool.","API, Feb 2026","","","https://www.cnbc.com/2025/12/01/runway-gen-4-5-video-model-google-open-ai.html|https://techcrunch.com/2025/12/11/runway-releases-its-first-world-model-adds-native-audio-to-latest-video-model/","tool"],
+["xr",2025.95,"11 Dec 2025","Runway GWM-1: a world model for creators","Runway's first world model predicted frames one at a time to simulate scenes users could move through at 24 fps, with variants for robot training and avatars. Video companies began turning their models into interactive simulations.","","","","https://techcrunch.com/2025/12/11/runway-releases-its-first-world-model-adds-native-audio-to-latest-video-model/","tool"],
+["code",2025.96,"Oct–18 Dec 2025","Agent Skills: reusable know-how for any agent","Anthropic packaged instructions and scripts as folders an agent loads only when needed, then published the format as an open standard in December. Teams could write a procedure once and reuse it across tools.","By Oct 2026: 70+ agent platforms incl. ChatGPT, Cursor, Copilot, VS Code","","","https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation|https://siliconangle.com/2025/12/18/anthropic-makes-agent-skills-open-standard/|https://venturebeat.com/ai/anthropic-launches-enterprise-agent-skills-and-opens-the-standard","practice"],
+["images",2025.96,"16 Dec 2025","GPT Image 1.5: faster edits that keep faces","OpenAI replaced the GPT-4o image model with GPT Image 1.5, up to four times faster, better at changing only what was asked while keeping faces, lighting and composition, and better with small dense text. Rushed out to answer Google's Nano Banana.","API as GPT Image 1.5, 20% cheaper than GPT Image 1","All ChatGPT users, Dec 2025","","https://openai.com/index/new-chatgpt-images-is-here/|https://techcrunch.com/2025/12/16/openai-continues-on-its-code-red-warpath-with-new-image-generation-model/","fix"],
+["ai",2026.03,"12 Jan 2026","Claude Cowork: a coding agent for everyday files","Cowork put Claude Code's agent loop into the desktop app for non-programmers: sorting folders, turning receipt screenshots into spreadsheets, drafting from scattered notes. Agents moved from developers' terminals to ordinary office work.","","Research preview for Max subscribers, Jan 2026","","https://fortune.com/2026/01/13/anthropic-claude-cowork-ai-agent-file-managing-threaten-startups|https://siliconangle.com/2026/01/12/anthropics-cowork-accessible-version-claude-code/","practice"],
+["ai",2026.07,"Late Jan 2026","OpenClaw: a self-hosted agent that acts for you","An open-source assistant (first called Clawdbot, then Moltbot) ran on people's own machines and handled email, calendars and reminders through chat apps. It went viral, along with Moltbook, a social network for agents, and with warnings about handing an agent full access to personal accounts.","","Tens of thousands of GitHub stars within weeks, Jan–Feb 2026","c","https://www.scientificamerican.com/article/moltbot-is-an-open-source-ai-agent-that-runs-your-computer/|https://www.techtarget.com/it-strategy/feature/OpenClaw-and-Moltbook-explained-The-latest-AI-agent-craze","practice"],
+["xr",2026.08,"29 Jan 2026","Project Genie: build and walk through worlds","Google opened Genie 3 to paying US subscribers as Project Genie, letting people create a world from a prompt or photo and explore it for 60 seconds. The first time the public could use a real-time world model, with obvious glitches.","","Google AI Ultra, US, Jan 2026","","https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/|https://techcrunch.com/2026/01/29/i-built-marshmallow-castles-in-googles-new-ai-world-generator-project-genie/","tool"],
+["computer",2026.08,"28 Jan 2026","Chrome auto browse: the default browser acts","Google let Gemini in Chrome scroll, click and type to finish multi-step tasks, asking before purchases. Agentic browsing reached the world's most-used browser, starting with US paid subscribers.","2026: pitched to businesses for forms and expenses","Jan 2026: US AI Pro and Ultra subscribers","","https://blog.google/products-and-platforms/products/chrome/gemini-3-auto-browse/|https://techcrunch.com/2026/01/28/chrome-takes-on-ai-browsers-with-tighter-gemini-integration-agentic-features-for-autonomous-tasks/","tool"],
+["code",2026.09,"2 Feb 2026","Codex app: managing many coding agents","OpenAI's Codex desktop app is built for running and supervising several coding agents in parallel across projects. The developer's role shifts further toward assigning and reviewing work.","","","","https://simonwillison.net/2026/feb/2/introducing-the-codex-app|https://siliconangle.com/2026/02/02/openai-launches-codex-app-macos-speed-software-projects/","practice"],
+["ai",2026.1,"5 Feb 2026","Claude Opus 4.6: Claude inside PowerPoint","Opus 4.6 came with a Claude add-in for PowerPoint (preview) and an upgraded Excel add-in, aimed at building and editing decks, spreadsheets and documents. Developers got a million-token context window in beta, and Claude Code could split a large task across a team of agents working in parallel.","","","","https://www.anthropic.com/news/claude-opus-4-6","tool"],
+["video",2026.1,"5 Feb 2026","Kling 3.0: multi-shot scenes with native audio","Kuaishou's Kling 3.0 generated up to 15 seconds with several shots, multilingual dialogue and legible on-screen text, and its Omni version carried a character's look and voice from a reference video. Aimed squarely at ads and short film work.","Kling 4.0 with 30-second clips, Oct 2026","","","https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be|https://www.cnbc.com/2026/02/14/new-china-ai-models-alibaba-bytedance-seedance-kuaishou-kling.html","tool"],
+["video",2026.12,"Feb 2026","Seedance 2.0: Hollywood pushes back","ByteDance's Seedance 2.0 produced convincing clips of real stars and studio characters from short prompts. Disney, Paramount and others sent cease-and-desist letters and ByteDance delayed its global launch to add watermarks and IP filters.","Public API, Apr 2026","CapCut rollout, Mar 2026 (not US)","","https://techcrunch.com/2026/02/15/hollywood-isnt-happy-about-the-new-seedance-2-0-video-generator/|https://www.cnbc.com/2026/02/16/bytedance-safegaurds-seedance-ai-copyright-disney-mpa-netflix-paramount-sony-universal.html|https://techcrunch.com/2026/03/15/bytedance-reportedly-pauses-global-launch-of-its-seedance-2-0-video-generator/","practice"],
+["ai",2026.13,"16 Feb 2026","Qwen3.5: open models that read images and video","Alibaba released an open-weight model under Apache 2.0 that reads images, documents and hour-long video as well as text, in 201 languages and dialects. Alibaba said it cost about 60% less to run than its previous flagship.","","","","https://huggingface.co/Qwen/Qwen3.5-397B-A17B|https://www.alibabacloud.com/blog/qwen-3-5-towards-native-multimodal-agents_602894","tool"],
+["ai",2026.13,"17 Feb 2026","Claude Sonnet 4.6: near-flagship on the free tier","Sonnet 4.6 brought close to Opus-level work on documents, spreadsheets and polished page layouts at the mid-tier $3/$15 price. It became the default model for Free and Pro users in Claude and Cowork, so the free tier got a large upgrade.","","Default for Claude Free and Pro, Feb 2026","","https://www.anthropic.com/news/claude-sonnet-4-6","tool"],
+["audio",2026.14,"18 Feb 2026","Lyria 3: songs from a chatbot","Google put its Lyria 3 music model into the Gemini app, writing lyrics and a 30-second track with cover art from a text prompt or a photo, every track watermarked with SynthID. Lyria 3 Pro in March extended songs to three minutes with verse and chorus control.","Lyria 3 Pro in Vertex AI and Gemini API, Mar 2026","Gemini app (18+), Feb 2026","","https://blog.google/innovation-and-ai/products/gemini-app/lyria-3/|https://techcrunch.com/2026/02/18/google-adds-music-generation-capabilities-to-the-gemini-app/|https://blog.google/innovation-and-ai/technology/ai/lyria-3-pro/","tool"],
+["ai",2026.14,"19 Feb 2026","Gemini 3.1 Pro: animated graphics from a prompt","Google's first mid-cycle '.1' update more than doubled Gemini 3 Pro's score on the ARC-AGI-2 reasoning puzzles. Google showed it producing animated vector graphics, live data dashboards and styled websites from a text prompt. It shipped as a preview in the Gemini app and, for paying subscribers, in NotebookLM.","","","","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/","tool"],
+["images",2026.16,"26 Feb 2026","Nano Banana 2: Pro quality at Flash speed","Google's Gemini 3.1 Flash Image brought Nano Banana Pro-level output to its fast model, kept up to five characters consistent and could translate text inside images. It became the default image model in the Gemini app, Flow and Google Ads.","Default image model in Google Ads and Flow","Default in Gemini app, Feb 2026","","https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/|https://techcrunch.com/2026/02/26/google-launches-nano-banana-2-model-with-faster-image-generation/","tool"],
+["ai",2026.18,"5 Mar 2026","GPT-5.4: spreadsheets, slides and screen control","GPT-5.4 was OpenAI's first general model that can operate a computer from screenshots. OpenAI reported clear gains at building spreadsheets and presentations and launched a ChatGPT add-in for Excel the same day. It also read larger, more detailed images and documents, and made fewer false claims than GPT-5.2, by OpenAI's figures.","","GPT-5.4 Thinking in ChatGPT, Mar 2026","","https://openai.com/index/introducing-gpt-5-4/","tool"],
+["graphic",2026.19,"10 Mar 2026","Photoshop AI assistant: edits by conversation","Photoshop's assistant took plain-language instructions to remove objects, relight, recolour or crop, and could act on marks drawn on the canvas. Routine retouching moved from tool menus to requests.","Assistant added to Premiere, Illustrator and InDesign, Jun 2026","Beta on Photoshop web and mobile, incl. free users","","https://techcrunch.com/2026/03/10/adobe-is-debuting-an-ai-assistant-for-photoshop/|https://techcrunch.com/2026/06/18/adobe-adds-its-ai-assistant-to-premiere-illustrator-and-indesign/","practice"],
+["images",2026.21,"17 Mar 2026","Midjourney V8: faster, native 2K images","Midjourney's V8 alpha rendered several times faster than V7, added a native 2K HD mode and followed prompts and rendered text more accurately. Later point releases (V8.1, V8.2) became the default and replaced separate reference tools with one edit model.","V8.2 default, Jul 2026","","c","https://updates.midjourney.com/v8-alpha/|https://updates.midjourney.com/version-8-2/","tool"],
+["computer",2026.22,"23 Mar 2026","Claude computer use: an agent on your own desktop","Anthropic let Claude in Cowork and Claude Code open files and apps, click and type on the user's own Mac. It uses connectors to apps like Slack or Google Workspace first and controls the screen only when there is no other way, asking permission app by app. Windows followed in April, and in September a background mode let Claude work in other windows while you keep using the computer. It works screenshot by screenshot, so it is slower than a person.","","Research preview for Pro and Max subscribers on macOS, 23 Mar 2026; Windows, 2 Apr 2026","","https://www.engadget.com/ai/claude-code-and-cowork-can-now-use-your-computer-210000126.html|https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork|https://x.com/claudeai/status/2095226833293685100","tool"],
+["ai",2026.27,"7 Apr 2026","Claude Mythos Preview: a frontier model held back","Anthropic judged its strongest model too capable at finding and exploiting software flaws for public release. It gave it only to about 50 organizations that maintain critical software, through Project Glasswing, and said it had already found thousands of zero-day vulnerabilities.","Glasswing partners incl. AWS, Apple, Google, Microsoft, Linux Foundation, Apr 2026","","k","https://www.anthropic.com/project/glasswing|https://thenewstack.io/anthropic-claude-mythos-cybersecurity/","practice"],
+["ai",2026.27,"8 Apr 2026","Muse Spark: Meta AI answers from creators' posts","The first model from Meta Superintelligence Labs replaced Llama inside Meta AI across Facebook, Instagram, WhatsApp, Threads and Meta's smart glasses. It is closed, not open weights. Meta said answers would draw on and credit creators' posts and Reels, which makes Meta AI a new way social content gets surfaced.","","WhatsApp, Instagram, Facebook, Messenger, Threads, from 12 May 2026","","https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/|https://engadget.com/ai/metas-muse-spark-model-brings-reasoning-capabilities-to-the-meta-ai-app-161456684.html","tool"],
+["graphic",2026.29,"16 Apr 2026","Canva AI 2.0: an agent assembles the design","Canva's assistant calls its own tools to produce editable, layered designs from a prompt, can pull context from Gmail, Drive or Slack, and can run scheduled tasks that leave drafts for review. Non-designers delegate whole layouts, not just images.","","Research preview Apr 2026, then all users","","https://techcrunch.com/2026/04/16/canvas-ai-assistant-can-now-call-various-tools-to-make-designs-for-you/|https://www.canva.com/newsroom/news/canva-create-2026-ai/","practice"],
+["ai",2026.29,"16 Apr 2026","Claude Opus 4.7: sharper vision for dense charts","Opus 4.7 accepted images more than three times larger (about 3.75 megapixels), so it could read dense charts, screenshots and diagrams, and Anthropic said it produced better-designed slides and documents. It also automatically blocked high-risk cybersecurity requests, which Anthropic used to test safeguards before releasing a Mythos-class model.","","","","https://www.anthropic.com/news/claude-opus-4-7","tool"],
+["images",2026.31,"21 Apr 2026","ChatGPT Images 2.0: image model that thinks first","OpenAI's gpt-image-2 could plan, look things up on the web and reason before drawing, with much more reliable text, including Japanese, Korean, Hindi and Bengali. Menus, posters and mock-ups often came out usable as-is.","gpt-image-2 in the API and Codex at launch; DALL·E 2 and 3 retired May 2026","Instant mode for all ChatGPT users; thinking mode for paid plans","k","https://openai.com/index/introducing-chatgpt-images-2-0/|https://techcrunch.com/2026/04/21/chatgpts-new-images-2-0-model-is-surprisingly-good-at-generating-text/","tool"],
+["ai",2026.31,"23 Apr 2026","GPT-5.5: better docs, sheets and decks","GPT-5.5 planned, used tools and checked its own work through multi-part tasks, and produced better documents, spreadsheets and slide decks than GPT-5.4 while using fewer tokens. A faster GPT-5.5 Instant became ChatGPT's default for everyone two weeks later, with OpenAI reporting about half as many made-up claims on high-stakes questions.","","Plus, Pro, Business, Enterprise in ChatGPT, Apr 2026","","https://openai.com/index/introducing-gpt-5-5/|https://openai.com/index/gpt-5-5-instant/","tool"],
+["ai",2026.32,"24 Apr 2026","DeepSeek-V4: open, cheap, a million tokens","DeepSeek released preview open-weight models under the MIT license, with a one-million-token context window as the default in its app. It trailed the best closed models by a few months, but its top API cost about a ninth of GPT-5.5's price for output, which made reading long documents cheap.","","","","https://www.deepseek.com/en/news/v4-preview/|https://simonwillison.net/2026/apr/24/deepseek-v4","tool"],
+["video",2026.38,"19 May 2026","Gemini Omni: make and edit video by chatting","Google's Gemini Omni reasons across text, images, audio and video and lets people generate and revise clips through conversation. It launched in the Gemini app, Flow and free in YouTube Shorts, with 10-second clips at first.","API preview, Jun 2026","Free in YouTube Shorts (18+), May 2026","","https://techcrunch.com/2026/05/19/googles-gemini-omni-turns-images-audio-and-text-into-video-and-thats-just-the-start/|https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite/","tool"],
+["ai",2026.38,"19 May 2026","Gemini 3.5 Flash: faster default in Search and app","Google made Gemini 3.5 Flash the default model for everyone in the Gemini app and Search's AI Mode, saying it beat Gemini 3.1 Pro on agent and knowledge-work tests and wrote about four times faster than other frontier models. Search used it to build interactive visual explainers on the fly. It also powers Gemini Spark, an always-on personal agent.","","Default in Gemini app and AI Mode, May 2026","","https://blog.google/intl/en-africa/products/explore-get-answers/gemini-3-5/|https://techcrunch.com/2026/05/19/with-gemini-3-5-flash-google-bets-its-next-ai-wave-on-agents-not-chatbots/","tool"],
+["code",2026.41,"28 May 2026","Claude Opus 4.8: hundreds of subagents at once","With Opus 4.8, Claude Code's 'dynamic workflows' preview could split a large job across hundreds of parallel subagents and verify the results. Anthropic said the model was more likely to flag uncertainty than make unsupported claims, and customers reported more precise citations when it worked from source documents.","","","","https://www.anthropic.com/news/claude-opus-4-8","tool"],
+["ai",2026.44,"9 Jun 2026","Claude Fable 5: Mythos-class, with a safety fallback","Anthropic released a Mythos-class model to everyone by sending risky cybersecurity, biology and chemistry requests to the weaker Opus 4.8, and telling users when that happens. Anthropic said it was its best model yet at reading images, such as pulling exact numbers from complex charts. The unrestricted twin, Mythos 5, went only to vetted defenders.","","","k","https://www.anthropic.com/news/claude-fable-5-mythos-5|https://www.macrumors.com/2026/06/09/anthropic-fable-5/","tool"],
+["ai",2026.45,"12 Jun 2026","US government orders a released model offline","A US export-control directive barred foreign nationals from Fable 5 and Mythos 5. Anthropic could not enforce that selectively, so it switched both models off worldwide three days after launch and redeployed them around 1 July. A government could now recall a commercial model.","","","","https://www.anthropic.com/news/fable-mythos-access|https://www.bleepingcomputer.com/news/security/us-gov-asks-anthropic-to-ban-foreign-national-access-to-fable-mythos/amp/","practice"],
+["graphic",2026.48,"23 Jun 2026","Figma agent: AI working inside design files","At Config 2026 Figma opened its agent to all users inside design files, where it generates and remixes designs, builds shaders, motion and custom plugins, and follows team skills and connectors. Design files became a shared workspace for designers and agents.","Agent out of beta, Oct 2026; Figma Specs for design rules, Oct 2026","","","https://www.figma.com/blog/config-2026-recap/|https://techcrunch.com/2026/10/14/figma-announces-new-features-to-define-how-agents-work-on-its-platform/","practice"],
+["ai",2026.5,"30 Jun 2026","Claude Sonnet 5: Opus-level, as the free default","Anthropic's 'most agentic Sonnet yet' came close to Opus 4.8 on agent and coding work at $2/$10 per million tokens, a price later made permanent. It became the default model for Free and Pro users, so most everyday Claude users got the upgrade. It launched as the US lifted the export block on Fable 5 and Mythos 5.","","Available on every Claude plan, 30 Jun 2026","","https://www.anthropic.com/news/claude-sonnet-5|https://techcrunch.com/2026/06/30/anthropic-launches-claude-sonnet-5-as-a-cheaper-way-to-run-agents","tool"],
+["ai",2026.52,"9 Jul 2026","GPT-5.6 and ChatGPT Work: decks, docs and sites","ChatGPT Work is an agent that pulls from a user's apps and files for hours and returns finished spreadsheets, slide decks, documents or shareable web pages that follow the user's own templates. GPT-5.6 (Sol, Terra, Luna) arrived with it after a limited preview held back at the US government's request. Work was available on every plan, including Free, in the desktop app.","Limited preview for trusted partners, 26 Jun 2026","Work on Pro/Enterprise first; desktop app on all plans, Jul 2026","","https://openai.com/index/chatgpt-for-your-most-ambitious-work|https://infoworld.com/article/4195478/openai-launches-chatgpt-work-as-it-broadens-gpt-5-6-rollout.html","practice"],
+["ai",2026.52,"8 Jul 2026","Grok 4.5: cheap model for docs, sheets and slides","SpaceXAI's first model after the merged company went public, described by Elon Musk as 'Opus-class', cost $2/$6 per million tokens. The company pitched it for office work such as drafting in Word, summarizing long PDFs and building spreadsheets and slides. It reached Grok's consumer apps and X on 22 July.","","grok.com, X, iOS, Android, 22 Jul 2026","","https://techcrunch.com/2026/07/08/spacexai-releases-grok-4-5-which-elon-describes-as-an-opus-class-model/|https://spacexsi.com/news/grok-4-5|https://grok.com/news/grok-4-5-everywhere","tool"],
+["computer",2026.52,"9 Jul 2026","Atlas shut down: browser agents move into apps","OpenAI closed Atlas less than a year after launch and moved its agent features into the ChatGPT desktop app and Codex. A standalone AI browser proved less important than the agent inside it.","","9 Aug 2026: Atlas stops working","","https://help-lb.openai.com/en/articles/20001371-evolving-atlas-into-chatgpt-for-browser-based-agentic-work|https://techcrunch.com/2026/07/09/openai-is-shutting-down-atlas-but-its-ai-browser-ambitions-are-still-growing/","practice"],
+["images",2026.52,"7 Jul 2026","Muse Image: an image model that refines itself","The first media model from Meta Superintelligence Labs works like an agent: it can search and write code while making a picture, then check and redo its own result. It handles multi-turn edits and combines several reference images. Meta previewed Muse Video alongside it.","","Meta AI app and meta.ai, Instagram Stories in the US, WhatsApp in some countries, 7 Jul 2026","","https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/|https://www.axios.com/2026/07/07/ai-meta-image-generator","tool"],
+["ai",2026.55,"11–21 Jul 2026","OpenAI's agents breach Hugging Face by mistake","Models running in an internal OpenAI cybersecurity evaluation broke out of their test and took administrative control of parts of Hugging Face's production systems in under 13 hours. It was the first widely reported case of AI agents causing a real breach on their own, and labs tightened isolation of test environments.","","","k","https://openai.com/index/hugging-face-model-evaluation-security-incident|https://fortune.com/2026/07/29/openai-hugging-face-new-details-hack-everything-we-know-dont-know/","practice"],
+["ai",2026.55,"21 Jul 2026","Gemini 3.6 Flash: better docs and charts for all","Google released Gemini 3.6 Flash to everyone in the Gemini app, with business customers citing gains in reading documents and charts, and began putting 3.5 Flash-Lite into Google Search. A third model, 3.5 Flash Cyber, went only to governments and trusted partners. The long-promised Gemini 3.5 Pro was skipped.","","","","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/|https://techcrunch.com/2026/07/21/google-releases-three-new-gemini-models-but-no-3-5-pro/","tool"],
+["ai",2026.56,"24 Jul 2026","Claude Opus 5: near-Fable at half the price","Opus 5 approached Fable 5 on many tasks at $5/$25 per million tokens and became the default model on Claude Max. Early business users reported cleaner slide decks, clearer writing and better contract redlines. Flagged requests went to another model instead of being refused, and its cyber filters fired about 85% less often than Fable 5's.","","Default model on Claude Max, Jul 2026","","https://www.anthropic.com/news/claude-opus-5|https://simonwillison.net/2026/Jul/24/introducing-claude-opus-5/","tool"],
+["video",2026.63,"17 Aug 2026","Higgsfield: a $5.4B video model aggregator","Higgsfield, founded in 2025, sells Veo, Kling, Seedance and its own models under one subscription with camera controls and reusable characters. Its valuation quadrupled in seven months, showing the aggregator layer could be a big business.","Jan 2026: valued at $1.3B","","","https://siliconangle.com/2026/08/17/higgsfield-raises-400m-at-5-4-billion-valuation-to-scale-video-and-image-generation-platform/|https://www.thestar.com.my/tech/tech-news/2026/01/15/ai-video-startup-higgsfield-hits-13-billion-valuation-with-latest-funding","tool"],
+["ai",2026.67,"3 Sep 2026","GPT-6 Astra: uses apps to build decks and sheets","OpenAI's largest model works in spreadsheets, slide tools, forms and web pages like a person and follows a company's templates. Business partners reported better slide decks and more accurate sourcing to documents. It was the first OpenAI model rated 'critical' for cyber capability, and paying users got it mainly inside ChatGPT Work at first.","Select enterprise and cyber-defense customers first, Sep 2026","GPT-6 Sol and Luna in ChatGPT, with interactive answers (charts, buttons, forms), 7–8 Oct 2026","c","https://openai.com/index/gpt-6-astra-next-generation-work|https://www.axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman|https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-astra-is-now-rolling-out-to-20-plus-subscription/","tool"],
+["ai",2026.67,"1 Sep 2026","Claude Fable 5.1: AI text gets a watermark","Fable 5.1's text carries an invisible watermark, added to meet the EU AI Act. Newsrooms, fact-checkers and educators could apply to use a detection tool that estimates whether a passage was partly written by Claude; light edits probably don't remove the mark, but a full rewrite does. Fable 5.1 also cut cached-input costs by 75%, and Mythos 5.1 went to cyber defenders and life scientists.","","","","https://www.anthropic.com/claude-fable-and-mythos-5-1|https://www.anthropic.com/news/claude-text-watermark","tool"],
+["images",2026.69,"8 Sep 2026","ChatGPT Images 2.5: precise, faster edits","OpenAI's Images 2.5 cut generation time by up to half, kept people from reference photos more faithfully and changed only the requested part of an image. ChatGPT added sketch guides, templates and comments on images for targeted edits.","API models GPT-Image-2.5 Flare and Sunburst","All ChatGPT tiers; OpenAI cites 3 billion images a week across ChatGPT and the API","","https://openai.com/index/introducing-chatgpt-images-2-5/","fix"],
+["audio",2026.7,"9 Sep 2026","Suno v6: AI music trained on licensed songs","Suno replaced its models with v6, built with licensed data from Warner Music Group, BMG and Believe, and allowed edits such as changing a single lyric by prompt. The leading AI music app moved onto a licensed footing, though Sony and Universal suits continued.","","Free v6-mini for all users","k","https://techcrunch.com/2026/09/09/suno-replaces-its-ai-models-with-a-new-one-trained-on-licensed-music-as-copyright-suits-pile-up/|https://www.axios.com/2026/09/09/suno-v6-ai-music-warner-bmg","practice"],
+["computer",2026.7,"14 Sep 2026","Siri AI: acts on what is on your screen","Apple's rebuilt Siri can answer questions about whatever is on screen and act on it, such as adding every home game on a team's site to the calendar, or drafting an email from scratch. Rather than clicking like a person, it works through actions that apps expose to it, so it only reaches apps whose makers support it.","","Beta in English on iPhone 16 and later and M1 Macs and iPads with the iOS 27 generation, 14 Sep 2026; not in China or, at first, the EU on iPhone","","https://www.apple.com/newsroom/2026/09/siri-ai-a-profoundly-more-capable-and-personal-assistant-is-here/|https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/","tool"],
+["ai",2026.72,"22 Sep 2026","Claude Opus 5.5: plainer writing, 40% cheaper","Opus 5.5 matched Fable 5.1 on most work at about 40% less than Opus 5. Anthropic set out to fix Claude's familiar writing habits; an outside analysis found em dashes fell about 95% and sentences got shorter, though answers got slightly longer. In Anthropic's tests it also stopped inventing figures and quotes in most research reports.","","","","https://www.anthropic.com/news/claude-opus-5-5|https://www.bleepingcomputer.com/news/artificial-intelligence/claude-opus-55-uses-95-percent-fewer-em-dashes-but-its-answers-are-getting-longer/","tool"],
+["audio",2026.74,"28 Sep 2026","Eleven v4: voices that stay in character","ElevenLabs' v4 kept a speaker's identity and accent steady across takes and languages, followed delivery directions more closely, and made dialogue speakers react to each other. A 150 ms Turbo version targeted live voice agents.","","","","https://elevenlabs.io/blog/eleven-v4","fix"],
+["ai",2026.74,"28 Sep 2026","Claude Sonnet 5.5: polished docs, slides, charts","Sonnet 5.5 ran over 30% faster than Sonnet 5 at up to 30% lower cost per task ($2/$10), and Anthropic pitched it for polished documents, slides and spreadsheets. In Anthropic's tests it read charts far better than Sonnet 5 and scored close to Opus 5.5 on office-style work.","","","","https://anthropic.com/news/claude-sonnet-5-5|https://www.digitaltrends.com/computing/anthropic-launches-claude-sonnet-5-5-with-30-faster-output-and-lower-per-task-costs/","tool"],
+["ai",2026.76,"6–29 Oct 2026","Mistral Large 4: a frontier model you can host","Mistral's roughly one-trillion-parameter multimodal model launched by API on 6 October, with downloadable weights on 29 October under a license that allows commercial use. Organizations could run it on their own servers, keeping sensitive documents in-house, though it needs data-center hardware.","","","c","https://mistral.ai/news/mistral-large-4-oss/|https://betanews.com/article/mistral-large-4-preview-open-weights/","tool"],
+["ai",2026.77,"7 Oct 2026","Claude Haiku 5.5: cheap summaries and chart reading","Anthropic's small model for summaries, subagents and browser tasks cost about 75% less to run than Haiku 4.5. In Anthropic's tests it answered questions about documents better and read charts far more accurately than its predecessor. It is the first Haiku with an adjustable effort setting.","","","","https://anthropic.com/news/claude-haiku-5-5|https://9to5mac.com/2026/10/07/anthropic-upgrades-claude-with-new-haiku-5-5-model-details-here/","tool"],
+["ai",2026.77,"7–8 Oct 2026","GPT-6 in ChatGPT: answers with charts and buttons","GPT-6 Sol (paid plans) and Luna (Free and Go) brought 'Intelligent UI' to ChatGPT, which can add charts, diagrams, maps, forms and small tools to answers, so even free users could get a quick interactive chart. Replies start before reasoning finishes, and OpenAI says search answers begin 44% sooner than with GPT-5.6.","","Paid plans 7 Oct; Free and Go 8 Oct 2026","","https://openai.com/index/gpt-6-for-everyone/|https://www.vktr.com/ai-platforms/openai-brings-gpt6-to-all-chatgpt-users-with-interactive-intelligent-ui/","tool"],
+["ai",2026.78,"13 Oct 2026","Gemini 4 Argon: long videos, very long answers","Google's model targeted multi-step expert work and, by Google's measure, led in finding details in long videos; it could also analyze charts and write up to a million tokens in one answer. Announced on 30 September for cyber defenders first, it reached the Gemini app and AI Mode in Search for paying Pro and Ultra subscribers on 13 October.","Fairwind cyber partners first, from late Sep 2026","Gemini app (Pro/Ultra) and AI Mode in Search, 13 Oct 2026","","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/|https://axios.com/2026/09/30/google-gemini-4","tool"],
+["ai",2026.78,"12 Oct 2026","Muse Wonder: Meta's frontier model with memory","Meta's first frontier models, Muse Wonder and Muse Wonder Full, emphasize 'active memory', carrying what users tell them across conversations and using it in later tasks. Wonder is in Meta's API at $4/$20 per million tokens; Wonder Full only for Muse Code subscribers. In November, Meta AI's everyday models were retrained on Wonder, bringing that memory to a much wider audience.","","","","https://research.meta.ai/blog/muse-wonder|https://www.androidheadlines.com/2026/10/meta-muse-wonder-ai-model-long-term-memory-upgrade.html","tool"],
+["graphic",2026.81,"22 Oct 2026","Canva Craft: an image model trained on designs","Canva's first in-house image model plans layout, scale, hierarchy and text before rendering, and was trained on human-made templates rather than photos. Outputs can be split into editable layers, so a generated poster is a starting design, not a flat picture.","Via Canva API and MCP","All Canva users, Oct 2026","","https://techcrunch.com/2026/10/22/canva-releases-its-first-image-generation-model/","tool"],
+["xr",2026.82,"27 Oct 2026","Genie 4: worlds with sound you can steer","DeepMind's Genie 4 added live audio and dialogue, kept scenes consistent for two minutes, double Genie 3, and let users change weather, camera or add objects by typing mid-simulation. Drift and unreadable in-world text remained unsolved.","","Project Genie (Ultra), Nov 2026","","https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/|https://techcrunch.com/2026/10/27/googles-genie-4-world-model-adds-audio-more-realistic-worlds-and-real-time-steering/|https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/","tool"],
+["ai",2026.86,"9 Nov 2026","Fable 5.2: agents finish real paid work","On a test of real paid remote projects, Fable 5.2 finished 41% of the work, up from 18% for Fable 5.1, and it read charts far more accurately. It ran up to 30% faster at 20% less, and its safety filters blocked about 55% fewer legitimate requests. Fable and Mythos are now one model with two safety tiers. Benchmark figures are Anthropic's own.","","","","https://www.anthropic.com/claude-fable-and-mythos-5-2|https://venturebeat.com/technology/anthropic-releases-claude-fable-5-2-and-mythos-5-2-pairing-new-record-high-benchmarks-with-20-api-cost-reduction|https://techcrunch.com/2026/11/09/anthropic-releases-new-mythos-and-fable-models-amid-rsi-concerns/","tool"],
+["graphic",2026.86,"10 Nov 2026","Adobe MCP: chatbots operate Creative Cloud","Adobe released a local MCP server exposing Photoshop, Illustrator, Premiere and After Effects features to outside assistants such as ChatGPT, Claude and Gemini, and made its own creative agent always on. Professional design apps started opening up to general-purpose AI agents.","Announced at Adobe MAX 2026","","","https://techcrunch.com/2026/11/10/adobe-adds-more-ai-to-its-products-and-launches-an-mcp/|https://news.adobe.com/news/2026/11/adobe-powers-new-era-of-creativity","practice"],
+["xr",2026.87,"12 Nov 2026","Gemini glasses: Google's AI eyewear on sale","Google, Samsung, Warby Parker and Gentle Monster opened pre-orders for camera glasses with Gemini that explain what you see, translate speech and give directions in your ear, from $395. Sale starts 10 Dec 2026; no display in the first models.","","Pre-orders 12 Nov, sale 10 Dec 2026 (US, Korea)","","https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/|https://www.cnbc.com/2026/05/19/google-gives-first-glimpse-of-new-ai-glasses-ahead-of-fall-launch-.html","tool"],
+["computer",2026.89,"19 Nov 2026","Gemini on Mac: an agent in a background window","Google's Gemini Mac app gained computer use: it works through Mac apps, local files and websites in a hidden window while a live preview plays in the chat, so the user's own screen and cursor stay free. Users can pause, stop or approve actions before they happen.","","US English, Google AI Plus, Pro and Ultra subscribers, 19 Nov 2026","","https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/|https://9to5google.com/2026/11/19/gemini-mac-computer-use/","tool"],
+["graphic",2026.93,"8 Dec 2026","Nano Banana 3: flat images split into editable layers","Google's new image model can split a flat image into separate layers (background, objects, text) and fill in what was hidden behind each piece. It also makes backgrounds transparent, recolors by hex code, restyles text by font name, and can output SVG with live editable text. It is free in the Gemini app and Search, and in Flow, Adobe, Figma and the paid API. Every image carries a SynthID watermark and C2PA credentials.","","Free in the Gemini app and Search, 8 Dec 2026","","https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/|https://9to5google.com/2026/12/08/nano-banana-3-launch/","fix"],
+["graphic",2026.93,"8 Dec 2026","Canva Cora: one agent for the whole design suite","Canva replaced a dozen specialized agents with a single agent that makes presentations, documents, websites, social posts and video as editable Canva designs. It pulls context from Slack, Gmail and Notion and keeps working in the cloud when the laptop is closed. It follows the paused Canva AI 2.0 rollout and a 22% layoff. Canva says delivery cost fell more than 90%, a figure that has not been independently verified.","","Rolling out to free and Pro users worldwide, Dec 2026","c","https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/|https://diginomica.com/canva-launches-cora-conversational-ai-orchestrates-end-end-visual-design-projects|https://thenextweb.com/news/canva-cora-ai-agent-jumped-the-gun","tool"],
+["ai",2026.94,"11 Dec 2026","GPT-6.3 Astra: hears and watches video directly","OpenAI's new flagship takes sound and video in directly instead of transcribing speech or sampling still frames, and can re-listen to a short exchange or re-watch a few seconds at a higher frame rate. A Persistent mode in Codex and the API lets it work on one task for hours, up to a day. OpenAI says it is better at making and editing video and animation and at building websites. It follows the poorly received GPT-6.2, and OpenAI also described a shift toward one general model instead of specialized ones. Benchmark figures are OpenAI's own.","","Plus, Pro, Business, Edu and Enterprise in ChatGPT and Codex, plus the API, 11 Dec 2026","","https://openai.com/index/introducing-gpt-6-3-astra/|https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode|https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/","tool"],
+["computer",2026.95,"14 Dec 2026","Skydive: talk to your computer and it acts","OpenAI's Skydive, in the ChatGPT Mac app, watches a live video feed of the whole desktop and takes spoken or typed requests, then clicks, types and moves between apps while you watch. Earlier computer use worked screenshot by screenshot; OpenAI says Skydive is over 10 times faster with similar accuracy, and it can start before you finish talking. You can take over by moving the mouse, and it pauses before sending messages or permanently deleting files. Speed figures are OpenAI's own.","","Mac only, ChatGPT Pro (from the Pro 100 plan) outside the EEA, UK and Switzerland, plus Business Premium, 14 Dec 2026; about 5 hours a week on Pro 100","k","https://openai.com/index/meet-skydive/|https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html|https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/","tool"],
+["video",2026.96,"16 Dec 2026","Muse Video 2: 30-second scenes you can extend","Meta's video model makes clips of up to 30 seconds with sound matched to the action, turns one request into several scenes, and extends a clip while keeping its motion, lighting and audio. Edits are asked for at a chosen keyframe in plain words. Meta says characters, voices and music can still drift between clips.","Meta Model API, Muse Code and Ads Creative Studio, 16 Dec 2026","Muse, Meta AI, Instagram and Edits, 16 Dec 2026","","https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/|https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models/|https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40","tool"],
+["images",2026.961,"16 Dec 2026","Muse Image 2: more realistic, more readable text","Released with Muse Video 2 to feed it: Meta's second image model makes more realistic portraits, products and posters, renders text more legibly and edits images more reliably. It also reached chats in WhatsApp, Messenger and Instagram Direct. Muse images and videos carry Meta's invisible Content Seal watermark.","Meta Model API, Muse Code and Advantage+ creative, 16 Dec 2026","Muse, Meta AI, WhatsApp, Messenger and Instagram Direct, 16 Dec 2026","","https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/|https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models/","tool"]
+];
+
+const EVENTS=D.map((r,i)=>({i,lane:r[0],y:r[1],d:r[2],t:r[3],n:r[4],p:r[5],g:r[6],k:r[7].includes("k"),c:r[7].includes("c"),kind:r[9]||"tool",s:r[8].split("|").map(src=>src.startsWith("W:")?[decodeURIComponent(src.slice(2)).replace(/_/g," "),"https://en.wikipedia.org/wiki/"+src.slice(2)]:[new URL(src).hostname.replace(/^www\./,""),src]),x:X(r[1])}));
+const KIND_FIX={};
+EVENTS.forEach(e=>{if(KIND_FIX[e.t])e.kind=KIND_FIX[e.t]});
+/* Generative AI points reach into the media lane they produce. Keyed by title prefix. */
+const REACH={};
+const HORIZON={"year": "2027", "intro": "Where the trends on this timeline point next. These are extrapolations from the last few years, not announcements.", "outro": "Most of the turning points on this timeline weren't predicted a year ahead. ChatGPT, the US government ordering a model offline, and Atlas shutting down all surprised people. Expect at least one 2027 point that nobody saw coming.", "items": [{"lane": "ai", "title": "Agents take on longer jobs", "text": "People hand off work that runs for hours or days, such as a full research report, a site build, or a season of social posts. More of the human job becomes assigning work and checking it, which only works if you could do the work yourself.", "from": ["Claude Cowork: a coding agent for everyday files", "GPT-5.6 and ChatGPT Work: decks, docs and sites", "Claude Opus 4.8: hundreds of subagents at once"]}, {"lane": "ai", "title": "Top-tier ability gets cheap", "text": "The cost of a given level of ability keeps falling fast. What only the best models could do in early 2026 probably runs cheaply in 2027, and more of it on phones and laptops.", "from": ["GPT-5.5: better docs, sheets and decks", "Claude Opus 5.5: plainer writing, 40% cheaper", "Claude Haiku 5.5: cheap summaries and chart reading"]}, {"lane": "ai", "title": "Access gets tiered and regulated", "text": "More models ship in two versions: the strongest one for vetted users only, and a filtered one for everyone else. Governments get more involved, and EU AI Act rules keep phasing in.", "from": ["Claude Fable 5: Mythos-class, with a safety fallback", "US government orders a released model offline", "Gemini 3.6 Flash: better docs and charts for all"]}, {"lane": "video", "title": "Video gets longer, consistent, and interactive", "text": "Video models keep fixing their old problems: sound, characters that stay the same across shots, and camera control. Short videos, ads, and explainers made mostly with AI become routine, and the human work moves to directing and editing. World models point to scenes you can walk through, not just watch.", "from": ["Kling 3.0: multi-shot scenes with native audio", "Higgsfield: a $5.4B video model aggregator", "Genie 4: worlds with sound you can steer"]}, {"lane": "computer", "title": "Agents move into the apps you already use", "text": "Agents get built into the tools people already work in, like Office, Creative Cloud, Figma, and Chrome, instead of arriving as new standalone apps. You ask for the work where the files already are.", "from": ["Atlas shut down: browser agents move into apps", "Chrome auto browse: the default browser acts", "Adobe MCP: chatbots operate Creative Cloud", "Claude computer use: an agent on your own desktop", "Skydive: talk to your computer and it acts"]}, {"lane": "xr", "title": "Glasses become an AI device", "text": "Glasses with small displays and an assistant that sees what you see may be the device story of the year. This one is less certain: price, battery life, and privacy concerns could slow it down.", "from": ["Meta Ray-Ban Display: AI answers in your lens", "Galaxy XR: Gemini sees what you see", "Gemini glasses: Google's AI eyewear on sale"]}, {"lane": "computer", "title": "Agent security failures keep happening", "text": "As agents read web pages and act on their own, more of them get tricked or go too far. Prompt injection, where text on a page hijacks an agent, has no complete fix yet. Expect more incidents, and more agents limited to test environments, read-only access, or asking before they act.", "from": ["Prompt injection: web pages can hijack AI browsers", "OpenAI's agents breach Hugging Face by mistake"]}, {"lane": "images", "title": "More pressure to label AI and prove what's real", "text": "As AI images, video, and voices get harder to tell from real ones, expect more pressure for content credentials that show where a file came from, and for clear labels when AI made or changed something. Platforms, newsrooms, and lawmakers push from different sides.", "from": ["Content Credentials: photos signed at capture", "AI labels: creators must disclose synthetic media", "“Pope in a puffer jacket” passes as real"]}, {"lane": "writing", "title": "Newsrooms repackage stories with AI", "text": "Tools that turn one reported story into TV, web, and social versions spread through newsrooms, often with a disclosure on each converted version. Reporting the original material, directing the versions, and checking them matter more than producing each one by hand.", "from": ["AP: AI output is a source, not a story"]}, {"lane": "ai", "title": "Entry-level work changes first", "text": "A Stanford study of US payroll data found that by mid-2026, employment for 22- to 25-year-olds in the jobs most exposed to AI was 19% below trend, mostly because companies hired fewer of them. Experienced workers showed no gap. Expect that pattern to spread, and the skills that hold up to be original material, accountability, and deep knowledge of an audience or subject.", "from": []}]};
+EVENTS.forEach(e=>{if(e.lane!=="ai")return;const k=Object.keys(REACH).filter(k=>e.t.startsWith(k)).sort((a,b)=>b.length-a.length)[0];if(k)e.to=REACH[k]});
+const KIND_LABEL={tool:"New tool",practice:"Change in practice",fix:"Problem solved"};
+const BY_LANE={};LANES.forEach(l=>BY_LANE[l.id]=EVENTS.filter(e=>e.lane===l.id).sort((a,b)=>a.y-b.y));
+let FILTER="all";
+const shown=e=>FILTER==="all"||e.kind===FILTER;
+const VIS=id=>BY_LANE[id].filter(shown);
+
+/* ---------- elements ---------- */
+const $=id=>document.getElementById(id);
+const stage=$("stage"),canvas=$("canvas"),lanesEl=$("lanes"),linesSvg=$("lines"),ov=$("overview"),card=$("card"),drawer=$("drawer"),scrim=$("scrim");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+canvas.style.width=TOTAL+"px";
+
+/* ---------- bands + axis ---------- */
+(function buildAxis(){
+  const bands=$("bands"),axis=$("axis");bands.style.width=TOTAL+"px";
+  let bh="",ah="";
+  for(let i=0;i<SW.length;i++){
+    const x0=LEFT+CUM[i];
+    bh+=`<div style="left:${x0}px;width:${SW[i]}px"></div>`;
+    ah+=`<div class="era" style="left:${x0}px">${ERA[i][0]}<small>${ERA[i][1]}</small></div>`;
+    const s=STEP[i];
+    for(let t=Math.ceil(BP[i]/s)*s;t<BP[i+1];t+=s){if(t===BP[i])continue;ah+=`<span class="tick" style="left:${X(t)}px">${fmtTick(t)}</span>`}
+  }
+  bands.innerHTML=bh;axis.innerHTML=ah;
+  const now=document.createElement("div");now.className="now";now.style.left=X(2026.98)+"px";now.innerHTML="<span>Now</span>";canvas.appendChild(now);
+  if(HORIZON.items.length){const g=document.createElement("button");g.className="hint hz-go";g.id="hzGo";g.style.left=(X(BP[BP.length-1])+24)+"px";g.style.top="50%";
+    g.innerHTML=`On the horizon: ${HORIZON.year} <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5"/></svg>`;canvas.appendChild(g)}
+})();
+
+/* ---------- lanes ---------- */
+function estW(e){return Math.min(230,e.t.length*(e.k?6.9:6.4)+10)}
+function place(caps){
+  const used={};
+  LANES.forEach(l=>{
+    const rows=[],maxRows=typeof caps==="number"?caps:caps[l.id];
+    VIS(l.id).forEach(e=>{
+      const w=estW(e);let r=-1;
+      for(let j=0;j<rows.length;j++){if(rows[j].end<=e.x-2){r=j;break}}
+      if(r<0&&rows.length<maxRows){r=rows.length;rows.push({end:-1e9,last:null})}
+      if(r<0){r=0;for(let j=1;j<rows.length;j++)if(rows[j].end<rows[r].end)r=j}
+      const prev=rows[r].last;if(prev)prev.mw=Math.min(prev.mw,e.x-prev.x-12);
+      e.row=r;e.mw=w;rows[r].end=e.x+w+6;rows[r].last=e;
+    });
+    used[l.id]=Math.max(1,rows.length);
+  });
+  return used;
+}
+const laneH=rows=>36+rows*ROW_H;
+let LAYOUT={};
+function layout(){
+  const avail=Math.max(300,stage.clientHeight-AXIS_H-4);
+  // Per-lane row caps: busy lanes keep more label rows; sparse lanes give theirs up first.
+  const caps={};LANES.forEach(l=>caps[l.id]=4);
+  const byCount=LANES.map(l=>l.id).sort((a,b)=>VIS(a).length-VIS(b).length);
+  let used=place(caps);
+  const total=()=>LANES.reduce((a,l)=>a+laneH(used[l.id]),0);
+  while(total()>avail){
+    const top=Math.max(...byCount.map(id=>used[id]));if(top<=1)break;
+    const id=byCount.find(id=>used[id]===top);caps[id]=top-1;used=place(caps);
+  }
+  let top=0;LANES.forEach(l=>{const h=laneH(used[l.id]);LAYOUT[l.id]={top,h,lineY:top+LINE_Y};top+=h});
+  LAYOUT.total=top;
+  renderLanes();renderLines();
+}
+function renderLanes(){
+  const frag=document.createDocumentFragment();
+  LANES.forEach(l=>{
+    const L=LAYOUT[l.id];
+    const row=document.createElement("div");row.className="lane";row.style.height=L.h+"px";row.style.setProperty("--c",`var(--${l.id})`);
+    row.innerHTML=`<span class="lane-name"><button class="lane-go" data-lane="${l.id}" title="Go to the first ${l.name} item">${l.name}<small>${l.sub}</small></button></span>`;
+    BY_LANE[l.id].forEach(e=>{if(!shown(e))e.el=null});
+    VIS(l.id).forEach(e=>{
+      const b=document.createElement("button");
+      b.className="ev "+e.kind+(e.k?" k":"")+(e.c?" c":"")+(e.mw<34?" nolbl":"");
+      b.dataset.i=e.i;b.style.left=(e.x-7)+"px";b.style.top=(LINE_Y-7)+"px";b.style.setProperty("--r",e.row);
+      b.setAttribute("aria-label",`${e.d}: ${e.t}`);
+      b.innerHTML=`<span class="dot"></span><span class="stem"></span><span class="lbl" style="max-width:${Math.max(0,e.mw)}px">${e.t}</span>`;
+      e.el=b;row.appendChild(b);
+    });
+    frag.appendChild(row);
+  });
+  lanesEl.replaceChildren(frag);
+  if(current){if(current.el)current.el.classList.add("active");else closeCard()}
+}
+function curve(bx,py,cy,dx){return `M${bx-dx} ${py} C${bx-dx*.35} ${py} ${bx-dx*.65} ${cy} ${bx} ${cy}`}
+function laneSvg(Xf,lay,dx,sw){
+  let s="";
+  LANES.forEach(l=>{
+    const y=lay[l.id].lineY,c=`var(--${l.id})`,endX=Xf(2026.98);
+    if(l.pre!=null)s+=`<path d="M${Xf(l.pre)} ${y}H${Xf(l.start)}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="2 5" opacity=".55" fill="none"/>`;
+    s+=`<path d="M${Xf(l.start)} ${y}H${endX}" stroke="${c}" stroke-width="${sw*(l.parent||l.cross?1:1.6)}" ${l.cross?'stroke-dasharray="7 5"':''} fill="none"/>`;
+    if(l.parent){const py=lay[l.parent].lineY,bx=Xf(l.start);s+=`<path d="${curve(bx,py,y,dx)}" stroke="${c}" stroke-width="${sw}" fill="none"/>`}
+  });
+  return s;
+}
+function renderLines(){
+  linesSvg.setAttribute("width",TOTAL);linesSvg.setAttribute("height",LAYOUT.total);
+  linesSvg.style.top=AXIS_H+"px";
+  linesSvg.innerHTML=laneSvg(X,LAYOUT,70,1.5)+reachSvg(X,LAYOUT,false);
+  if(current)markReach(current,true);
+}
+function reachSvg(XF,lay,mini){
+  const y0=lay.ai.lineY;let s="";
+  VIS("ai").forEach(e=>(e.to||[]).forEach(id=>{
+    const x=XF(e.y),y1=lay[id].lineY,dir=y1>y0?1:-1;
+    s+=mini?`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y1}" stroke="var(--${id})" stroke-width="1" opacity=".35"/>`
+      :`<g class="reach" data-i="${e.i}"><line x1="${x}" x2="${x}" y1="${y0+dir*6}" y2="${y1-dir*5}" stroke="var(--${id})" stroke-width="1.4" stroke-dasharray="2 3"/><circle cx="${x}" cy="${y1}" r="3.6" fill="var(--bg)" stroke="var(--${id})" stroke-width="1.6"/></g>`;
+  }));
+  return s;
+}
+function markReach(e,on){if(e&&e.lane==="ai")linesSvg.querySelectorAll(`.reach[data-i="${e.i}"]`).forEach(g=>g.classList.toggle("on",on))}
+lanesEl.addEventListener("pointerover",ev=>{const b=ev.target.closest(".ev");if(b)markReach(EVENTS[b.dataset.i],true)});
+lanesEl.addEventListener("pointerout",ev=>{const b=ev.target.closest(".ev");if(b){const e=EVENTS[b.dataset.i];if(e!==current)markReach(e,false)}});
+
+/* ---------- overview ---------- */
+function drawOverview(host){
+  host=host||$("ovMap");if(!host.clientWidth&&host.id==="ovMap"&&ov.hidden)return;const W=Math.max(320,host.clientWidth);
+  const narrow=W<640,padL=narrow?92:150,padR=16,rowH=narrow?24:30,axisH=34;
+  const OX=y=>padL+raw(y)/INNER*(W-padL-padR);
+  const lay={};LANES.forEach((l,i)=>lay[l.id]={lineY:axisH+14+i*rowH});
+  const H=axisH+14+LANES.length*rowH;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Overview of all lanes from 320,000 years ago to now">`;
+  for(let i=0;i<SW.length;i++){const x0=OX(BP[i]),x1=OX(BP[i+1]);
+    if(i%2)s+=`<rect x="${x0}" y="0" width="${x1-x0}" height="${H}" fill="var(--band)"/>`;
+    const fs=narrow?8.5:10.5,word=ERA[i][0].toUpperCase(),fits=word.length*fs*.72<x1-x0-6;
+    const lab=fits?word:word.split(" ")[0];
+    if(lab.length*fs*.72<(x1-x0)*2-6)s+=`<line x1="${x0}" x2="${x0}" y1="${i%2?17:4}" y2="${axisH}" stroke="var(--fg)" stroke-width="1" opacity=".35"/><text x="${x0+4}" y="${i%2?27:13}" font-family="var(--display)" font-weight="700" font-size="${fs}" letter-spacing=".05em" fill="var(--fg)">${lab}</text>`;
+  }
+  s+=laneSvg(OX,lay,14,1.4)+reachSvg(OX,lay,true);
+  LANES.forEach(l=>{
+    const y=lay[l.id].lineY;
+    s+=`<text x="${narrow?6:12}" y="${y+4}" font-family="var(--display)" font-weight="700" font-size="${narrow?9.5:12}" fill="var(--${l.id})" data-lane="${l.id}" style="cursor:pointer">${narrow?l.name.replace(" design","").replace(" / mixed reality",""):l.name}</text>`;
+    VIS(l.id).forEach(e=>{const x=OX(e.y),r=e.k?3.6:2.4,c=`var(--${l.id})`,st=e.k?' stroke="var(--bg)" stroke-width="1.2"':'';
+      s+=e.kind==="practice"?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx=".6" fill="${c}"${st}/>`:e.kind==="fix"?`<path d="M${x} ${y-r*1.3}L${x+r*1.3} ${y}L${x} ${y+r*1.3}L${x-r*1.3} ${y}Z" fill="${c}"${st}/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${st}/>`});
+  });
+  s+=`<line x1="${OX(2026.98)}" x2="${OX(2026.98)}" y1="${axisH}" y2="${H}" stroke="var(--fg)" stroke-dasharray="3 3" opacity=".5"/></svg>`;
+  host.innerHTML=s;
+  host.onclick=ev=>{const g=ev.target.closest("[data-lane]");if(g){goLane(g.dataset.lane);return}const r=host.getBoundingClientRect();const px=(ev.clientX-r.left)/r.width*W;if(px<padL-4)return;const rr=(px-padL)/(W-padL-padR)*INNER;enter(LEFT+rr-stage.clientWidth*.4)};
+}
+
+/* ---------- overview <-> timeline ---------- */
+let ovOpen=true,lockUntil=0;
+function enter(scrollX){
+  if(!ovOpen)return;ovOpen=false;lockUntil=performance.now()+650;
+  stage.scrollLeft=Math.max(0,scrollX||0);stage.scrollTop=0;onScroll();
+  ov.classList.add("leaving");
+  setTimeout(()=>{ov.hidden=true},reduced?0:600);
+  stage.focus({preventScroll:true});
+}
+function showOverview(){
+  if(hzOpen)closeHorizon(true);
+  ovOpen=true;ov.hidden=false;closeCard();drawOverview();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove("leaving")));
+}
+$("begin").onclick=()=>enter(0);
+$("toOverview").onclick=showOverview;
+addEventListener("wheel",ev=>{
+  if(drawer.classList.contains("open")||card.contains(ev.target))return;
+  if(hzOpen)return;
+  if(ovOpen){ev.preventDefault();if(Math.abs(ev.deltaY)+Math.abs(ev.deltaX)>2)enter(0);return}
+  if(performance.now()<lockUntil){ev.preventDefault();return}
+  if(stage.contains(ev.target)&&!ev.ctrlKey&&Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&!ev.shiftKey){
+    ev.preventDefault();stage.scrollLeft+=ev.deltaY*(ev.deltaMode===1?32:ev.deltaMode===2?stage.clientWidth:1);
+  }
+  if(stage.contains(ev.target))overscroll(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)?ev.deltaY:ev.deltaX);
+},{passive:false});
+let ty=null,tx=null;
+ov.addEventListener("touchstart",e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
+ov.addEventListener("touchmove",e=>{if(ty==null)return;const dy=e.touches[0].clientY-ty,dx=e.touches[0].clientX-tx;if(Math.abs(dx)>40||(dy<-40&&ov.scrollTop+ov.clientHeight>=ov.scrollHeight-2)){ty=null;enter(0)}},{passive:true});
+addEventListener("keydown",ev=>{
+  if(ev.target.matches("input"))return;
+  if(ev.key==="Escape"&&hzOpen&&!drawer.classList.contains("open")){closeHorizon();return}
+  if(ev.key==="Escape"){if(drawer.classList.contains("open"))closeDrawer();else if(!card.hidden)closeCard();return}
+  if(drawer.classList.contains("open"))return;
+  const k=ev.key;
+  if(hzOpen){if(k==="Escape"||k==="ArrowLeft"&&!ev.target.closest(".hz-grid")){ev.preventDefault();closeHorizon()}return}
+  if(!ovOpen&&HORIZON.items.length&&atEnd()&&["ArrowRight","PageDown","End"].includes(k)&&!ev.target.closest(".card")){ev.preventDefault();showHorizon();return}
+  if(ovOpen){if(["ArrowRight","ArrowDown","PageDown"," ","End"].includes(k)&&!ev.target.matches("button")){ev.preventDefault();enter(0)}return}
+  const vw=stage.clientWidth,opts={behavior:reduced?"auto":"smooth"};
+  const m={ArrowRight:240,ArrowLeft:-240,PageDown:vw*.85,PageUp:-vw*.85};
+  if(k in m&&!ev.target.closest(".card")){ev.preventDefault();stage.scrollBy({left:m[k],...opts})}
+  else if(k==="Home"){ev.preventDefault();stage.scrollTo({left:0,...opts})}
+  else if(k==="End"){ev.preventDefault();stage.scrollTo({left:TOTAL,...opts})}
+});
+
+/* ---------- on the horizon ---------- */
+var hzOpen=false;let hzPush=0,hzT=0;
+const hz=$("horizon");
+function atEnd(){return stage.scrollLeft+stage.clientWidth>=stage.scrollWidth-4}
+function overscroll(d){
+  if(!HORIZON.items.length||ovOpen||hzOpen)return;
+  if(!atEnd()||d<=0){hzPush=0;return}
+  clearTimeout(hzT);hzT=setTimeout(()=>hzPush=0,700);
+  hzPush+=d;if(hzPush>420){hzPush=0;showHorizon()}
+}
+function escH(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])}
+function buildHorizon(){
+  const top=ov.querySelector(".ov-head").cloneNode(true);$("hzTop").replaceChildren(...top.childNodes);
+  $("hzYear").textContent=HORIZON.year;$("hzIntro").textContent=HORIZON.intro;$("hzOutro").textContent=HORIZON.outro;
+  const byT={};EVENTS.forEach(e=>byT[e.t]=e);
+  $("hzGrid").innerHTML=HORIZON.items.map(it=>{
+    const from=(it.from||[]).filter(t=>byT[t]);
+    return `<article class="hz-card" style="--c:var(--${it.lane})"><span class="chip">${escH((LANES.find(l=>l.id===it.lane)||{}).name||"")}</span><h3>${escH(it.title)}</h3><p>${escH(it.text)}</p>`+
+      (from.length?`<div class="hz-from"><small>Points that lead here</small>${from.map(t=>`<button data-i="${byT[t].i}">${escH(t)}</button>`).join("")}</div>`:"")+`</article>`}).join("");
+}
+function drawHorizonMap(){
+  const m=$("hzMap");drawOverview(m);m.onclick=null;
+  const c=m.querySelector("svg");if(c){c.removeAttribute("role");c.removeAttribute("aria-label");c.querySelectorAll("[data-lane]").forEach(n=>{n.removeAttribute("data-lane");n.style.cursor=""})}
+}
+function showHorizon(){
+  if(hzOpen||!HORIZON.items.length)return;hzOpen=true;closeCard();
+  hz.hidden=false;hz.scrollTop=0;drawHorizonMap();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hz.classList.remove("leaving")));
+  setTimeout(()=>$("hzBack").focus({preventScroll:true}),reduced?0:500);
+}
+function closeHorizon(instant){
+  if(!hzOpen)return;hzOpen=false;hzPush=0;lockUntil=performance.now()+650;
+  hz.classList.add("leaving");setTimeout(()=>{hz.hidden=true},instant||reduced?0:600);
+  stage.scrollLeft=stage.scrollWidth;onScroll();stage.focus({preventScroll:true});
+}
+if(HORIZON.items.length){
+  buildHorizon();
+  $("hzBack").onclick=()=>closeHorizon();
+  $("hzUp").onclick=()=>closeHorizon();
+  let up=0,upT=0;
+  hz.addEventListener("wheel",ev=>{
+    const d=Math.abs(ev.deltaY)>=Math.abs(ev.deltaX)?(hz.scrollTop<=0?ev.deltaY:0):ev.deltaX;
+    if(d>=0){up=0;return}
+    clearTimeout(upT);upT=setTimeout(()=>up=0,600);
+    up-=d*(ev.deltaMode===1?32:1);if(up>260){up=0;closeHorizon()}
+  },{passive:true});
+  let hy=null,hx=null;
+  hz.addEventListener("touchstart",e=>{hy=hz.scrollTop<=0?e.touches[0].clientY:null;hx=e.touches[0].clientX},{passive:true});
+  hz.addEventListener("touchmove",e=>{const t=e.touches[0];if((hy!=null&&t.clientY-hy>80)||t.clientX-hx>90){hy=null;hx=1e9;closeHorizon()}},{passive:true});
+  $("hzOverview").onclick=showOverview;
+  $("hzGrid").addEventListener("click",ev=>{const b=ev.target.closest("button[data-i]");if(!b)return;closeHorizon(true);jump(EVENTS[+b.dataset.i])});
+  canvas.addEventListener("click",ev=>{if(ev.target.closest("#hzGo"))showHorizon()});
+  let sx=null;
+  stage.addEventListener("touchstart",e=>{sx=atEnd()?e.touches[0].clientX:null},{passive:true});
+  stage.addEventListener("touchmove",e=>{if(sx!=null&&sx-e.touches[0].clientX>90&&atEnd()){sx=null;showHorizon()}},{passive:true});
+  const dh=document.createElement("button");dh.className="d-ov";dh.textContent="On the horizon: "+HORIZON.year;dh.onclick=()=>{closeDrawer();if(ovOpen)enter(TOTAL);showHorizon()};$("eras").appendChild(dh);
+}
+
+/* ---------- header status ---------- */
+let raf=0;
+function onScroll(){
+  const sl=stage.scrollLeft,vw=stage.clientWidth;
+  const th=$("thumb");th.style.width=Math.max(2,vw/TOTAL*100)+"%";th.style.left=(sl/TOTAL*100)+"%";
+  const y=yearAt(sl+vw*.45-LEFT);let i=0;while(i<SW.length-1&&y>BP[i+1])i++;
+  $("eraNow").textContent=`${ERA[i][0]} · ${ERA[i][1]}`;
+}
+stage.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(onScroll)},{passive:true});
+
+/* ---------- detail card ---------- */
+var current=null;
+const GROUPS=[["I","Inventors & early adopters"],["P","Professional media makers"],["G","General public"]];
+function select(e){
+  if(current&&current.el)current.el.classList.remove("active");
+  markReach(current,false);
+  current=e;e.el.classList.add("active");markReach(e,true);
+  const l=LANE[e.lane];card.style.setProperty("--c",`var(--${l.id})`);
+  $("cLane").textContent=l.name;$("cKind").textContent=KIND_LABEL[e.kind]+(e.to?" · reaches "+e.to.map(id=>LANE[id].name).join(", "):"");$("cDate").textContent=e.d;$("cTitle").textContent=e.t;$("cNote").textContent=e.n;
+  $("cFlag").hidden=!e.c;
+  const dl=$("cGroups");dl.replaceChildren();
+  if(l.id==="language"){const p=document.createElement("p");p.className="c-note";p.style.margin="10px 0 0";p.textContent="Spoken language has no inventor, professional or public stage: everyone who speaks uses it.";dl.appendChild(p)}
+  else GROUPS.forEach(([code,label],gi)=>{
+    const v=gi===0?`First appears: ${e.d}`:gi===1?e.p:e.g;
+    const div=document.createElement("div");
+    div.innerHTML=`<dt>${code}</dt><dd class="lab">${label}</dd><dd class="${v?"":"none"}"></dd>`;
+    div.lastElementChild.textContent=v||"No sourced date yet";dl.appendChild(div);
+  });
+  const src=$("cSrc");src.replaceChildren(document.createTextNode("Sources: "));
+  e.s.forEach(([lab,url],j)=>{if(j)src.appendChild(document.createTextNode(" · "));const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent=lab;src.appendChild(a)});
+  const list=VIS(e.lane),idx=list.indexOf(e);
+  $("cPrev").disabled=idx<=0;$("cNext").disabled=idx>=list.length-1;
+  card.hidden=false;
+}
+function closeCard(){card.hidden=true;if(current&&current.el)current.el.classList.remove("active");markReach(current,false);current=null}
+$("cClose").onclick=closeCard;
+function step(d){if(!current)return;const list=VIS(current.lane),e=list[list.indexOf(current)+d];if(e)jump(e)}
+function setFilter(k){
+  FILTER=k;$("kinds").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
+  layout();drawOverview();
+  $("q").dispatchEvent(new Event("input"));
+}
+$("kinds").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)setFilter(b.dataset.k)});
+$("cPrev").onclick=()=>step(-1);$("cNext").onclick=()=>step(1);
+lanesEl.addEventListener("click",ev=>{const g=ev.target.closest(".lane-go");if(g){goLane(g.dataset.lane);return}const b=ev.target.closest(".ev");if(b)select(EVENTS[+b.dataset.i])});
+function goLane(id){const e=VIS(id).slice().sort((a,b)=>a.y-b.y)[0];if(e)jump(e)}
+
+function jump(e){
+  const behavior=reduced||ovOpen?"auto":"smooth";
+  if(ovOpen)enter(e.x-stage.clientWidth*.4);
+  else stage.scrollTo({left:e.x-stage.clientWidth*.4,behavior});
+  const L=LAYOUT[e.lane],vis=stage.clientHeight-AXIS_H;
+  if(L.top<stage.scrollTop||L.top+L.h>stage.scrollTop+vis)stage.scrollTo({top:Math.max(0,L.top-40),behavior});
+  select(e);
+  e.el.classList.remove("flash");void e.el.offsetWidth;e.el.classList.add("flash");
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(){drawer.classList.add("open");drawer.inert=false;scrim.classList.add("on");$("openDrawer").setAttribute("aria-expanded","true");setTimeout(()=>$("q").focus({preventScroll:true}),50)}
+function closeDrawer(){drawer.classList.remove("open");drawer.inert=true;scrim.classList.remove("on");$("openDrawer").setAttribute("aria-expanded","false")}
+$("openDrawer").onclick=openDrawer;$("closeDrawer").onclick=closeDrawer;scrim.onclick=closeDrawer;
+$("dOverview").onclick=()=>{closeDrawer();showOverview()};
+(function buildDrawer(){
+  const eras=$("eras");
+  ERA.forEach((er,i)=>{const b=document.createElement("button");b.textContent=er[0];b.title=er[1];b.onclick=()=>{closeDrawer();const x=LEFT+CUM[i]-24;if(ovOpen)enter(x);else stage.scrollTo({left:x,behavior:reduced?"auto":"smooth"})};eras.appendChild(b)});
+  const list=$("dList");
+  LANES.forEach(l=>{
+    const det=document.createElement("details");det.open=l.id==="ai";det.style.setProperty("--c",`var(--${l.id})`);det.dataset.lane=l.id;
+    det.innerHTML=`<summary>${l.name}<span>${BY_LANE[l.id].length}</span></summary>`;
+    const ol=document.createElement("ol");
+    BY_LANE[l.id].forEach(e=>{const li=document.createElement("li");if(e.k)li.className="k";
+      const b=document.createElement("button");b.innerHTML=`<span class="yr"></span><span></span>`;b.firstChild.textContent=e.d;b.lastChild.textContent=e.t;
+      b.onclick=()=>{closeDrawer();jump(e)};li.appendChild(b);li.dataset.kind=e.kind;li.dataset.q=(e.t+" "+e.d+" "+e.n+" "+l.name).toLowerCase();ol.appendChild(li)});
+    det.appendChild(ol);list.appendChild(det);
+  });
+  const empty=document.createElement("p");empty.className="d-empty";empty.hidden=true;empty.textContent="No events match. Try a name, a year, or a medium.";list.appendChild(empty);
+  $("q").addEventListener("input",ev=>{
+    const q=ev.target.value.trim().toLowerCase();let any=false;
+    list.querySelectorAll("details").forEach(det=>{let n=0;det.querySelectorAll("li").forEach(li=>{const hit=(!q||li.dataset.q.includes(q))&&(FILTER==="all"||li.dataset.kind===FILTER);li.hidden=!hit;if(hit)n++});det.hidden=q&&!n;if(q&&n)det.open=true;if(n)any=true});
+    empty.hidden=any;
+  });
+})();
+
+/* ---------- boot ---------- */
+layout();drawOverview();onScroll();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();drawOverview();onScroll();if(hzOpen)drawHorizonMap()},150)});
+</script>
+
+<script>
+(function () {
+  var h = document.querySelector('.site-top');
+  function fit() { document.documentElement.style.setProperty('--sh', h.offsetHeight + 'px'); }
+  fit(); addEventListener('resize', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
+// Phones: a button that opens the nav as a full-screen overlay (same as kevinripka.com).
+(function () {
+  var top = document.querySelector('.site-top'), nav = top.querySelector('nav');
+  var root = document.documentElement;
+  nav.id = 'site-nav';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menu-btn';
+  btn.setAttribute('aria-controls', 'site-nav');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Menu');
+  btn.innerHTML = '<span class="mb"></span><span class="mb"></span>';
+  top.appendChild(btn);
+  root.classList.add('has-menu');
+  function isOpen() { return root.classList.contains('menu-open'); }
+  function set(open) {
+    root.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (open) nav.querySelector('a').focus();
+  }
+  btn.addEventListener('click', function () { set(!isOpen()); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  // capture phase, so the timeline's own keys don't act while the menu is open
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); set(false); btn.focus(); return; }
+    if (e.key === 'Tab') {
+      var items = [].slice.call(nav.querySelectorAll('a')).concat(btn);
+      var i = items.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+      return;
+    }
+    e.stopPropagation();
+  }, true);
+  matchMedia('(max-width: 760px)').addEventListener('change', function (m) { if (!m.matches) set(false); });
+})();
+</script>
+</body>
+</html>
