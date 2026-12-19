@@ -852,7 +852,8 @@
             "title": "Google",
             "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/"
           }
-        ]
+        ],
+        "experiment": true
       },
       {
         "name": "Meshy, Tripo, and Hunyuan3D",

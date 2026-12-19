@@ -1,8 +1,8 @@
 {
   "updated": "December 2026",
   "intro": "Where people make media with AI, and which models do the work. For each one: what it's good for, and what the latest release solved. It's a map, not a how-to, and it leaves out what changes daily, like exact prices.",
-  "tools_intro": "Where you work with AI. Start with the tools you already use: most creative software now has AI inside, and the aggregators let you try many models in one place.",
-  "models_intro": "The engines, sorted by what they make. Flagship means a company's newest top model; still used means an older or second-tier model people still rely on; lesser known marks good models that don't get the headlines. Open weights means you can download the model and run it on your own computer, under the license's terms.",
+  "tools_intro": "Where you work with AI. Start with the tools you already use: most creative software now has AI inside, and the aggregators let you try many models in one place. Experiment marks a lab project, like the ones from Google Labs, that may be shut down or folded into another product. In 2026, Whisk and Mixboard went that way.",
+  "models_intro": "The engines, sorted by what they make. Flagship means a company's newest top model; still used means an older or second-tier model people still rely on; lesser known marks good models that don't get the headlines. Open weights means you can download the model and run it on your own computer, under the license's terms. Experiment marks a research preview that may change or disappear.",
   "notes": [
     "Facts were checked against makers' announcements, release notes, and tech press in December 2026, with sources under each entry. Rankings and benchmark claims are mostly the makers' own.",
     "Models change monthly. If a detail matters, check the maker's page.",

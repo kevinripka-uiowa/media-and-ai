@@ -8,6 +8,8 @@ guide.json: updated (month the facts were last checked), intro, tools_intro,
             models_intro, notes (footer paragraphs, may hold links)
 tools.json and models.json: lists of groups {id, title, short, intro, items}
 Tool item:  name, maker, what, good_for, new, price, url, sources
+Tool item and model item may also have experiment: true, for lab projects
+            likely to be shut down or folded into something else.
 Model item: name, maker, released, open (true = open weights), status
             ("flagship", "still used", or "lesser known"), good_for, new,
             where, url, sources
@@ -47,7 +49,8 @@ def tool(it):
     if it.get("price"):
         parts.append(f'<p class="price"><b>Cost</b> {e(it["price"])}</p>')
     parts.append(srcs(it))
-    return entry(it, "", "".join(parts))
+    meta = '<p class="tags"><span class="tag exp">experiment</span></p>' if it.get("experiment") else ""
+    return entry(it, meta, "".join(parts))
 
 
 def model(it):
@@ -56,6 +59,8 @@ def model(it):
         tags.append(f'<span class="tag s-{e(it["status"].replace(" ", "-"))}">{e(it["status"])}</span>')
     if it.get("open") is True:
         tags.append('<span class="tag open">open weights</span>')
+    if it.get("experiment"):
+        tags.append('<span class="tag exp">experiment</span>')
     meta = (f'<p class="rel">{e(it.get("released"))}</p>' if it.get("released") else "") + \
         (f'<p class="tags">{"".join(tags)}</p>' if tags else "")
     parts = []
@@ -76,6 +81,8 @@ def entry(it, meta, body):
     text = " ".join(str(v) for k, v in it.items() if isinstance(v, str)).lower()
     if it.get("open") is True:
         text += " open weights"
+    if it.get("experiment"):
+        text += " experiment"
     return (f'<article class="item" data-text="{e(text)}">'
             f'<div class="nm"><h4>{name}</h4><p class="mk">{e(it.get("maker"))}</p>{meta}</div>'
             f'<div class="bd">{body}</div></article>')
@@ -136,6 +143,7 @@ main{padding-top:var(--sh,60px)}
 .tag.s-flagship{background:#111;color:#fff}
 .tag.s-lesser-known{border-color:var(--red);color:var(--red)}
 .tag.open{border-color:var(--blue);color:var(--blue)}
+.tag.exp{border-style:dashed;border-color:var(--muted);color:var(--muted)}
 .src{font-size:13px;color:var(--muted)}
 .src a{color:var(--muted)}
 .none{grid-column:1 / 13;margin:24px 0 0;color:var(--muted)}

@@ -260,7 +260,8 @@
         "what": "Google's AI filmmaking studio: build scenes from reference images (ingredients), extend shots, and edit with an agent.",
         "good_for": "Keeping a character or product the same across shots; storyboards and previs; short explainers with narration, motion graphics, and music; exporting 16:9, 9:16, and 1:1 versions for social.",
         "new": "Redesign with Nano Banana images built in (February); Gemini Omni video, a Flow Agent, and custom tools you describe in plain language (May); a new agent that plans, generates, scores, and edits videos up to 60 seconds (December, AI Ultra early access). Whisk and other Google Labs tools folded into Flow.",
-        "price": "Image generation is free; Omni and Veo video need Google AI Plus, Pro, or Ultra credits."
+        "price": "Image generation is free; Omni and Veo video need Google AI Plus, Pro, or Ultra credits.",
+        "experiment": true
       },
       {
         "name": "Google Flow Music",
@@ -274,7 +275,8 @@
             "title": "9to5Google, December 2026",
             "url": "https://9to5google.com/2026/12/15/lyria-4-music/"
           }
-        ]
+        ],
+        "experiment": true
       },
       {
         "name": "Google Vids",
@@ -304,7 +306,8 @@
             "title": "The Register, March 2026",
             "url": "https://www.theregister.com/2026/03/19/google_stitch_vibe_design_update/"
           }
-        ]
+        ],
+        "experiment": true
       },
       {
         "name": "Google Pomelli",
@@ -312,7 +315,8 @@
         "what": "A marketing-content generator that reads a business's website to learn its brand, then makes on-brand posts.",
         "good_for": "Brand-consistent social posts, product photo shoots, and animated stills for a small business or student-run client.",
         "new": "Animate and Photoshoot (early 2026), wider country rollout, and an agent with brand books (May).",
-        "price": "Free (Google Labs)."
+        "price": "Free (Google Labs).",
+        "experiment": true
       },
       {
         "name": "Luma Dream Machine and LTX Studio",
