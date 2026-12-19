@@ -40,6 +40,25 @@ def srcs(item):
     return f'<p class="src">Sources: {links}</p>'
 
 
+# What each tag means, shown on hover, keyboard focus, or tap. Screen readers
+# read it as part of the tag.
+TIPS = {
+    "flagship": "A company's newest, most capable model in this category.",
+    "still used": "An older or second-tier model that people still rely on, often because it's cheaper, faster, or built into tools they use.",
+    "lesser known": "A good model that doesn't get the headlines, often from a smaller company.",
+    "open weights": "You can download the model and run it on your own computer, so your files never leave it. The license may still limit commercial use.",
+    "experiment": "A lab project or research preview. It may be shut down or folded into another product.",
+}
+
+
+def tag(cls, label):
+    tip = TIPS.get(label, "")
+    if not tip:
+        return f'<span class="tag {e(cls)}">{e(label)}</span>'
+    return (f'<span class="tag {e(cls)}" tabindex="0">{e(label)}'
+            f'<span class="tip"><span class="sr">: </span>{e(tip)}</span></span>')
+
+
 def tool(it):
     parts = [f'<p class="what">{e(it.get("what"))}</p>']
     if it.get("good_for"):
@@ -49,18 +68,18 @@ def tool(it):
     if it.get("price"):
         parts.append(f'<p class="price"><b>Cost</b> {e(it["price"])}</p>')
     parts.append(srcs(it))
-    meta = '<p class="tags"><span class="tag exp">experiment</span></p>' if it.get("experiment") else ""
+    meta = f'<p class="tags">{tag("exp", "experiment")}</p>' if it.get("experiment") else ""
     return entry(it, meta, "".join(parts))
 
 
 def model(it):
     tags = []
     if it.get("status"):
-        tags.append(f'<span class="tag s-{e(it["status"].replace(" ", "-"))}">{e(it["status"])}</span>')
+        tags.append(tag("s-" + it["status"].replace(" ", "-"), it["status"]))
     if it.get("open") is True:
-        tags.append('<span class="tag open">open weights</span>')
+        tags.append(tag("open", "open weights"))
     if it.get("experiment"):
-        tags.append('<span class="tag exp">experiment</span>')
+        tags.append(tag("exp", "experiment"))
     meta = (f'<p class="rel">{e(it.get("released"))}</p>' if it.get("released") else "") + \
         (f'<p class="tags">{"".join(tags)}</p>' if tags else "")
     parts = []
@@ -144,6 +163,11 @@ main{padding-top:var(--sh,60px)}
 .tag.s-lesser-known{border-color:var(--red);color:var(--red)}
 .tag.open{border-color:var(--blue);color:var(--blue)}
 .tag.exp{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.tag[tabindex]{position:relative;cursor:help}
+.tag .tip{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag:hover .tip,.tag:focus .tip{clip:auto;overflow:visible;white-space:normal;width:240px;height:auto;margin:0;
+  left:0;top:calc(100% + 6px);z-index:4;padding:8px 10px;background:#111;color:#fff;font-size:13px;font-weight:400;line-height:1.35}
+.tag:focus{outline:3px solid var(--blue);outline-offset:2px}
 .src{font-size:13px;color:var(--muted)}
 .src a{color:var(--muted)}
 .none{grid-column:1 / 13;margin:24px 0 0;color:var(--muted)}
@@ -165,6 +189,11 @@ main{padding-top:var(--sh,60px)}
 </style>"""
 
 JS = """<script>
+// Tag explanations: a tap focuses the tag (so phones show it), Escape hides it.
+document.querySelectorAll('.tag[tabindex]').forEach(function (t) {
+  t.addEventListener('click', function () { t.focus(); });
+  t.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') t.blur(); });
+});
 // Filter entries by text; hide groups that end up empty.
 (function () {
   var q = document.getElementById('q'), none = document.getElementById('none');
