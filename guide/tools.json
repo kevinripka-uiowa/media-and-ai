@@ -1,31 +1,197 @@
 [
   {
-    "id": "changed",
-    "title": "Gone or renamed in 2026",
-    "short": "Changed",
-    "intro": "If a tutorial or syllabus from last year names one of these, here's what it is now.",
-    "items": [
-      {"name": "Sora (app and API)", "maker": "OpenAI", "what": "Shut down. OpenAI announced in March 2026 that it would close the Sora app and API, and ChatGPT doesn't generate video.", "good_for": "For video, look at Gemini Omni, Kling, Seedance, or Runway in the models section.", "sources": [{"title": "Axios, March 2026", "url": "https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app"}, {"title": "PetaPixel, March 2026", "url": "https://petapixel.com/2026/03/24/openai-kills-sora-and-loses-disneys-1b-investment"}]},
-      {"name": "NotebookLM → Gemini Notebook", "maker": "Google", "what": "Renamed in July 2026. Same product, same address (notebooklm.google), now synced with the Gemini app.", "sources": [{"title": "Google, July 2026", "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/"}]},
-      {"name": "Freepik → Magnific", "maker": "Magnific", "what": "Renamed in April 2026. Accounts carried over to magnific.com.", "url": "https://www.magnific.com"},
-      {"name": "Canva AI → Cora", "maker": "Canva", "what": "Canva AI 2.0 (April 2026) was replaced by Cora, Canva's design agent, in December 2026.", "sources": [{"title": "9to5Mac, December 2026", "url": "https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/"}]},
-      {"name": "Weavy → Figma Weave", "maker": "Figma", "what": "Figma bought Weavy in October 2025. It's now Figma Weave, still a separate product with separate billing.", "url": "https://weave.figma.com", "sources": [{"title": "Figma", "url": "https://www.figma.com/blog/welcome-weavy-to-figma/"}]},
-      {"name": "Premiere Pro → Premiere", "maker": "Adobe", "what": "Renamed at Adobe MAX in November 2026."},
-      {"name": "Microsoft Copilot apps merged", "maker": "Microsoft", "what": "The consumer and Microsoft 365 Copilot apps merged in late 2026. Podcasts, Deep Research, and Group Chat were retired. Sign in to the new app by December 31, 2026, or old chats are deleted.", "sources": [{"title": "Microsoft Support", "url": "https://support.microsoft.com/microsoft-365-copilot/learning/changes-microsoft-copilot-app"}]}
-    ]
-  },
-  {
     "id": "apps",
     "title": "Chat and desktop apps",
     "short": "Apps",
     "intro": "The general assistants. Each has a desktop app as well as the website, and each now does more than chat: images, voice, documents, and agents that work on your computer.",
     "items": [
-      {"name": "ChatGPT", "maker": "OpenAI", "url": "https://chatgpt.com", "what": "OpenAI's assistant, with apps for Mac and Windows.", "good_for": "Images with readable text (posters, infographics), with GIF and SVG output; scripts and copy; transcripts and summaries of uploaded audio and video; agents that do on-screen tasks.", "new": "GPT-6 models; ChatGPT Images 2.5 and 2.6 (sketch-to-image, saved reference images, detail kept across edits); it can now watch and listen to uploaded video and audio; GPT-Live replaced the old voice modes. No video generation since Sora closed.", "price": "Free and Go tiers; Plus, Pro, and Business plans.", "sources": [{"title": "ChatGPT release notes", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"}]},
-      {"name": "Claude", "maker": "Anthropic", "url": "https://claude.ai", "what": "Anthropic's assistant, with Claude Desktop for Mac and Windows.", "good_for": "Long writing and editing; reading images, charts, and PDFs; building interactive pages and small apps (artifacts); Claude Design for slides, one-pagers, social assets, and prototypes, with export to Canva. It doesn't generate images.", "new": "Claude Fable 5 models; Claude Design (April); Claude Meetings beta (November); artifacts you can install as desktop apps (beta).", "price": "Free; Pro, Max, Team, and Enterprise plans. Claude Design needs Pro or above.", "sources": [{"title": "Anthropic, April 2026", "url": "https://www.anthropic.com/news/claude-design-anthropic-labs"}]},
-      {"name": "Gemini", "maker": "Google", "url": "https://gemini.google.com", "what": "Google's assistant, with Mac and Windows apps since 2026.", "good_for": "Image editing with Nano Banana 3 (layers, transparent backgrounds for stickers and icons, object-level edits); video with Gemini Omni, which you can edit by asking for changes; research with Google Search behind it.", "new": "Native Mac (April) and Windows (September) apps; Nano Banana 3 and a redesigned image tool (December); Gemini 4 models; Gemini Omni replaced Veo for video in the app.", "price": "Free; Google AI Pro and AI Ultra plans.", "sources": [{"title": "Google, December 2026", "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"}]},
-      {"name": "Microsoft Copilot", "maker": "Microsoft", "url": "https://copilot.microsoft.com", "what": "Microsoft's assistant, now one app for home and Microsoft 365.", "good_for": "Chat and images inside Word, PowerPoint, and Outlook documents, with Microsoft's own MAI image models.", "new": "The two Copilot apps merged and several features were cut (see Gone or renamed).", "price": "Free; included in Microsoft 365 plans."},
-      {"name": "Perplexity and Comet", "maker": "Perplexity", "url": "https://www.perplexity.ai", "what": "An answer engine that cites its sources, plus Comet, an AI web browser.", "good_for": "Sourced background research and fact-finding; summarizing pages; letting the browser do multistep web tasks.", "new": "Computer, an agent that uses several models (February); Comet for iPhone (May).", "price": "Free; Pro and Max plans. Comet is free on desktop."},
-      {"name": "Grok and Grok Imagine", "maker": "xAI", "url": "https://grok.com", "what": "xAI's assistant, with image and video generation built in.", "good_for": "Fast image-to-video and short clips with sound; region edits with its Magic Wand.", "new": "Grok Imagine 1.0 (February) and Video 1.5 (June). Its permissive \"spicy\" mode has been controversial all year, which matters for classroom use.", "price": "Free tier; SuperGrok and X Premium.", "sources": [{"title": "xAI, June 2026", "url": "https://x.ai/blog/grok-imagine-video-1-5"}]}
+      {
+        "name": "ChatGPT",
+        "maker": "OpenAI",
+        "url": "https://chatgpt.com",
+        "what": "OpenAI's assistant, with apps for Mac and Windows.",
+        "good_for": "Images with readable text (posters, infographics), with GIF and SVG output; scripts and copy; transcripts and summaries of uploaded audio and video; agents that do on-screen tasks.",
+        "new": "GPT-6 models; ChatGPT Images 2.5 and 2.6 (sketch-to-image, saved reference images, detail kept across edits); it can now watch and listen to uploaded video and audio; GPT-Live replaced the old voice modes. No video generation since Sora closed. The desktop app now includes Work and Codex (see Agent and coding apps).",
+        "price": "Free and Go tiers; Plus, Pro, and Business plans.",
+        "sources": [
+          {
+            "title": "ChatGPT release notes",
+            "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+          }
+        ]
+      },
+      {
+        "name": "Claude",
+        "maker": "Anthropic",
+        "url": "https://claude.ai",
+        "what": "Anthropic's assistant, with Claude Desktop for Mac and Windows.",
+        "good_for": "Long writing and editing; reading images, charts, and PDFs; building interactive pages and small apps (artifacts); Claude Design for slides, one-pagers, social assets, and prototypes, with export to Canva. It doesn't generate images.",
+        "new": "Claude Fable 5 models; Claude Design (April); Claude Meetings beta (November); artifacts you can install as desktop apps (beta).",
+        "price": "Free; Pro, Max, Team, and Enterprise plans. Claude Design needs Pro or above.",
+        "sources": [
+          {
+            "title": "Anthropic, April 2026",
+            "url": "https://www.anthropic.com/news/claude-design-anthropic-labs"
+          }
+        ]
+      },
+      {
+        "name": "Gemini",
+        "maker": "Google",
+        "url": "https://gemini.google.com",
+        "what": "Google's assistant, with Mac and Windows apps since 2026.",
+        "good_for": "Image editing with Nano Banana 3 (layers, transparent backgrounds for stickers and icons, object-level edits); video with Gemini Omni, which you can edit by asking for changes; research with Google Search behind it.",
+        "new": "Native Mac (April) and Windows (September) apps; Nano Banana 3 and a redesigned image tool (December); Gemini 4 models; Gemini Omni replaced Veo for video in the app.",
+        "price": "Free; Google AI Pro and AI Ultra plans.",
+        "sources": [
+          {
+            "title": "Google, December 2026",
+            "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+          }
+        ]
+      },
+      {
+        "name": "Microsoft Copilot",
+        "maker": "Microsoft",
+        "url": "https://copilot.microsoft.com",
+        "what": "Microsoft's assistant, now one app for home and Microsoft 365.",
+        "good_for": "Chat and images inside Word, PowerPoint, and Outlook documents, with Microsoft's own MAI image models.",
+        "new": "The two Copilot apps merged and several features were cut (see Gone or renamed).",
+        "price": "Free; included in Microsoft 365 plans."
+      },
+      {
+        "name": "Perplexity and Comet",
+        "maker": "Perplexity",
+        "url": "https://www.perplexity.ai",
+        "what": "An answer engine that cites its sources, plus Comet, an AI web browser.",
+        "good_for": "Sourced background research and fact-finding; summarizing pages; letting the browser do multistep web tasks.",
+        "new": "Computer, an agent that uses several models (February); Comet for iPhone (May).",
+        "price": "Free; Pro and Max plans. Comet is free on desktop."
+      },
+      {
+        "name": "Grok and Grok Imagine",
+        "maker": "xAI",
+        "url": "https://grok.com",
+        "what": "xAI's assistant, with image and video generation built in.",
+        "good_for": "Fast image-to-video and short clips with sound; region edits with its Magic Wand.",
+        "new": "Grok Imagine 1.0 (February) and Video 1.5 (June). Its permissive \"spicy\" mode has been controversial all year, which matters for classroom use.",
+        "price": "Free tier; SuperGrok and X Premium.",
+        "sources": [
+          {
+            "title": "xAI, June 2026",
+            "url": "https://x.ai/blog/grok-imagine-video-1-5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "agents",
+    "title": "Agent and coding apps",
+    "short": "Agents",
+    "intro": "Desktop apps where an AI agent works in your files and folders: it writes and runs code, uses a browser, and carries out multistep jobs. For media makers, that means building interactive stories, websites, and data visualizations, and automating the repetitive parts of production.",
+    "items": [
+      {
+        "name": "Claude Code",
+        "maker": "Anthropic",
+        "url": "https://claude.com/product/claude-code",
+        "what": "A coding agent that works in your project folder, in the Claude desktop app, a terminal, the web, or a code editor.",
+        "good_for": "Building a scrollytelling page or a data visualization from a spreadsheet; batch-resizing, renaming, or captioning folders of images; scraping and cleaning data for a story; previewing the site it builds in a built-in browser.",
+        "new": "A redesigned desktop app (April) for running several sessions side by side, with a terminal, scheduled routines, and a built-in browser.",
+        "price": "Pro, Max, Team, or Enterprise plans; no free plan.",
+        "sources": [
+          {
+            "title": "Anthropic, April 2026",
+            "url": "https://claude.com/blog/claude-code-desktop-redesign"
+          }
+        ]
+      },
+      {
+        "name": "Claude Cowork",
+        "maker": "Anthropic",
+        "url": "https://claude.com/product/cowork",
+        "what": "Claude Code's abilities for work that isn't code: the agent works in folders you share, uses a browser, and runs scheduled tasks.",
+        "good_for": "Organizing shoot files, building decks and documents from research, and batch file jobs without writing any code.",
+        "new": "Launched as a research preview in January, came to Windows in February, added a built-in browser in August, and is being merged into the main Claude app.",
+        "price": "Pro, Max, and Team plans.",
+        "sources": [
+          {
+            "title": "TechCrunch, January 2026",
+            "url": "https://techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/"
+          }
+        ]
+      },
+      {
+        "name": "Google Antigravity",
+        "maker": "Google",
+        "url": "https://antigravity.google",
+        "what": "Google's agent-first development app, with a desktop app, a command-line tool, and an SDK.",
+        "good_for": "Prototyping interactive pieces with several agents working in parallel; taking a prototype from AI Studio or a design from Stitch and building it out.",
+        "new": "Antigravity 2.0 (May) became a standalone agent app with scheduled background tasks and voice commands, and its CLI replaced Gemini CLI.",
+        "price": "Usage comes with Google AI Pro or Ultra.",
+        "sources": [
+          {
+            "title": "TechCrunch, May 2026",
+            "url": "https://techcrunch.com/2026/05/19/google-launches-antigravity-2-0-with-an-updated-desktop-app-and-cli-tool/"
+          }
+        ]
+      },
+      {
+        "name": "ChatGPT desktop app: Codex and Work",
+        "maker": "OpenAI",
+        "url": "https://openai.com/codex",
+        "what": "OpenAI's desktop app now combines chat, Work (an agent that makes documents, slides, sheets, and web apps from your files), and Codex (the coding agent).",
+        "good_for": "Codex builds interactive pages and scripts and can operate other desktop apps through computer use; Work assembles pitch decks and reports from connected files.",
+        "new": "Codex gained background computer use, plugins, an in-app browser, and scheduled tasks (April). The Codex app merged into the new ChatGPT desktop app (July).",
+        "price": "On every plan, including Free; heavier use needs Plus or Pro.",
+        "sources": [
+          {
+            "title": "OpenAI, April 2026",
+            "url": "https://openai.com/index/codex-for-almost-everything/"
+          },
+          {
+            "title": "OpenAI, July 2026",
+            "url": "https://openai.com/index/chatgpt-for-your-most-ambitious-work/"
+          }
+        ]
+      },
+      {
+        "name": "Cursor",
+        "maker": "Anysphere",
+        "url": "https://cursor.com",
+        "what": "A code editor built around AI agents.",
+        "good_for": "Hands-on web and interactive projects where you want to read and edit the code alongside the agent.",
+        "new": "Cursor 3 (April) added an agent-first Agents Window.",
+        "price": "Free tier; Pro about $20 a month."
+      },
+      {
+        "name": "GitHub Copilot",
+        "maker": "GitHub",
+        "url": "https://github.com/features/copilot",
+        "what": "A coding assistant in VS Code and other editors, plus a cloud agent that works on your GitHub repository.",
+        "good_for": "Students learning web code, since it's free for verified students and teachers; small fixes to a site while you work.",
+        "price": "Free tier; free for verified students and teachers."
+      },
+      {
+        "name": "Devin Desktop (formerly Windsurf)",
+        "maker": "Cognition",
+        "url": "https://devin.ai",
+        "what": "A code editor with a command center for coding agents.",
+        "new": "Renamed from Windsurf in June.",
+        "sources": [
+          {
+            "title": "Cognition, June 2026",
+            "url": "https://devin.ai/blog/windsurf-is-now-devin-desktop"
+          }
+        ]
+      },
+      {
+        "name": "Replit, Lovable, Bolt, and v0",
+        "maker": "Replit; Lovable; StackBlitz; Vercel",
+        "what": "Browser-based builders that turn a prompt into a working web app and host it.",
+        "good_for": "Quick class project sites and prototypes without installing anything. Lovable is known for polished looks; v0 makes clean React code.",
+        "price": "Free tiers; paid plans about $20–25 a month."
+      }
     ]
   },
   {
@@ -34,8 +200,129 @@
     "short": "Notebooks",
     "intro": "Tools that work only from the sources you give them: readings, transcripts, interviews, data. Useful when the job is understanding material, not inventing it.",
     "items": [
-      {"name": "Gemini Notebook (formerly NotebookLM)", "maker": "Google", "url": "https://notebooklm.google", "what": "A research notebook that answers from your uploaded sources and cites them.", "good_for": "Turning readings, transcripts, and documents into Audio Overviews (a podcast-style conversation), Video Overviews (narrated slides in styles like whiteboard or papercraft), infographics, slide decks, and interactive pages. Good for studying a beat or building a backgrounder.", "new": "Cinematic Video Overviews (March, AI Ultra only); exports to PDF, sheets, charts, and slides (June); the rename (July); live voice chat with your notebook and a phone recorder (September); interactive pages from your sources (November).", "price": "Free; the newest features start on Google AI Pro or Ultra.", "sources": [{"title": "9to5Google, March 2026", "url": "https://9to5google.com/2026/03/04/notebooklm-cinematic-video-overviews-ai-mode/"}, {"title": "Google Workspace Updates, November 2026", "url": "https://workspaceupdates.googleblog.com/2026/11/transform-your-notes-and-research-into-dynamic-tools-with-Gemini-Notebook.html"}]},
-      {"name": "Projects in ChatGPT, Claude, and Perplexity", "maker": "OpenAI, Anthropic, Perplexity", "what": "Folders inside the chat apps where you keep files and instructions that every chat in the project can use (Perplexity calls them Spaces; Gemini now has Notebooks too).", "good_for": "Keeping a style guide, brand guide, or set of interviews on hand across many chats. None makes audio or video overviews the way Gemini Notebook does.", "price": "Included in the apps; limits vary by plan."}
+      {
+        "name": "Gemini Notebook (formerly NotebookLM)",
+        "maker": "Google",
+        "url": "https://notebooklm.google",
+        "what": "A research notebook that answers from your uploaded sources and cites them.",
+        "good_for": "Turning readings, transcripts, and documents into Audio Overviews (a podcast-style conversation), Video Overviews (narrated slides in styles like whiteboard or papercraft), infographics, slide decks, and interactive pages. Good for studying a beat or building a backgrounder.",
+        "new": "Cinematic Video Overviews (March, AI Ultra only); exports to PDF, sheets, charts, and slides (June); the rename (July); live voice chat with your notebook and a phone recorder (September); interactive pages from your sources (November).",
+        "price": "Free; the newest features start on Google AI Pro or Ultra.",
+        "sources": [
+          {
+            "title": "9to5Google, March 2026",
+            "url": "https://9to5google.com/2026/03/04/notebooklm-cinematic-video-overviews-ai-mode/"
+          },
+          {
+            "title": "Google Workspace Updates, November 2026",
+            "url": "https://workspaceupdates.googleblog.com/2026/11/transform-your-notes-and-research-into-dynamic-tools-with-Gemini-Notebook.html"
+          }
+        ]
+      },
+      {
+        "name": "Projects in ChatGPT, Claude, and Perplexity",
+        "maker": "OpenAI, Anthropic, Perplexity",
+        "what": "Folders inside the chat apps where you keep files and instructions that every chat in the project can use (Perplexity calls them Spaces; Gemini now has Notebooks too).",
+        "good_for": "Keeping a style guide, brand guide, or set of interviews on hand across many chats. None makes audio or video overviews the way Gemini Notebook does.",
+        "price": "Included in the apps; limits vary by plan."
+      }
+    ]
+  },
+  {
+    "id": "studios",
+    "title": "Media studios",
+    "short": "Studios",
+    "intro": "Web apps built for making media with AI from start to finish: generate, edit, and assemble, usually with a choice of models.",
+    "items": [
+      {
+        "name": "Adobe Firefly (web app)",
+        "maker": "Adobe",
+        "url": "https://firefly.adobe.com",
+        "what": "Adobe's browser studio for images, video, audio, and design, with Adobe's own models and partner models from Google, OpenAI, Kling, ByteDance, Runway, ElevenLabs, and others.",
+        "good_for": "Mood boards and storyboards in Boards; a rough cut in the browser video editor, with titles, captions, and generated b-roll; quick fixes like Edit Text, Relight, and Retouch; comparing models side by side on the same prompt.",
+        "new": "The Firefly AI Assistant (April, beta), which plans multistep work and picks models; Quick Cut and audio enhancement in the video editor (September); at MAX in November, Firefly Design, Graph (node workflows), and Builder (prompt to website prototype).",
+        "price": "Free tier; paid plans from about $10 a month. Video, audio, and partner models use credits.",
+        "sources": [
+          {
+            "title": "Adobe, November 2026",
+            "url": "https://news.adobe.com/news/2026/11/adobe-firefly-expands"
+          },
+          {
+            "title": "Adobe, April 2026",
+            "url": "https://news.adobe.com/news/2026/04/adobe-new-creative-agent"
+          }
+        ]
+      },
+      {
+        "name": "Google Flow",
+        "maker": "Google",
+        "url": "https://flow.google.com",
+        "what": "Google's AI filmmaking studio: build scenes from reference images (ingredients), extend shots, and edit with an agent.",
+        "good_for": "Keeping a character or product the same across shots; storyboards and previs; short explainers with narration, motion graphics, and music; exporting 16:9, 9:16, and 1:1 versions for social.",
+        "new": "Redesign with Nano Banana images built in (February); Gemini Omni video, a Flow Agent, and custom tools you describe in plain language (May); a new agent that plans, generates, scores, and edits videos up to 60 seconds (December, AI Ultra early access). Whisk and other Google Labs tools folded into Flow.",
+        "price": "Image generation is free; Omni and Veo video need Google AI Plus, Pro, or Ultra credits."
+      },
+      {
+        "name": "Google Flow Music",
+        "maker": "Google",
+        "what": "A chat-based music studio running on Google's Lyria models.",
+        "good_for": "Custom scores and bed tracks; editing one section or instrument; translating lyrics while keeping the melody.",
+        "new": "Lyria 4 (December) added audio references, stem editing, and tracks up to five minutes. All output carries a SynthID watermark.",
+        "price": "Free daily credits; paid plans.",
+        "sources": [
+          {
+            "title": "9to5Google, December 2026",
+            "url": "https://9to5google.com/2026/12/15/lyria-4-music/"
+          }
+        ]
+      },
+      {
+        "name": "Google Vids",
+        "maker": "Google",
+        "url": "https://vids.new",
+        "what": "A template-based video editor in Google Workspace, with Veo clips, AI presenter avatars, and music.",
+        "good_for": "Quick explainers, announcements, and how-to videos when polish matters less than speed.",
+        "new": "Free accounts got monthly Veo generations (April) and avatars (June, US).",
+        "price": "Free tier; more with Google AI plans or Workspace.",
+        "sources": [
+          {
+            "title": "9to5Google, June 2026",
+            "url": "https://9to5google.com/2026/06/17/google-vids-ai-avatars-free/"
+          }
+        ]
+      },
+      {
+        "name": "Google Stitch",
+        "maker": "Google",
+        "url": "https://stitch.withgoogle.com",
+        "what": "Turns prompts, sketches, or screenshots into interface designs.",
+        "good_for": "Mocking up a news app or interactive story interface before building it, then handing the design to Claude Code, Cursor, or Antigravity.",
+        "new": "\"Vibe design\" (March): an infinite canvas, a live design agent, voice input, and connectors for coding agents.",
+        "price": "Free, with daily limits.",
+        "sources": [
+          {
+            "title": "The Register, March 2026",
+            "url": "https://www.theregister.com/2026/03/19/google_stitch_vibe_design_update/"
+          }
+        ]
+      },
+      {
+        "name": "Google Pomelli",
+        "maker": "Google",
+        "what": "A marketing-content generator that reads a business's website to learn its brand, then makes on-brand posts.",
+        "good_for": "Brand-consistent social posts, product photo shoots, and animated stills for a small business or student-run client.",
+        "new": "Animate and Photoshoot (early 2026), wider country rollout, and an agent with brand books (May).",
+        "price": "Free (Google Labs)."
+      },
+      {
+        "name": "Luma Dream Machine and LTX Studio",
+        "maker": "Luma AI; Lightricks",
+        "url": "https://lumalabs.ai",
+        "what": "Video studios built on their makers' own models (Luma's Ray, Lightricks's LTX).",
+        "good_for": "Luma: HDR video for color grading and restyling real footage. LTX Studio: going from script to storyboard to shots in one place.",
+        "new": "Luma Ray3.2 (June); LTX-2.5 with multi-shot generation (August).",
+        "price": "Free tiers; paid plans."
+      }
     ]
   },
   {
@@ -44,14 +331,114 @@
     "short": "Creative software",
     "intro": "The programs media makers already use now have AI built in, and several let you pick which company's model does the work.",
     "items": [
-      {"name": "Adobe Firefly and Creative Cloud", "maker": "Adobe", "url": "https://firefly.adobe.com", "what": "Adobe's AI, in the Firefly app and inside Photoshop, Illustrator, Premiere, Lightroom, and Express.", "good_for": "Generative Fill and object removal; relighting and retouching; a video editor that turns a story into shots, b-roll, and captions; one place to use Adobe's own models (trained on licensed content) alongside partner models from Google, OpenAI, Kling, ByteDance, Runway, ElevenLabs, and Topaz.", "new": "At MAX (November): the Firefly AI Assistant (beta), which plans multistep work and picks models for you; Firefly Design and Graph (beta, node workflows); Premiere effects across a whole sequence, subject tracking, video object removal, and audio cleanup. Lightroom Assisted Culling (June).", "price": "Free tier with credits; Firefly and Creative Cloud plans.", "sources": [{"title": "Adobe, November 2026", "url": "https://news.adobe.com/news/2026/11/adobe-firefly-expands"}]},
-      {"name": "Canva: Cora, Dream Lab, and Canva Code", "maker": "Canva", "url": "https://www.canva.com", "what": "Canva's AI: Cora is a design agent, Dream Lab is a studio for generating images, video, and audio, and Canva Code builds web pages and widgets.", "good_for": "Cora builds a whole editable campaign (flyer, posts, landing page, emails) from one prompt or photo, using context from Gmail, Slack, or Notion. Dream Lab lets you compare models side by side, including Kling, Seedance, MiniMax, and ElevenLabs.", "new": "Canva AI 2.0 (April), replaced by Cora (December 8); Dream Lab relaunched December 15. Canva also owns Leonardo.ai, whose models run inside Canva.", "price": "Cora is on Free, Pro, and Business plans; higher tiers draw down your allowance faster.", "sources": [{"title": "9to5Mac, December 2026", "url": "https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/"}]},
-      {"name": "Figma Make, Weave, and Motion", "maker": "Figma", "url": "https://www.figma.com", "what": "Figma Make turns prompts into working prototypes; Figma Weave is a node canvas for image and video models; Motion is keyframe animation.", "good_for": "Prototyping interactive stories and apps; background replacement, product mockups, and aspect-ratio changes on the canvas; animation exported as MP4, GIF, or Lottie.", "new": "Config (June): code layers, Motion (open beta), shaders, and Weave tools inside Figma Design.", "price": "Weave tools need a Professional plan with a Full seat; Weave itself is billed separately.", "sources": [{"title": "Figma, June 2026", "url": "https://www.figma.com/blog/config-2026-recap/"}]},
-      {"name": "CapCut and Dreamina", "maker": "ByteDance", "url": "https://www.capcut.com", "what": "A social video editor (CapCut) and its generation studio (Dreamina), running ByteDance's Seedance and Seedream models.", "good_for": "Fast vertical video with captions and effects; generated clips with sound, up to 4K on Pro, and a long mode up to three minutes.", "new": "Seedance 2.0 (March) and 2.5 (July); Seedream 5.5 images (November). Availability varies by country.", "price": "Free daily credits; CapCut Pro."},
-      {"name": "Descript", "maker": "Descript", "url": "https://www.descript.com", "what": "Edit audio and video by editing the transcript.", "good_for": "Podcasts and interviews: cutting by text, Studio Sound cleanup, captions, translation. Underlord, its agent, makes edits for you and lets you pick the model.", "new": "Underlord Skills (saved, reusable edits), an automatic review after each edit, and a Descript API and MCP connector.", "price": "Free tier; paid plans.", "sources": [{"title": "Descript, October 2026", "url": "https://www.descript.com/blog/article/descript-updates-oct-2026"}]},
-      {"name": "DaVinci Resolve 21", "maker": "Blackmagic Design", "url": "https://www.blackmagicdesign.com/products/davinciresolve", "what": "The editing, color, and audio suite, now with a long list of AI tools.", "good_for": "IntelliSearch (find footage by what's in it), speech generation, motion deblur, sharpening, face retouching, and a new Photo page. Version 21.1 lets Claude or ChatGPT organize media and batch-render by chat.", "new": "Resolve 21 (June) and 21.1.", "price": "Free version with a limited AI set; Studio is $295 once.", "sources": [{"title": "PetaPixel, June 2026", "url": "https://petapixel.com/2026/06/03/davinci-resolve-21-officially-released"}]},
-      {"name": "Final Cut Pro 12", "maker": "Apple", "url": "https://www.apple.com/final-cut-pro/", "what": "Apple's editor, part of the Apple Creator Studio bundle.", "good_for": "Transcript and visual search, beat detection, on-device captions, Auto Mask (skin, sky), and Edit Detection, which splits a finished video back into its clips.", "new": "Final Cut Pro 12 (January) and 12.3 (June).", "price": "Creator Studio is $12.99 a month or $129 a year; Final Cut Pro alone is $299.99 once.", "sources": [{"title": "MacRumors, January 2026", "url": "https://www.macrumors.com/2026/01/28/final-cut-pro-and-logic-pro-updated/"}]},
-      {"name": "Riverside", "maker": "Riverside", "url": "https://riverside.com", "what": "Remote recording for podcasts and video interviews.", "good_for": "Recording guests in high quality from anywhere; Co-Creator, an agent that edits by chat and turns a recording into clips, posts, and thumbnails.", "new": "Co-Creator, agents, and an MCP connector for Claude and ChatGPT.", "price": "Free tier; paid plans; some AI actions use credits."}
+      {
+        "name": "Adobe Creative Cloud",
+        "maker": "Adobe",
+        "url": "https://www.adobe.com/creativecloud.html",
+        "what": "AI built into Photoshop, Illustrator, Premiere, Lightroom, and Express. (The Firefly web app is under Media studios.)",
+        "good_for": "Generative Fill and object removal in Photoshop; relighting and retouching; partner models from Google, OpenAI, and others inside Photoshop; Lightroom culling.",
+        "new": "At MAX (November): Premiere (no longer \"Premiere Pro\") applies effects across a whole sequence, tracks masked subjects, removes objects from video, and cleans up audio; other companies' agents can now edit Photoshop, Illustrator, Premiere, and After Effects files. Lightroom Assisted Culling (June).",
+        "price": "Creative Cloud plans.",
+        "sources": [
+          {
+            "title": "Adobe, November 2026",
+            "url": "https://news.adobe.com/news/2026/11/adobe-firefly-expands"
+          }
+        ]
+      },
+      {
+        "name": "Canva: Cora, Dream Lab, and Canva Code",
+        "maker": "Canva",
+        "url": "https://www.canva.com",
+        "what": "Canva's AI: Cora is a design agent, Dream Lab is a studio for generating images, video, and audio, and Canva Code builds web pages and widgets.",
+        "good_for": "Cora builds a whole editable campaign (flyer, posts, landing page, emails) from one prompt or photo, using context from Gmail, Slack, or Notion. Dream Lab lets you compare models side by side, including Kling, Seedance, MiniMax, and ElevenLabs.",
+        "new": "Canva AI 2.0 (April), replaced by Cora (December 8); Dream Lab relaunched December 15. Canva also owns Leonardo.ai, whose models run inside Canva.",
+        "price": "Cora is on Free, Pro, and Business plans; higher tiers draw down your allowance faster.",
+        "sources": [
+          {
+            "title": "9to5Mac, December 2026",
+            "url": "https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/"
+          }
+        ]
+      },
+      {
+        "name": "Figma Make, Weave, and Motion",
+        "maker": "Figma",
+        "url": "https://www.figma.com",
+        "what": "Figma Make turns prompts into working prototypes; Figma Weave is a node canvas for image and video models; Motion is keyframe animation.",
+        "good_for": "Prototyping interactive stories and apps; background replacement, product mockups, and aspect-ratio changes on the canvas; animation exported as MP4, GIF, or Lottie.",
+        "new": "Config (June): code layers, Motion (open beta), shaders, and Weave tools inside Figma Design.",
+        "price": "Weave tools need a Professional plan with a Full seat; Weave itself is billed separately.",
+        "sources": [
+          {
+            "title": "Figma, June 2026",
+            "url": "https://www.figma.com/blog/config-2026-recap/"
+          }
+        ]
+      },
+      {
+        "name": "CapCut and Dreamina",
+        "maker": "ByteDance",
+        "url": "https://www.capcut.com",
+        "what": "A social video editor (CapCut) and its generation studio (Dreamina), running ByteDance's Seedance and Seedream models.",
+        "good_for": "Fast vertical video with captions and effects; generated clips with sound, up to 4K on Pro, and a long mode up to three minutes.",
+        "new": "Seedance 2.0 (March) and 2.5 (July); Seedream 5.5 images (November). Availability varies by country.",
+        "price": "Free daily credits; CapCut Pro."
+      },
+      {
+        "name": "Descript",
+        "maker": "Descript",
+        "url": "https://www.descript.com",
+        "what": "Edit audio and video by editing the transcript.",
+        "good_for": "Podcasts and interviews: cutting by text, Studio Sound cleanup, captions, translation. Underlord, its agent, makes edits for you and lets you pick the model.",
+        "new": "Underlord Skills (saved, reusable edits), an automatic review after each edit, and a Descript API and MCP connector.",
+        "price": "Free tier; paid plans.",
+        "sources": [
+          {
+            "title": "Descript, October 2026",
+            "url": "https://www.descript.com/blog/article/descript-updates-oct-2026"
+          }
+        ]
+      },
+      {
+        "name": "DaVinci Resolve 21",
+        "maker": "Blackmagic Design",
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+        "what": "The editing, color, and audio suite, now with a long list of AI tools.",
+        "good_for": "IntelliSearch (find footage by what's in it), speech generation, motion deblur, sharpening, face retouching, and a new Photo page. Version 21.1 lets Claude or ChatGPT organize media and batch-render by chat.",
+        "new": "Resolve 21 (June) and 21.1.",
+        "price": "Free version with a limited AI set; Studio is $295 once.",
+        "sources": [
+          {
+            "title": "PetaPixel, June 2026",
+            "url": "https://petapixel.com/2026/06/03/davinci-resolve-21-officially-released"
+          }
+        ]
+      },
+      {
+        "name": "Final Cut Pro 12",
+        "maker": "Apple",
+        "url": "https://www.apple.com/final-cut-pro/",
+        "what": "Apple's editor, part of the Apple Creator Studio bundle.",
+        "good_for": "Transcript and visual search, beat detection, on-device captions, Auto Mask (skin, sky), and Edit Detection, which splits a finished video back into its clips.",
+        "new": "Final Cut Pro 12 (January) and 12.3 (June).",
+        "price": "Creator Studio is $12.99 a month or $129 a year; Final Cut Pro alone is $299.99 once.",
+        "sources": [
+          {
+            "title": "MacRumors, January 2026",
+            "url": "https://www.macrumors.com/2026/01/28/final-cut-pro-and-logic-pro-updated/"
+          }
+        ]
+      },
+      {
+        "name": "Riverside",
+        "maker": "Riverside",
+        "url": "https://riverside.com",
+        "what": "Remote recording for podcasts and video interviews.",
+        "good_for": "Recording guests in high quality from anywhere; Co-Creator, an agent that edits by chat and turns a recording into clips, posts, and thumbnails.",
+        "new": "Co-Creator, agents, and an MCP connector for Claude and ChatGPT.",
+        "price": "Free tier; paid plans; some AI actions use credits."
+      }
     ]
   },
   {
@@ -60,15 +447,212 @@
     "short": "Aggregators",
     "intro": "Sites that host models from many companies under one account. Good for comparing models on the same prompt, and for reaching models that don't have their own app.",
     "items": [
-      {"name": "Krea", "maker": "Krea", "url": "https://www.krea.ai", "what": "An image and video studio with real-time tools and dozens of models.", "good_for": "Real-time editing from a drawing, webcam, or screen; steering live AI video with prompts; Krea's own image models; video models like Seedance, Kling, Veo, MiniMax, Wan, and Runway; a TouchDesigner link for live visuals.", "new": "Realtime Edit, Krea 2 (May) and Krea 3 (October) image models. Older video models (Veo 2 and 3, early Kling) were retired.", "price": "Free tier; paid plans.", "sources": [{"title": "Krea release notes", "url": "https://www.krea.ai/release-notes"}]},
-      {"name": "Magnific (formerly Freepik)", "maker": "Magnific", "url": "https://www.magnific.com", "what": "A stock library, upscaler, and catalog of image and video models.", "good_for": "Upscaling; GPT Image, Nano Banana, FLUX, Seedream, Recraft, Ideogram, and Krea models in one place; Spaces, a node canvas for repeatable workflows.", "new": "The rename (April).", "price": "Free tier; paid plans."},
-      {"name": "Higgsfield", "maker": "Higgsfield AI", "url": "https://higgsfield.ai", "what": "A video platform built around camera moves.", "good_for": "Cinematic shots from presets (dolly, crane, crash zoom); Cinema Studio 2.0 for shot planning; Vibe Motion for motion graphics.", "new": "Cinema Studio 2.0 (February); its own AI-generated film shown at Cannes (May).", "price": "Credits; paid plans."},
-      {"name": "OpenArt", "maker": "OpenArt", "url": "https://openart.ai", "what": "A model hub aimed at storytelling.", "good_for": "Character Builder for a consistent character across images; Director, which goes from script to storyboard to longer video.", "new": "Character Builder (April), Director (June).", "price": "Free tier; paid plans."},
-      {"name": "Flora", "maker": "Flora", "url": "https://www.flora.ai", "what": "An infinite node canvas connecting more than 50 models.", "good_for": "Branching visual exploration: try one idea through several models and keep the paths visible. FAUNA, its agent, works on the canvas with you.", "new": "FAUNA (March); on-canvas edits.", "price": "Paid usage pools; see site."},
-      {"name": "Leonardo.ai", "maker": "Canva", "url": "https://leonardo.ai", "what": "Image and video generation with its own Lucid models, owned by Canva.", "good_for": "Photoreal and general images (Lucid Origin, Lucid Realism) and an API for building them into products.", "price": "Free tier; paid plans."},
-      {"name": "Runway", "maker": "Runway", "url": "https://runwayml.com", "what": "An AI video platform with its own models and an editor.", "good_for": "Aleph 2.0 edits footage you already shot: new angles, relighting, changing objects. Gen-4.5 makes clips from text or images.", "new": "Aleph 2.0 and Edit Studio (May).", "price": "Free trial credits; Aleph 2.0 on paid plans.", "sources": [{"title": "Runway, May 2026", "url": "https://runwayml.com/news/introducing-aleph-2-and-edit-studio"}]},
-      {"name": "Poe", "maker": "Quora", "url": "https://poe.com", "what": "One chat app with more than 200 text, image, video, and audio models.", "good_for": "Trying many models under one subscription; group chats where several models answer.", "price": "Free tier; subscription."},
-      {"name": "OpenRouter, Replicate, and fal", "maker": "Developer platforms", "url": "https://openrouter.ai", "what": "One API for hundreds of models, billed per use.", "good_for": "Building model calls into your own interactive project or newsroom tool, or testing an open model without a powerful computer.", "price": "Pay per use."}
+      {
+        "name": "Krea",
+        "maker": "Krea",
+        "url": "https://www.krea.ai",
+        "what": "An image and video studio with real-time tools and dozens of models.",
+        "good_for": "Real-time editing from a drawing, webcam, or screen; steering live AI video with prompts; Krea's own image models; video models like Seedance, Kling, Veo, MiniMax, Wan, and Runway; a TouchDesigner link for live visuals.",
+        "new": "Realtime Edit, Krea 2 (May) and Krea 3 (October) image models. Older video models (Veo 2 and 3, early Kling) were retired.",
+        "price": "Free tier; paid plans.",
+        "sources": [
+          {
+            "title": "Krea release notes",
+            "url": "https://www.krea.ai/release-notes"
+          }
+        ]
+      },
+      {
+        "name": "Magnific (formerly Freepik)",
+        "maker": "Magnific",
+        "url": "https://www.magnific.com",
+        "what": "A stock library, upscaler, and catalog of image and video models.",
+        "good_for": "Upscaling; GPT Image, Nano Banana, FLUX, Seedream, Recraft, Ideogram, and Krea models in one place; Spaces, a node canvas for repeatable workflows.",
+        "new": "The rename (April).",
+        "price": "Free tier; paid plans."
+      },
+      {
+        "name": "Higgsfield",
+        "maker": "Higgsfield AI",
+        "url": "https://higgsfield.ai",
+        "what": "A video platform built around camera moves.",
+        "good_for": "Cinematic shots from presets (dolly, crane, crash zoom); Cinema Studio 2.0 for shot planning; Vibe Motion for motion graphics.",
+        "new": "Cinema Studio 2.0 (February); its own AI-generated film shown at Cannes (May).",
+        "price": "Credits; paid plans."
+      },
+      {
+        "name": "OpenArt",
+        "maker": "OpenArt",
+        "url": "https://openart.ai",
+        "what": "A model hub aimed at storytelling.",
+        "good_for": "Character Builder for a consistent character across images; Director, which goes from script to storyboard to longer video.",
+        "new": "Character Builder (April), Director (June).",
+        "price": "Free tier; paid plans."
+      },
+      {
+        "name": "Flora",
+        "maker": "Flora",
+        "url": "https://www.flora.ai",
+        "what": "An infinite node canvas connecting more than 50 models.",
+        "good_for": "Branching visual exploration: try one idea through several models and keep the paths visible. FAUNA, its agent, works on the canvas with you.",
+        "new": "FAUNA (March); on-canvas edits.",
+        "price": "Paid usage pools; see site."
+      },
+      {
+        "name": "Leonardo.ai",
+        "maker": "Canva",
+        "url": "https://leonardo.ai",
+        "what": "Image and video generation with its own Lucid models, owned by Canva.",
+        "good_for": "Photoreal and general images (Lucid Origin, Lucid Realism) and an API for building them into products.",
+        "price": "Free tier; paid plans."
+      },
+      {
+        "name": "Runway",
+        "maker": "Runway",
+        "url": "https://runwayml.com",
+        "what": "An AI video platform with its own models and an editor.",
+        "good_for": "Aleph 2.0 edits footage you already shot: new angles, relighting, changing objects. Gen-4.5 makes clips from text or images.",
+        "new": "Aleph 2.0 and Edit Studio (May).",
+        "price": "Free trial credits; Aleph 2.0 on paid plans.",
+        "sources": [
+          {
+            "title": "Runway, May 2026",
+            "url": "https://runwayml.com/news/introducing-aleph-2-and-edit-studio"
+          }
+        ]
+      },
+      {
+        "name": "Poe",
+        "maker": "Quora",
+        "url": "https://poe.com",
+        "what": "One chat app with more than 200 text, image, video, and audio models.",
+        "good_for": "Trying many models under one subscription; group chats where several models answer.",
+        "price": "Free tier; subscription."
+      },
+      {
+        "name": "OpenRouter, Replicate, and fal",
+        "maker": "Developer platforms",
+        "url": "https://openrouter.ai",
+        "what": "One API for hundreds of models, billed per use.",
+        "good_for": "Building model calls into your own interactive project or newsroom tool, or testing an open model without a powerful computer.",
+        "price": "Pay per use."
+      }
+    ]
+  },
+  {
+    "id": "changed",
+    "title": "Gone or renamed in 2026",
+    "short": "Changed",
+    "intro": "If a tutorial or syllabus from last year names one of these, here's what it is now.",
+    "items": [
+      {
+        "name": "Sora (app and API)",
+        "maker": "OpenAI",
+        "what": "Shut down. OpenAI announced in March 2026 that it would close the Sora app and API, and ChatGPT doesn't generate video.",
+        "good_for": "For video, look at Gemini Omni, Kling, Seedance, or Runway in the models section.",
+        "sources": [
+          {
+            "title": "Axios, March 2026",
+            "url": "https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app"
+          },
+          {
+            "title": "PetaPixel, March 2026",
+            "url": "https://petapixel.com/2026/03/24/openai-kills-sora-and-loses-disneys-1b-investment"
+          }
+        ]
+      },
+      {
+        "name": "NotebookLM → Gemini Notebook",
+        "maker": "Google",
+        "what": "Renamed in July 2026. Same product, same address (notebooklm.google), now synced with the Gemini app.",
+        "sources": [
+          {
+            "title": "Google, July 2026",
+            "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/"
+          }
+        ]
+      },
+      {
+        "name": "Freepik → Magnific",
+        "maker": "Magnific",
+        "what": "Renamed in April 2026. Accounts carried over to magnific.com.",
+        "url": "https://www.magnific.com"
+      },
+      {
+        "name": "Canva AI → Cora",
+        "maker": "Canva",
+        "what": "Canva AI 2.0 (April 2026) was replaced by Cora, Canva's design agent, in December 2026.",
+        "sources": [
+          {
+            "title": "9to5Mac, December 2026",
+            "url": "https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/"
+          }
+        ]
+      },
+      {
+        "name": "Weavy → Figma Weave",
+        "maker": "Figma",
+        "what": "Figma bought Weavy in October 2025. It's now Figma Weave, still a separate product with separate billing.",
+        "url": "https://weave.figma.com",
+        "sources": [
+          {
+            "title": "Figma",
+            "url": "https://www.figma.com/blog/welcome-weavy-to-figma/"
+          }
+        ]
+      },
+      {
+        "name": "Premiere Pro → Premiere",
+        "maker": "Adobe",
+        "what": "Renamed at Adobe MAX in November 2026."
+      },
+      {
+        "name": "Microsoft Copilot apps merged",
+        "maker": "Microsoft",
+        "what": "The consumer and Microsoft 365 Copilot apps merged in late 2026. Podcasts, Deep Research, and Group Chat were retired. Sign in to the new app by December 31, 2026, or old chats are deleted.",
+        "sources": [
+          {
+            "title": "Microsoft Support",
+            "url": "https://support.microsoft.com/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
+          }
+        ]
+      },
+      {
+        "name": "Whisk → Google Flow",
+        "maker": "Google",
+        "what": "Whisk shut down April 30, 2026; its projects could move to Flow.",
+        "sources": [
+          {
+            "title": "Google Workspace Updates, March 2026",
+            "url": "https://workspaceupdates.googleblog.com/2026/03/whisk-is-moving-to-flow-on-april-30-2026.html"
+          }
+        ]
+      },
+      {
+        "name": "Mixboard",
+        "maker": "Google",
+        "what": "Google Labs' AI mood-board tool shut down September 28, 2026."
+      },
+      {
+        "name": "Gemini CLI → Antigravity CLI",
+        "maker": "Google",
+        "what": "Google replaced Gemini CLI with the Antigravity CLI in May 2026."
+      },
+      {
+        "name": "Codex app → ChatGPT desktop app",
+        "maker": "OpenAI",
+        "what": "The Codex app merged into the new ChatGPT desktop app in July 2026; the old desktop app became ChatGPT Classic."
+      },
+      {
+        "name": "Windsurf → Devin Desktop",
+        "maker": "Cognition",
+        "what": "Renamed in June 2026."
+      },
+      {
+        "name": "Claude Cowork → Claude",
+        "maker": "Anthropic",
+        "what": "Cowork is being folded into the main Claude app; some accounts still see it as its own tab."
+      }
     ]
   }
 ]
