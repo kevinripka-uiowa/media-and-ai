@@ -581,7 +581,7 @@
     "id": "aggregators",
     "title": "Aggregators: many models in one place",
     "short": "Aggregators",
-    "intro": "Sites and apps that run models from many companies in one place. Good for comparing models on the same prompt, for reaching models that don't have their own app, and, with ComfyUI, LM Studio, and Ollama, for running open models on your own computer.",
+    "intro": "Sites and apps that run models from many companies in one place. Good for comparing models on the same prompt, for reaching models that don't have their own app, and, with ComfyUI, LM Studio, Ollama, and MacWhisper, for running open models on your own computer.",
     "items": [
       {
         "name": "Krea",
@@ -724,6 +724,26 @@
           "pick your model",
           "on your computer",
           "free"
+        ]
+      },
+      {
+        "name": "MacWhisper",
+        "maker": "Jordi Bruin (Good Snooze)",
+        "url": "https://goodsnooze.gumroad.com/l/macwhisper",
+        "what": "A Mac app that transcribes audio and video on your own computer, using open speech models like OpenAI's Whisper and NVIDIA's Parakeet.",
+        "good_for": "Transcribing interviews, meetings, and footage without uploading them, which matters for sources and unpublished reporting; caption files (SRT and VTT) for video; speaker labels; dictation into any Mac app. You can also send files to cloud services when you want them.",
+        "new": "MacWhisper 14 (July) added a new transcript editor and faster performance; 14.1 added more cloud services.",
+        "price": "Free version for local transcription and caption export; Pro is a one-time purchase (also sold through the App Store). Mac only.",
+        "tags": [
+          "pick your model",
+          "on your computer",
+          "free"
+        ],
+        "sources": [
+          {
+            "title": "9to5Mac, July 2026",
+            "url": "https://9to5mac.com/2026/07/14/macwhisper-14-launches-with-a-new-transcript-editor-faster-performance-more/"
+          }
         ]
       },
       {
