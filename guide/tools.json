@@ -449,7 +449,7 @@
     "id": "aggregators",
     "title": "Aggregators: many models in one place",
     "short": "Aggregators",
-    "intro": "Sites and apps that run models from many companies in one place. Good for comparing models on the same prompt, for reaching models that don't have their own app, and, with ComfyUI, for running open models on your own computer.",
+    "intro": "Sites and apps that run models from many companies in one place. Good for comparing models on the same prompt, for reaching models that don't have their own app, and, with ComfyUI, LM Studio, and Ollama, for running open models on your own computer.",
     "items": [
       {
         "name": "Krea",
@@ -518,6 +518,40 @@
           {
             "title": "Comfy blog, April 2026",
             "url": "https://blog.comfy.org/p/comfyui-raises-30m-to-scale-open"
+          }
+        ]
+      },
+      {
+        "name": "LM Studio",
+        "maker": "Element Labs",
+        "url": "https://lmstudio.ai",
+        "what": "A free desktop app for downloading and chatting with open text models (Qwen, Gemma, Mistral, DeepSeek, and others) on your own computer.",
+        "good_for": "Working with sensitive material, like unpublished interviews or student work, that shouldn't leave your machine; trying open models side by side with a familiar chat window; working offline.",
+        "new": "Version 0.4 (January) added a command-line tool and handling several requests at once; LM Link (February) lets you use models running on another computer as if they were local; an iPhone and iPad app, Locally.",
+        "price": "Free. Speed depends on your computer's memory and graphics card.",
+        "sources": [
+          {
+            "title": "LM Studio 0.4.0",
+            "url": "https://lmstudio.ai/blog/0.4.0"
+          },
+          {
+            "title": "LM Studio changelog",
+            "url": "https://lmstudio.ai/changelog"
+          }
+        ]
+      },
+      {
+        "name": "Ollama",
+        "maker": "Ollama",
+        "url": "https://ollama.com",
+        "what": "A free app and command-line tool for running open models on your own computer, with optional cloud models.",
+        "good_for": "Private, offline chat and transcription cleanup; plugging open models into agent apps like Claude Code or Codex so a project never touches a paid service.",
+        "new": "Works with Claude Code and other agent apps (January); local image generation on Mac (experimental); a setting to turn off cloud models for private work; faster on Apple Silicon.",
+        "price": "Free for local models; cloud models have paid tiers.",
+        "sources": [
+          {
+            "title": "Ollama blog",
+            "url": "https://ollama.com/blog"
           }
         ]
       },
