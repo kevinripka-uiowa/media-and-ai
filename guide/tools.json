@@ -307,18 +307,22 @@
         "name": "Adobe Firefly (web app)",
         "maker": "Adobe",
         "url": "https://firefly.adobe.com",
-        "what": "Adobe's browser studio for images, video, audio, and design, with Adobe's own models and partner models from Google, OpenAI, Kling, ByteDance, Runway, ElevenLabs, and others.",
+        "what": "Adobe's browser studio for images, video, audio, and design. You mostly work by prompting and by chatting with the Firefly AI Assistant, using Adobe's own models and partner models from Google, OpenAI, Kling, ByteDance, Runway, ElevenLabs, and others.",
         "good_for": "Mood boards and storyboards in Boards; a rough cut in the browser video editor, with titles, captions, and generated b-roll; quick fixes like Edit Text, Relight, and Retouch; comparing models side by side on the same prompt.",
-        "new": "The Firefly AI Assistant (April, beta), which plans multistep work and picks models; Quick Cut and audio enhancement in the video editor (September); at MAX in November, Firefly Design, Graph (a node canvas, still in beta), and Builder (prompt to website prototype).",
+        "new": "The Firefly AI Assistant (beta), a chat agent that breaks a request like \"retouch and resize these images\" into steps, uses tools from Photoshop, Lightroom, Illustrator, and Premiere, and lets you accept or reject each change; Quick Cut and audio enhancement in the video editor (September); at MAX in November, Firefly Design and Builder (prompt to website prototype). Firefly Graph, a node canvas, is available to enterprise customers; individuals can join a waitlist.",
         "price": "Free tier; paid plans from about $10 a month. Video, audio, and partner models use credits.",
         "sources": [
           {
-            "title": "Adobe, November 2026",
-            "url": "https://news.adobe.com/news/2026/11/adobe-firefly-expands"
+            "title": "Adobe Help, Firefly AI Assistant",
+            "url": "https://helpx.adobe.com/firefly/web/firefly-ai-assistant/firefly-ai-assistant-overview.html"
           },
           {
-            "title": "Adobe, April 2026",
-            "url": "https://news.adobe.com/news/2026/04/adobe-new-creative-agent"
+            "title": "Adobe, Meet Firefly Graph",
+            "url": "https://business.adobe.com/blog/meet-firefly-graph"
+          },
+          {
+            "title": "Adobe, November 2026",
+            "url": "https://news.adobe.com/news/2026/11/adobe-firefly-expands"
           }
         ],
         "tags": [
