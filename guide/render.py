@@ -8,6 +8,7 @@ guide.json: updated (month the facts were last checked), intro, tools_intro,
             models_intro, notes (footer paragraphs, may hold links)
 tools.json and models.json: lists of groups {id, title, short, intro, items}
 Tool item:  name, maker, what, good_for, new, price, url, sources
+Tool item may have tags: a list from TOOL_TAGS below.
 Tool item and model item may also have experiment: true, for lab projects
             likely to be shut down or folded into something else.
 Model item: name, maker, released, open (true = open weights), status
@@ -48,7 +49,16 @@ TIPS = {
     "lesser known": "A good model that doesn't get the headlines, often from a smaller company.",
     "open weights": "You can download the model and run it on your own computer, so your files never leave it. The license may still limit commercial use.",
     "experiment": "A lab project or research preview. It may be shut down or folded into another product.",
+    "chat": "You work by typing requests in a conversation and refining from there.",
+    "nodes": "You build a workflow by connecting boxes (nodes) on a canvas, each one a step like generate, upscale, or restyle. More setup than chat, but you can see, repeat, and share every step.",
+    "agent": "It plans and carries out multistep work on its own. You set the goal and check the results, but it makes more of the decisions along the way.",
+    "pick your model": "You choose which company's model does the work, so you can compare them on the same job.",
+    "on your computer": "It runs on your own machine, so your files stay there. Needs a capable computer.",
+    "free": "Has a free tier you can actually use, not just a trial. Limits apply.",
 }
+
+# Tool tags, in the order they show: how you work with it, then what you get.
+TOOL_TAGS = ["chat", "nodes", "agent", "pick your model", "on your computer", "free"]
 
 
 def tag(cls, label):
@@ -68,7 +78,12 @@ def tool(it):
     if it.get("price"):
         parts.append(f'<p class="price"><b>Cost</b> {e(it["price"])}</p>')
     parts.append(srcs(it))
-    meta = f'<p class="tags">{tag("exp", "experiment")}</p>' if it.get("experiment") else ""
+    tags = [tag("t", t) for t in TOOL_TAGS if t in it.get("tags", [])]
+    unknown = set(it.get("tags", [])) - set(TOOL_TAGS)
+    assert not unknown, f'{it["name"]}: unknown tags {unknown}'
+    if it.get("experiment"):
+        tags.append(tag("exp", "experiment"))
+    meta = f'<p class="tags">{"".join(tags)}</p>' if tags else ""
     return entry(it, meta, "".join(parts))
 
 
@@ -100,6 +115,7 @@ def entry(it, meta, body):
     text = " ".join(str(v) for k, v in it.items() if isinstance(v, str)).lower()
     if it.get("open") is True:
         text += " open weights"
+    text += "".join(" " + t for t in it.get("tags", []))
     if it.get("experiment"):
         text += " experiment"
     return (f'<article class="item" data-text="{e(text)}">'

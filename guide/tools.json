@@ -18,6 +18,11 @@
             "title": "ChatGPT release notes",
             "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
           }
+        ],
+        "tags": [
+          "chat",
+          "agent",
+          "free"
         ]
       },
       {
@@ -33,6 +38,10 @@
             "title": "Anthropic, April 2026",
             "url": "https://www.anthropic.com/news/claude-design-anthropic-labs"
           }
+        ],
+        "tags": [
+          "chat",
+          "free"
         ]
       },
       {
@@ -48,6 +57,10 @@
             "title": "Google, December 2026",
             "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
           }
+        ],
+        "tags": [
+          "chat",
+          "free"
         ]
       },
       {
@@ -57,7 +70,11 @@
         "what": "Microsoft's assistant, now one app for home and Microsoft 365.",
         "good_for": "Chat and images inside Word, PowerPoint, and Outlook documents, with Microsoft's own MAI image models.",
         "new": "The two Copilot apps merged and several features were cut (see Gone or renamed).",
-        "price": "Free; included in Microsoft 365 plans."
+        "price": "Free; included in Microsoft 365 plans.",
+        "tags": [
+          "chat",
+          "free"
+        ]
       },
       {
         "name": "Perplexity and Comet",
@@ -66,7 +83,13 @@
         "what": "An answer engine that cites its sources, plus Comet, an AI web browser.",
         "good_for": "Sourced background research and fact-finding; summarizing pages; letting the browser do multistep web tasks.",
         "new": "Computer, an agent that uses several models (February); Comet for iPhone (May).",
-        "price": "Free; Pro and Max plans. Comet is free on desktop."
+        "price": "Free; Pro and Max plans. Comet is free on desktop.",
+        "tags": [
+          "chat",
+          "agent",
+          "pick your model",
+          "free"
+        ]
       },
       {
         "name": "Grok and Grok Imagine",
@@ -81,6 +104,10 @@
             "title": "xAI, June 2026",
             "url": "https://x.ai/blog/grok-imagine-video-1-5"
           }
+        ],
+        "tags": [
+          "chat",
+          "free"
         ]
       }
     ]
@@ -104,6 +131,10 @@
             "title": "Anthropic, April 2026",
             "url": "https://claude.com/blog/claude-code-desktop-redesign"
           }
+        ],
+        "tags": [
+          "chat",
+          "agent"
         ]
       },
       {
@@ -119,6 +150,10 @@
             "title": "TechCrunch, January 2026",
             "url": "https://techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/"
           }
+        ],
+        "tags": [
+          "chat",
+          "agent"
         ]
       },
       {
@@ -134,6 +169,9 @@
             "title": "TechCrunch, May 2026",
             "url": "https://techcrunch.com/2026/05/19/google-launches-antigravity-2-0-with-an-updated-desktop-app-and-cli-tool/"
           }
+        ],
+        "tags": [
+          "agent"
         ]
       },
       {
@@ -153,6 +191,11 @@
             "title": "OpenAI, July 2026",
             "url": "https://openai.com/index/chatgpt-for-your-most-ambitious-work/"
           }
+        ],
+        "tags": [
+          "chat",
+          "agent",
+          "free"
         ]
       },
       {
@@ -162,7 +205,12 @@
         "what": "A code editor built around AI agents.",
         "good_for": "Hands-on web and interactive projects where you want to read and edit the code alongside the agent.",
         "new": "Cursor 3 (April) added an agent-first Agents Window.",
-        "price": "Free tier; Pro about $20 a month."
+        "price": "Free tier; Pro about $20 a month.",
+        "tags": [
+          "agent",
+          "pick your model",
+          "free"
+        ]
       },
       {
         "name": "GitHub Copilot",
@@ -170,7 +218,12 @@
         "url": "https://github.com/features/copilot",
         "what": "A coding assistant in VS Code and other editors, plus a cloud agent that works on your GitHub repository.",
         "good_for": "Students learning web code, since it's free for verified students and teachers; small fixes to a site while you work.",
-        "price": "Free tier; free for verified students and teachers."
+        "price": "Free tier; free for verified students and teachers.",
+        "tags": [
+          "agent",
+          "pick your model",
+          "free"
+        ]
       },
       {
         "name": "Devin Desktop (formerly Windsurf)",
@@ -183,6 +236,9 @@
             "title": "Cognition, June 2026",
             "url": "https://devin.ai/blog/windsurf-is-now-devin-desktop"
           }
+        ],
+        "tags": [
+          "agent"
         ]
       },
       {
@@ -190,7 +246,12 @@
         "maker": "Replit; Lovable; StackBlitz; Vercel",
         "what": "Browser-based builders that turn a prompt into a working web app and host it.",
         "good_for": "Quick class project sites and prototypes without installing anything. Lovable is known for polished looks; v0 makes clean React code.",
-        "price": "Free tiers; paid plans about $20–25 a month."
+        "price": "Free tiers; paid plans about $20–25 a month.",
+        "tags": [
+          "chat",
+          "agent",
+          "free"
+        ]
       }
     ]
   },
@@ -217,6 +278,10 @@
             "title": "Google Workspace Updates, November 2026",
             "url": "https://workspaceupdates.googleblog.com/2026/11/transform-your-notes-and-research-into-dynamic-tools-with-Gemini-Notebook.html"
           }
+        ],
+        "tags": [
+          "chat",
+          "free"
         ]
       },
       {
@@ -224,7 +289,11 @@
         "maker": "OpenAI, Anthropic, Perplexity",
         "what": "Folders inside the chat apps where you keep files and instructions that every chat in the project can use (Perplexity calls them Spaces; Gemini now has Notebooks too).",
         "good_for": "Keeping a style guide, brand guide, or set of interviews on hand across many chats. None makes audio or video overviews the way Gemini Notebook does.",
-        "price": "Included in the apps; limits vary by plan."
+        "price": "Included in the apps; limits vary by plan.",
+        "tags": [
+          "chat",
+          "free"
+        ]
       }
     ]
   },
@@ -251,6 +320,12 @@
             "title": "Adobe, April 2026",
             "url": "https://news.adobe.com/news/2026/04/adobe-new-creative-agent"
           }
+        ],
+        "tags": [
+          "nodes",
+          "agent",
+          "pick your model",
+          "free"
         ]
       },
       {
@@ -261,7 +336,11 @@
         "good_for": "Keeping a character or product the same across shots; storyboards and previs; short explainers with narration, motion graphics, and music; exporting 16:9, 9:16, and 1:1 versions for social.",
         "new": "Redesign with Nano Banana images built in (February); Gemini Omni video, a Flow Agent, and custom tools you describe in plain language (May); a new agent that plans, generates, scores, and edits videos up to 60 seconds (December, AI Ultra early access). Whisk and other Google Labs tools folded into Flow.",
         "price": "Image generation is free; Omni and Veo video need Google AI Plus, Pro, or Ultra credits.",
-        "experiment": true
+        "experiment": true,
+        "tags": [
+          "agent",
+          "free"
+        ]
       },
       {
         "name": "Google Flow Music",
@@ -276,7 +355,11 @@
             "url": "https://9to5google.com/2026/12/15/lyria-4-music/"
           }
         ],
-        "experiment": true
+        "experiment": true,
+        "tags": [
+          "chat",
+          "free"
+        ]
       },
       {
         "name": "Google Vids",
@@ -291,6 +374,9 @@
             "title": "9to5Google, June 2026",
             "url": "https://9to5google.com/2026/06/17/google-vids-ai-avatars-free/"
           }
+        ],
+        "tags": [
+          "free"
         ]
       },
       {
@@ -307,7 +393,11 @@
             "url": "https://www.theregister.com/2026/03/19/google_stitch_vibe_design_update/"
           }
         ],
-        "experiment": true
+        "experiment": true,
+        "tags": [
+          "agent",
+          "free"
+        ]
       },
       {
         "name": "Google Pomelli",
@@ -316,7 +406,11 @@
         "good_for": "Brand-consistent social posts, product photo shoots, and animated stills for a small business or student-run client.",
         "new": "Animate and Photoshoot (early 2026), wider country rollout, and an agent with brand books (May).",
         "price": "Free (Google Labs).",
-        "experiment": true
+        "experiment": true,
+        "tags": [
+          "agent",
+          "free"
+        ]
       },
       {
         "name": "Luma Dream Machine and LTX Studio",
@@ -325,7 +419,10 @@
         "what": "Video studios built on their makers' own models (Luma's Ray, Lightricks's LTX).",
         "good_for": "Luma: HDR video for color grading and restyling real footage. LTX Studio: going from script to storyboard to shots in one place.",
         "new": "Luma Ray3.2 (June); LTX-2.5 with multi-shot generation (August).",
-        "price": "Free tiers; paid plans."
+        "price": "Free tiers; paid plans.",
+        "tags": [
+          "free"
+        ]
       }
     ]
   },
@@ -348,6 +445,9 @@
             "title": "Adobe, November 2026",
             "url": "https://news.adobe.com/news/2026/11/adobe-firefly-expands"
           }
+        ],
+        "tags": [
+          "pick your model"
         ]
       },
       {
@@ -363,6 +463,11 @@
             "title": "9to5Mac, December 2026",
             "url": "https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/"
           }
+        ],
+        "tags": [
+          "agent",
+          "pick your model",
+          "free"
         ]
       },
       {
@@ -378,6 +483,10 @@
             "title": "Figma, June 2026",
             "url": "https://www.figma.com/blog/config-2026-recap/"
           }
+        ],
+        "tags": [
+          "nodes",
+          "pick your model"
         ]
       },
       {
@@ -387,7 +496,10 @@
         "what": "A social video editor (CapCut) and its generation studio (Dreamina), running ByteDance's Seedance and Seedream models.",
         "good_for": "Fast vertical video with captions and effects; generated clips with sound, up to 4K on Pro, and a long mode up to three minutes.",
         "new": "Seedance 2.0 (March) and 2.5 (July); Seedream 5.5 images (November). Availability varies by country.",
-        "price": "Free daily credits; CapCut Pro."
+        "price": "Free daily credits; CapCut Pro.",
+        "tags": [
+          "free"
+        ]
       },
       {
         "name": "Descript",
@@ -402,6 +514,11 @@
             "title": "Descript, October 2026",
             "url": "https://www.descript.com/blog/article/descript-updates-oct-2026"
           }
+        ],
+        "tags": [
+          "agent",
+          "pick your model",
+          "free"
         ]
       },
       {
@@ -417,6 +534,10 @@
             "title": "PetaPixel, June 2026",
             "url": "https://petapixel.com/2026/06/03/davinci-resolve-21-officially-released"
           }
+        ],
+        "tags": [
+          "on your computer",
+          "free"
         ]
       },
       {
@@ -432,6 +553,9 @@
             "title": "MacRumors, January 2026",
             "url": "https://www.macrumors.com/2026/01/28/final-cut-pro-and-logic-pro-updated/"
           }
+        ],
+        "tags": [
+          "on your computer"
         ]
       },
       {
@@ -441,7 +565,11 @@
         "what": "Remote recording for podcasts and video interviews.",
         "good_for": "Recording guests in high quality from anywhere; Co-Creator, an agent that edits by chat and turns a recording into clips, posts, and thumbnails.",
         "new": "Co-Creator, agents, and an MCP connector for Claude and ChatGPT.",
-        "price": "Free tier; paid plans; some AI actions use credits."
+        "price": "Free tier; paid plans; some AI actions use credits.",
+        "tags": [
+          "agent",
+          "free"
+        ]
       }
     ]
   },
@@ -464,6 +592,10 @@
             "title": "Krea release notes",
             "url": "https://www.krea.ai/release-notes"
           }
+        ],
+        "tags": [
+          "pick your model",
+          "free"
         ]
       },
       {
@@ -473,7 +605,12 @@
         "what": "A stock library, upscaler, and catalog of image and video models.",
         "good_for": "Upscaling; GPT Image, Nano Banana, FLUX, Seedream, Recraft, Ideogram, and Krea models in one place; Spaces, a node canvas for repeatable workflows.",
         "new": "The rename (April).",
-        "price": "Free tier; paid plans."
+        "price": "Free tier; paid plans.",
+        "tags": [
+          "nodes",
+          "pick your model",
+          "free"
+        ]
       },
       {
         "name": "Higgsfield",
@@ -482,7 +619,10 @@
         "what": "A video platform built around camera moves.",
         "good_for": "Cinematic shots from presets (dolly, crane, crash zoom); Cinema Studio 2.0 for shot planning; Vibe Motion for motion graphics.",
         "new": "Cinema Studio 2.0 (February); its own AI-generated film shown at Cannes (May).",
-        "price": "Credits; paid plans."
+        "price": "Credits; paid plans.",
+        "tags": [
+          "pick your model"
+        ]
       },
       {
         "name": "OpenArt",
@@ -491,7 +631,11 @@
         "what": "A model hub aimed at storytelling.",
         "good_for": "Character Builder for a consistent character across images; Director, which goes from script to storyboard to longer video.",
         "new": "Character Builder (April), Director (June).",
-        "price": "Free tier; paid plans."
+        "price": "Free tier; paid plans.",
+        "tags": [
+          "pick your model",
+          "free"
+        ]
       },
       {
         "name": "Flora",
@@ -500,7 +644,12 @@
         "what": "An infinite node canvas connecting more than 50 models.",
         "good_for": "Branching visual exploration: try one idea through several models and keep the paths visible. FAUNA, its agent, works on the canvas with you.",
         "new": "FAUNA (March); on-canvas edits.",
-        "price": "Paid usage pools; see site."
+        "price": "Paid usage pools; see site.",
+        "tags": [
+          "nodes",
+          "agent",
+          "pick your model"
+        ]
       },
       {
         "name": "ComfyUI",
@@ -519,6 +668,12 @@
             "title": "Comfy blog, April 2026",
             "url": "https://blog.comfy.org/p/comfyui-raises-30m-to-scale-open"
           }
+        ],
+        "tags": [
+          "nodes",
+          "pick your model",
+          "on your computer",
+          "free"
         ]
       },
       {
@@ -538,6 +693,12 @@
             "title": "LM Studio changelog",
             "url": "https://lmstudio.ai/changelog"
           }
+        ],
+        "tags": [
+          "chat",
+          "pick your model",
+          "on your computer",
+          "free"
         ]
       },
       {
@@ -553,6 +714,12 @@
             "title": "Ollama blog",
             "url": "https://ollama.com/blog"
           }
+        ],
+        "tags": [
+          "chat",
+          "pick your model",
+          "on your computer",
+          "free"
         ]
       },
       {
@@ -561,7 +728,10 @@
         "url": "https://leonardo.ai",
         "what": "Image and video generation with its own Lucid models, owned by Canva.",
         "good_for": "Photoreal and general images (Lucid Origin, Lucid Realism) and an API for building them into products.",
-        "price": "Free tier; paid plans."
+        "price": "Free tier; paid plans.",
+        "tags": [
+          "free"
+        ]
       },
       {
         "name": "Runway",
@@ -576,6 +746,9 @@
             "title": "Runway, May 2026",
             "url": "https://runwayml.com/news/introducing-aleph-2-and-edit-studio"
           }
+        ],
+        "tags": [
+          "pick your model"
         ]
       },
       {
@@ -584,7 +757,12 @@
         "url": "https://poe.com",
         "what": "One chat app with more than 200 text, image, video, and audio models.",
         "good_for": "Trying many models under one subscription; group chats where several models answer.",
-        "price": "Free tier; subscription."
+        "price": "Free tier; subscription.",
+        "tags": [
+          "chat",
+          "pick your model",
+          "free"
+        ]
       },
       {
         "name": "OpenRouter, Replicate, and fal",
@@ -592,7 +770,10 @@
         "url": "https://openrouter.ai",
         "what": "One API for hundreds of models, billed per use.",
         "good_for": "Building model calls into your own interactive project or newsroom tool, or testing an open model without a powerful computer.",
-        "price": "Pay per use."
+        "price": "Pay per use.",
+        "tags": [
+          "pick your model"
+        ]
       }
     ]
   },
