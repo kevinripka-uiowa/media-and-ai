@@ -68,13 +68,13 @@
         ]
       },
       {
-        "name": "Gemini 4 Carbon, Neon, and Hydrogen",
+        "name": "Gemini 4 Carbon, Neon, Hydrogen, and Helium",
         "maker": "Google",
-        "released": "October–November 2026",
+        "released": "October–December 2026",
         "status": "flagship",
         "url": "https://gemini.google.com",
         "good_for": "Long documents and video understanding: hand it a full interview or a stack of reports. Built into Docs, Gmail, and the Gemini app.",
-        "new": "Gemini 4 names its models after elements instead of sizes. Carbon is the strongest, for hard, hours-long work; Neon is the mid tier in the app; Hydrogen is the fast one, about 2.5 times faster than Gemini 3.8 Flash.",
+        "new": "Gemini 4 names its models after elements instead of sizes. Carbon is the strongest, for hard, hours-long work; Neon is the mid tier in the app; Hydrogen is the fast one. Helium (December) matches Hydrogen's top scores while writing over 40% fewer words, so it is cheaper for high-volume work; free users get it through automatic model selection.",
         "where": "Gemini app, Workspace, AI Studio, API.",
         "sources": [
           {
@@ -84,6 +84,10 @@
           {
             "title": "The Batch",
             "url": "https://www.deeplearning.ai/the-batch/carbon-hydrogen-neon-oh-my/"
+          },
+          {
+            "title": "Google, December 2026",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
           }
         ]
       },
@@ -134,12 +138,12 @@
         "status": "lesser known",
         "open": true,
         "good_for": "A strong, cheap model you can run on your own servers (MIT license).",
-        "new": "The October and December updates improved coding and computer use.",
+        "new": "The October update improved coding. The December update (V4.1-Flash-1214) handles longer agent tasks with parallel tool calls and can operate a computer in the background by reading the screen.",
         "where": "DeepSeek app, API, Hugging Face.",
         "sources": [
           {
-            "title": "ThursdAI releases, December 2026",
-            "url": "https://thursdai.news/releases/2026-12"
+            "title": "DeepSeek, December 2026",
+            "url": "https://api-docs.deepseek.com/news/news261214/"
           }
         ]
       },
@@ -164,13 +168,13 @@
         "released": "December 2026 (preview)",
         "status": "lesser known",
         "open": true,
-        "good_for": "Small, efficient models from a European company; Nano is small enough to run locally.",
-        "new": "The first Mistral 5 models, after Mistral Large 4 (October).",
+        "good_for": "Efficient open models from a European company. Nano (7 billion active parameters) runs on one data-center GPU; Flash is the larger, stronger one. Both are cheap through the API.",
+        "new": "The first Mistral 5 models, after Mistral Large 4 (October). Released as open-weight previews under a modified MIT license that is free unless you are a large company or a hosting service.",
         "where": "Le Chat, API, Hugging Face.",
         "sources": [
           {
-            "title": "ThursdAI releases, December 2026",
-            "url": "https://thursdai.news/releases/2026-12"
+            "title": "Mistral, December 2026",
+            "url": "https://mistral.ai/news/mistral-5/"
           }
         ]
       }
@@ -448,27 +452,37 @@
         ]
       },
       {
-        "name": "Kling 4.0",
+        "name": "Kling 4.5 Preview",
         "maker": "Kuaishou",
-        "released": "October 2026",
+        "released": "December 2026 (preview)",
         "status": "flagship",
         "url": "https://klingai.com",
-        "good_for": "Up to 30 seconds in one pass; up to 15 reference assets and 10 keyframes; steady tracking and orbit shots; stereo sound; lip sync in several languages.",
-        "new": "Twice as long as Kling 3.0, with many more references and keyframes. Kling 3.0 (February), which added multi-shot storyboards and native audio, is still widely used.",
-        "where": "klingai.com, Adobe Firefly, Canva Dream Lab, Magnific, Higgsfield, fal."
+        "good_for": "Up to 45 seconds in one pass; prompts up to 16,000 tokens; a 480p draft mode for cheap test runs before a 1080p final; better lip-synced dialogue; stereo music; up to 15 reference assets and 10 keyframes.",
+        "new": "Raises the single-pass length from 30 seconds (Kling 4.0, October) to 45, adds the draft mode, and adds 18 dialogue languages. The preview is open to Kling subscribers; Kling 4.0 is still the version in most partner tools.",
+        "where": "klingai.com (subscribers), API for select enterprise customers. Kling 4.0 is in Adobe Firefly, Canva Dream Lab, Magnific, Higgsfield, and fal.",
+        "sources": [
+          {
+            "title": "Kling AI, December 2026",
+            "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access"
+          }
+        ]
       },
       {
-        "name": "Seedance 2.5",
+        "name": "Seedance 2.6",
         "maker": "ByteDance",
-        "released": "July 2026",
+        "released": "December 2026",
         "status": "flagship",
         "good_for": "30-second single shots with sound; up to 50 references (images, video, and audio); edits at specific timestamps; 3D camera blockouts. A long mode on Dreamina reaches three minutes (experimental).",
-        "new": "Double the length of Seedance 2.0 (February) and better at following the prompt.",
+        "new": "Steadier motion, closer prompt following, and more consistent characters across shots, with stronger reference-based editing and clip extension; comes in a flagship and a faster Flash version. Seedance 2.5 (July) doubled the length of Seedance 2.0. API access comes later, and partner tools still run 2.5.",
         "where": "Dreamina and CapCut, Adobe Firefly, Canva Dream Lab, Krea, BytePlus API.",
         "sources": [
           {
             "title": "ByteDance Seed",
             "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+          },
+          {
+            "title": "TechNode, December 2026",
+            "url": "https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/"
           }
         ]
       },
@@ -566,18 +580,19 @@
         ]
       },
       {
-        "name": "Vidu Q3 and PixVerse V6",
+        "name": "Vidu Q3 and PixVerse V7",
         "maker": "ShengShu; PixVerse",
-        "released": "January and March 2026",
+        "released": "January and December 2026",
         "status": "lesser known",
-        "good_for": "Vidu Q3: 16 seconds at 1080p with sound and character references. PixVerse V6: multi-shot clips with better camera work and acting.",
+        "good_for": "Vidu Q3: 16 seconds at 1080p with sound and character references. PixVerse V7: up to 60 seconds of continuous video with sound (beta), up to 2K, timing control to a tenth of a second, and up to 30 image, 5 video, and 5 audio references.",
         "where": "Their own apps and APIs.",
         "sources": [
           {
-            "title": "PixVerse",
-            "url": "https://pixverse.ai/blog/pixverse-launches-v6-advancing-ai-video-generation"
+            "title": "PixVerse, December 2026",
+            "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
           }
-        ]
+        ],
+        "new": "PixVerse V7 (December) replaces V6 (March), which added multi-shot clips."
       },
       {
         "name": "Moonvalley Marey",
@@ -662,32 +677,42 @@
         ]
       },
       {
-        "name": "Gemini TTS",
+        "name": "Gemini TTS and Gemini Live 1",
         "maker": "Google",
-        "released": "April 2026 (3.1 Flash TTS)",
+        "released": "April 2026 (TTS); December 2026 (Live 1)",
         "status": "still used",
         "good_for": "Multi-speaker dialogue (this is what makes Audio Overviews sound like a conversation), 70+ languages, audio tags, and a SynthID watermark. Also in Google Vids.",
-        "where": "Gemini API, Google Vids.",
+        "where": "Gemini API, Gemini app (Live), Google Vids.",
         "sources": [
           {
             "title": "Google, April 2026",
             "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-tts"
+          },
+          {
+            "title": "Google, December 2026",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
           }
-        ]
+        ],
+        "new": "Gemini Live 1 and Live Duplex 1 (December) are voice-conversation models: 70+ languages and 2,000+ voices, and Duplex can see, listen, and talk at the same time. Their audio carries a SynthID watermark."
       },
       {
-        "name": "GPT-Realtime-2 and Realtime-Translate",
+        "name": "GPT-Live-1.2, GPT-Realtime-2, and Realtime-Translate",
         "maker": "OpenAI",
-        "released": "May 2026",
-        "status": "still used",
-        "good_for": "Live voice conversation, and live translation from 70+ languages into 13: interviews across a language barrier.",
-        "where": "ChatGPT voice (GPT-Live), API.",
+        "released": "December 2026 (Live-1.2); May 2026",
+        "status": "flagship",
+        "good_for": "Live voice conversation that can also see through your camera or a shared screen while it talks; live translation from 70+ languages into 13: interviews across a language barrier.",
+        "where": "ChatGPT voice, API.",
         "sources": [
           {
             "title": "OpenAI, May 2026",
             "url": "https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/"
+          },
+          {
+            "title": "OpenAI, December 2026",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2/"
           }
-        ]
+        ],
+        "new": "GPT-Live-1.2 (December) is the new default voice in ChatGPT and handles live video and speech at the same time; free users get a lighter version. Realtime-2 and Realtime-Translate (May) are the API voice models."
       },
       {
         "name": "Cartesia Sonic 3.5 and Sesame",
