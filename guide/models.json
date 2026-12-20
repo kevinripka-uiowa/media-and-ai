@@ -867,15 +867,25 @@
         ]
       },
       {
-        "name": "Project Genie",
+        "name": "Genie 4 (in Project Genie)",
         "maker": "Google DeepMind",
-        "released": "January 2026",
+        "released": "October 2026",
         "status": "lesser known",
-        "good_for": "Explorable worlds generated from text or a photo, in 60-second sessions. US AI Ultra subscribers 18 and older.",
+        "good_for": "Explorable worlds generated from text or a photo that you walk through with the keyboard, now with sound. You can change a world while you're in it by typing, like changing the weather, moving the camera, or adding a person or object.",
+        "new": "Genie 4 is Google's first real-time world model that makes its own audio: ambient sound, music, and dialogue. Scenes look more realistic and stay consistent longer. Details still drift the longer a world runs, and text inside a world often can't be read. Video and audio carry a SynthID watermark.",
+        "where": "Project Genie (labs.google/projectgenie) for eligible Google AI Ultra subscribers; AI Pro members can join a waitlist. Genie 3 is still in the model picker, with sessions up to 3 minutes.",
         "sources": [
           {
-            "title": "Google",
-            "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/"
+            "title": "Google DeepMind, October 2026",
+            "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+          },
+          {
+            "title": "Google, November 2026",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/"
+          },
+          {
+            "title": "TechCrunch, October 2026",
+            "url": "https://techcrunch.com/2026/10/27/googles-genie-4-world-model-adds-audio-more-realistic-worlds-and-real-time-steering/"
           }
         ],
         "experiment": true
