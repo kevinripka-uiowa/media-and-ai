@@ -28,15 +28,19 @@ PAGES = [
 # The website the header points to. Change it here if the site moves.
 SITE = "https://kevinripka.com"
 
-# These two pages close the site's menu. The website's own nav (site/ in the
-# parent folder) links here with the same labels.
-OWN_PAGES = [("timeline.html", "AI timeline"), ("guide.html", "AI tools &amp; models")]
+# The "AI & Media Updates" dropdown closes the site's menu: these two pages and
+# the media digest. The website's own nav (site/ in the parent folder) and the
+# digest's pages (its build_index.py) use the same labels.
+UPDATES_LABEL = "AI &amp; Media Updates"
+OWN_PAGES = [("timeline.html", "AI timeline"), ("guide.html", "AI tools &amp; models"),
+             ("https://kevinripka-uiowa.github.io/media-digest/", "Media digest")]
 
 
 def site_header(current):
     own = "\n".join(
-        f'    <a href="{href}"' + (' aria-current="page"' if href == current else "") + f">{label}</a>"
+        f'        <a href="{href}"' + (' aria-current="page"' if href == current else "") + f">{label}</a>"
         for href, label in OWN_PAGES)
+    here = ' aria-current="true"' if any(h == current for h, _ in OWN_PAGES) else ""
     return f"""<header class="site-top">
   <a class="name" href="{SITE}/">Kevin Ripka</a>
   <nav aria-label="Main">
@@ -44,7 +48,12 @@ def site_header(current):
     <a href="{SITE}/teaching/">Teaching</a>
     <a href="{SITE}/work/">Work</a>
     <a href="{SITE}/about/">About</a>
+    <div class="dd">
+      <button type="button" class="dd-btn" aria-expanded="false" aria-controls="nav-current"{here}>{UPDATES_LABEL}</button>
+      <div class="dd-menu" id="nav-current">
 {own}
+      </div>
+    </div>
   </nav>
 </header>"""
 
@@ -84,7 +93,7 @@ SITE_SCRIPT = """<script>
     if (!isOpen()) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); set(false); btn.focus(); return; }
     if (e.key === 'Tab') {
-      var items = [].slice.call(nav.querySelectorAll('a')).concat(btn);
+      var items = [].slice.call(nav.querySelectorAll('a, button')).filter(function (el) { return el.offsetParent; }).concat(btn);
       var i = items.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
       else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
@@ -93,6 +102,23 @@ SITE_SCRIPT = """<script>
     e.stopPropagation();
   }, true);
   matchMedia('(max-width: 760px)').addEventListener('change', function (m) { if (!m.matches) set(false); });
+})();
+// "AI & Media Updates" dropdown: opens on click, closes on Escape or a click elsewhere.
+// In the phone menu it always stays open.
+(function () {
+  var dd = document.querySelector('.site-top .dd');
+  if (!dd) return;
+  var b = dd.querySelector('.dd-btn'), phone = matchMedia('(max-width: 760px)');
+  document.documentElement.classList.add('dd-js');
+  function set(open) { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open || phone.matches)); }
+  set(false);
+  phone.addEventListener('change', function () { set(false); });
+  b.addEventListener('click', function () { if (!phone.matches) set(!dd.classList.contains('open')); });
+  dd.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); }
+  }, true);
+  dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) set(false); });
+  document.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
 })();
 </script>"""
 
@@ -149,6 +175,26 @@ body{-webkit-font-smoothing:antialiased}
   .menu-open .site-top nav a:nth-child(4){animation-delay:.12s}
   .menu-open .site-top nav a:nth-child(5){animation-delay:.16s}
   .menu-open .site-top nav a:nth-child(6){animation-delay:.2s}
+}
+/* "AI & Media Updates" dropdown (the script adds .dd-js; without it, hover or focus opens it) */
+.site-top .dd{position:relative}
+.dd-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;line-height:inherit}
+.dd-btn::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.45em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.25em) rotate(45deg);transition:transform .15s}
+.dd.open .dd-btn::after{transform:translateY(-.02em) rotate(-135deg)}
+.dd-btn:hover,.dd.open .dd-btn,.dd-btn[aria-current]{color:var(--red)}
+.dd-btn[aria-current]{font-weight:700}
+.dd-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dd-menu{display:none;position:absolute;z-index:40;top:100%;right:-16px;margin-top:10px;min-width:max-content;flex-direction:column;background:#fff;border:1px solid #111;padding:6px 0}
+.dd-menu a{padding:7px 16px}
+.dd.open .dd-menu,html:not(.dd-js) .dd:hover .dd-menu,html:not(.dd-js) .dd:focus-within .dd-menu{display:flex}
+@media (max-width:760px){
+  .has-menu .site-top nav .dd{border-top:1px solid #111;border-bottom:1px solid #111}
+  .has-menu .site-top nav .dd-btn{display:block;width:100%;text-align:left;padding:14px 0 18px;font-weight:700;letter-spacing:-.035em;cursor:default;color:inherit}
+  .has-menu .site-top nav .dd-btn::after{display:none}
+  .has-menu .site-top nav .dd-menu{display:flex;position:static;margin:0 0 14px;border:0;padding:0 0 0 .6em;font-size:.6em;background:none}
+  .has-menu .site-top nav .dd-menu a{border-top:0;padding:8px 0}
+  .has-menu .site-top nav .dd-menu a:last-child{border-bottom:0}
+  .menu-open .site-top nav .dd{animation:menuRiso .4s steps(4) both;animation-delay:.16s}
 }
 @keyframes menuRiso{
   0%{text-shadow:.06em 0 var(--red),-.06em 0 var(--blue);transform:translateX(-.04em)}
