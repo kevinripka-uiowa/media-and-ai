@@ -53,17 +53,22 @@
         ]
       },
       {
-        "name": "Claude Opus 5.5 and Sonnet 5.5",
+        "name": "Claude Opus 5.6 and Sonnet 5.6",
         "maker": "Anthropic",
-        "released": "September and October 2026",
+        "released": "December 2026",
         "status": "still used",
-        "good_for": "Opus 5.5 is the everyday default for writing and coding; Sonnet 5.5 is faster and cheaper for scripts, edits, and bulk work.",
-        "new": "Opus 5.5 does work close to Fable 5.1 at about 40% lower cost; Sonnet 5.5 is over 30% faster than Sonnet 5.",
-        "where": "Claude apps, API.",
+        "url": "https://claude.ai",
+        "good_for": "Opus 5.6 is the everyday choice for writing, coding, and visual work like charts, 3D models, and simulations; Sonnet 5.6 is faster and cheaper for documents, slides, edits, and bulk work.",
+        "new": "Opus 5.6 sees and handles space much better: it reads dense charts and documents and makes images, animations, and 3D models by writing code (it is not an image or video model). In Anthropic's tests, Sonnet 5.6 caught 94% of errors planted in a 540-page document, up from 65% for Sonnet 5.5. Prices didn't change. Some requests in sensitive areas, including how AI models are trained, get handed to the 5.5 models instead.",
+        "where": "Claude apps (Sonnet 5.6 is the free default; Opus 5.6 needs a paid plan), Claude Code, API, and the major cloud platforms.",
         "sources": [
           {
-            "title": "ThursdAI releases, October 2026",
-            "url": "https://thursdai.news/releases/2026-10"
+            "title": "Anthropic, December 2026",
+            "url": "https://www.anthropic.com/news/claude-opus-5-6"
+          },
+          {
+            "title": "9to5Mac, December 2026",
+            "url": "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/"
           }
         ]
       },

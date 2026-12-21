@@ -35,7 +35,7 @@
         "url": "https://claude.ai",
         "what": "Anthropic's assistant, with Claude Desktop for Mac and Windows.",
         "good_for": "Long writing and editing; reading images, charts, and PDFs; building interactive pages and small apps (artifacts); designs for slides, one-pagers, social assets, and prototypes, with export to Canva. It doesn't generate images.",
-        "new": "Claude Fable 5 models; Claude Design (April), which moved into regular chats in December when its separate site closed; Claude Meetings beta (November); artifacts you can install as desktop apps (beta); Claude Motion for animated charts and text (December, Team and Enterprise).",
+        "new": "Claude Fable 5 models, plus Opus and Sonnet 5.6 (December), which brought 3D Builds artifacts; Claude Design (April), which moved into regular chats in December when its separate site closed; Claude Meetings beta (November); artifacts you can install as desktop apps (beta); Claude Motion for animated charts and text (December, Team and Enterprise).",
         "price": "Free; Pro, Max, Team, and Enterprise plans. Design work needs Pro or above.",
         "sources": [
           {
@@ -45,6 +45,10 @@
           {
             "title": "Anthropic, December 2026",
             "url": "https://claude.com/changelog/claude-design-built-into-claude"
+          },
+          {
+            "title": "9to5Mac, December 2026",
+            "url": "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/"
           }
         ],
         "tags": [

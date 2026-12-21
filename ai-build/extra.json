@@ -346,5 +346,17 @@
   "",
   "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/|https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models/",
   "tool"
+ ],
+ [
+  "ai",
+  2026.97,
+  "21 Dec 2026",
+  "Claude Opus and Sonnet 5.6: sharper eyes, 3D builds",
+  "Anthropic says Opus 5.6 is much better at vision and spatial work: it reads dense charts and documents, builds 3D models, and makes images and animations by writing code. In Anthropic's tests Sonnet 5.6 caught 94% of errors planted in a 540-page document, up from 65%, and became the free default at the same price. Opus 5.6 hands some requests about training AI models to Opus 5.5, which drew criticism. Benchmark figures are Anthropic's own.",
+  "Claude Code, API, AWS, Google Cloud and Microsoft Foundry, 21 Dec 2026",
+  "Sonnet 5.6 free default; Opus 5.6 on paid plans, 21 Dec 2026",
+  "",
+  "https://www.anthropic.com/news/claude-opus-5-6|https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/|https://www.xda-developers.com/anthropic-releases-claude-opus-56-and-sonnet-56-with-big-enhancements-to-simulations/",
+  "tool"
  ]
 ]
