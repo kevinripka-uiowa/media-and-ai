@@ -451,10 +451,20 @@
         "name": "Google Flow",
         "maker": "Google",
         "url": "https://flow.google.com",
-        "what": "Google's AI filmmaking studio: build scenes from reference images (ingredients), extend shots, and edit with an agent.",
-        "good_for": "Keeping a character or product the same across shots; storyboards and previs; short explainers with narration, motion graphics, and music; exporting 16:9, 9:16, and 1:1 versions for social.",
-        "new": "Redesign with Nano Banana images built in (February); Gemini Omni video, a Flow Agent, and custom tools you describe in plain language (May); a new agent that plans, generates, scores, and edits videos up to 60 seconds (December, AI Ultra early access). Whisk and other Google Labs tools folded into Flow.",
-        "price": "Image generation is free; Omni and Veo video need Google AI Plus, Pro, or Ultra credits.",
+        "what": "Google's AI studio for images and video. It started in 2025 as a filmmaking tool, and in 2026 it became a place to make and edit still images too, with a layer-based image editor alongside the video tools.",
+        "good_for": "For design: product shots, graphics, and social images; splitting a flat image into layers; changing the text, type, and colors in an image; transparent PNGs and SVGs to finish in another program. For video: keeping a character or product the same across shots; storyboards and previs; short explainers with narration, motion graphics, and music; exporting 16:9, 9:16, and 1:1 versions for social.",
+        "new": "Redesign with Nano Banana images built in, taking over from Whisk and ImageFX (February); Gemini Omni video, a Flow Agent, and custom tools you describe in plain language (May); Nano Banana 3 with a new image editor, style packs, and eight image tools for jobs like layers and SVGs (December); a new agent that plans, generates, scores, and edits videos up to 60 seconds (December, AI Ultra early access).",
+        "price": "Image generation is free, with daily limits; the more advanced image editing needs Google AI Pro or Ultra. Omni and Veo video need Google AI Plus, Pro, or Ultra credits.",
+        "sources": [
+          {
+            "title": "Google, February 2026",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/flow-updates-february-2026/"
+          },
+          {
+            "title": "Google, December 2026",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/"
+          }
+        ],
         "experiment": true,
         "tags": [
           "agent",
