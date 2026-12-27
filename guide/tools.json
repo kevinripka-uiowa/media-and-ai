@@ -11,7 +11,7 @@
         "url": "https://chatgpt.com",
         "what": "OpenAI's assistant, with apps for Mac and Windows.",
         "good_for": "Images with readable text (posters, infographics), with GIF and SVG output; scripts and copy; transcripts and summaries of uploaded audio and video; agents that do on-screen tasks.",
-        "new": "GPT-6 models; ChatGPT Images 2.5 and 2.6 (sketch-to-image, saved reference images, detail kept across edits); it can now watch and listen to uploaded video and audio; GPT-Live replaced the old voice modes. No video generation since Sora closed. The desktop app now includes Work and Codex (see Agent and coding apps). In December, the Chat and Work tabs merged into one conversation, and GPT-Live-1.2 became the voice model, which can see through your camera while it talks.",
+        "new": "GPT-6 models; ChatGPT Images 2.5 and 2.6 (sketch-to-image, saved reference images, detail kept across edits); it can now watch and listen to uploaded video and audio; GPT-Live replaced the old voice modes. No video generation since Sora closed. The desktop app now includes Work and Codex (see Agent and coding apps). In December, the Chat and Work tabs merged into one conversation, and GPT-Live-1.2 became the voice model, which can see through your camera while it talks. Sound generation (December 23) makes sound effects, ambience, instrumental music, and narration for a project from a text prompt, on paid plans; it doesn't make songs with singing or clone voices.",
         "price": "Free and Go tiers; Plus, Pro, and Business plans.",
         "sources": [
           {
@@ -21,6 +21,10 @@
           {
             "title": "OpenAI, December 2026",
             "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+          },
+          {
+            "title": "OpenAI Help Center, December 2026",
+            "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
           }
         ],
         "tags": [
@@ -178,12 +182,16 @@
         "url": "https://antigravity.google",
         "what": "Google's agent-first development app, with a desktop app, a command-line tool, and an SDK.",
         "good_for": "Prototyping interactive pieces with several agents working in parallel; taking a prototype from AI Studio or a design from Stitch and building it out.",
-        "new": "Antigravity 2.0 (May) became a standalone agent app with scheduled background tasks and voice commands, and its CLI replaced Gemini CLI.",
+        "new": "Antigravity 2.0 (May) became a standalone agent app with scheduled background tasks and voice commands, and its CLI replaced Gemini CLI. iPhone, iPad, and Android apps (December) start and check on agents from a phone, including on free accounts; not in the EEA, UK, or Switzerland.",
         "price": "Usage comes with Google AI Pro or Ultra.",
         "sources": [
           {
             "title": "TechCrunch, May 2026",
             "url": "https://techcrunch.com/2026/05/19/google-launches-antigravity-2-0-with-an-updated-desktop-app-and-cli-tool/"
+          },
+          {
+            "title": "TestingCatalog, December 2026",
+            "url": "https://www.testingcatalog.com/google-launches-native-antigravity-app-on-android-and-ios/"
           }
         ],
         "tags": [
@@ -196,7 +204,7 @@
         "url": "https://openai.com/codex",
         "what": "OpenAI's desktop app now combines chat, Work (an agent that makes documents, slides, sheets, and web apps from your files), and Codex (the coding agent).",
         "good_for": "Codex builds interactive pages and scripts and can operate other desktop apps through computer use; Work assembles pitch decks and reports from connected files.",
-        "new": "Codex gained background computer use, plugins, an in-app browser, and scheduled tasks (April). The Codex app merged into the new ChatGPT desktop app (July). Skydive (December) controls your computer from voice or typed instructions and can draw on screen to show you where to click; Pro and Business Premium only, not in the EU, UK, or Switzerland.",
+        "new": "Codex gained background computer use, plugins, an in-app browser, and scheduled tasks (April). The Codex app merged into the new ChatGPT desktop app (July). Skydive (December) controls your computer from voice or typed instructions and can draw on screen to show you where to click; Pro and Business Premium only, not in the EU, UK, or Switzerland. Support for Intel-based Macs ends January 15, 2027; the app will stay installed but won't be supported.",
         "price": "On every plan, including Free; heavier use needs Plus or Pro.",
         "sources": [
           {
@@ -210,6 +218,10 @@
           {
             "title": "OpenAI, December 2026",
             "url": "https://openai.com/index/meet-skydive/"
+          },
+          {
+            "title": "9to5Mac, December 2026",
+            "url": "https://9to5mac.com/2026/12/23/openai-is-dropping-intel-mac-support-for-chatgpt-and-codex-next-month/"
           }
         ],
         "tags": [
@@ -250,11 +262,15 @@
         "maker": "Cognition",
         "url": "https://devin.ai",
         "what": "A code editor with a command center for coding agents.",
-        "new": "Renamed from Windsurf in June.",
+        "new": "Renamed from Windsurf in June. Devin came to iPhone and iPad in December, with an Android app in open testing.",
         "sources": [
           {
             "title": "Cognition, June 2026",
             "url": "https://devin.ai/blog/windsurf-is-now-devin-desktop"
+          },
+          {
+            "title": "TechCrunch, December 2026",
+            "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
           }
         ],
         "tags": [
@@ -636,12 +652,16 @@
         "url": "https://www.descript.com",
         "what": "Edit audio and video by editing the transcript.",
         "good_for": "Podcasts and interviews: cutting by text, Studio Sound cleanup, captions, translation. Underlord, its agent, makes edits for you and lets you pick the model.",
-        "new": "Underlord Skills (saved, reusable edits), an automatic review after each edit, and a Descript API and MCP connector.",
+        "new": "Underlord Skills (saved, reusable edits), an automatic review after each edit, and a Descript API and MCP connector. You can open and edit a Descript project inside ChatGPT (December): cut by transcript, add captions, and publish.",
         "price": "Free tier; paid plans.",
         "sources": [
           {
             "title": "Descript, October 2026",
             "url": "https://www.descript.com/blog/article/descript-updates-oct-2026"
+          },
+          {
+            "title": "Descript changelog, December 2026",
+            "url": "https://www.descript.com/changelog"
           }
         ],
         "tags": [
@@ -811,7 +831,7 @@
         "url": "https://lmstudio.ai",
         "what": "A free desktop app for downloading and chatting with open text models (Qwen, Gemma, Mistral, DeepSeek, and others) on your own computer.",
         "good_for": "Working with sensitive material, like unpublished interviews or student work, that shouldn't leave your machine; trying open models side by side with a familiar chat window; working offline.",
-        "new": "Version 0.4 (January) added a command-line tool and handling several requests at once; LM Link (February) lets you use models running on another computer as if they were local; an iPhone and iPad app, Locally.",
+        "new": "Version 0.4 (January) added a command-line tool and handling several requests at once; LM Link (February) lets you use models running on another computer as if they were local; an iPhone and iPad app, Locally. Bionic for iOS (December) is an iPhone and iPad app that chats with models on the phone, on your own computer, or in the cloud, and runs agents on your computer remotely.",
         "price": "Free. Speed depends on your computer's memory and graphics card.",
         "sources": [
           {
@@ -821,6 +841,10 @@
           {
             "title": "LM Studio changelog",
             "url": "https://lmstudio.ai/changelog"
+          },
+          {
+            "title": "LM Studio, December 2026",
+            "url": "https://lmstudio.ai/blog/bionic-ios"
           }
         ],
         "tags": [
