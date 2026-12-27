@@ -246,18 +246,22 @@
         ]
       },
       {
-        "name": "FLUX 3 Image",
+        "name": "FLUX 3.1 Image",
         "maker": "Black Forest Labs",
-        "released": "October 2026",
+        "released": "December 2026",
         "status": "flagship",
-        "url": "https://bfl.ai",
-        "good_for": "Layout control (draw boxes where things go) and brand or character consistency with up to 10 reference images; pixel-level edits; 4K.",
-        "new": "Replaces FLUX.2. FLUX.1 Kontext (2025), the first FLUX editing model, is still widely hosted.",
-        "where": "BFL API, Krea, Adobe Firefly, Magnific, fal, Replicate, ComfyUI.",
+        "url": "https://bfl.ai/blog/flux-3-1",
+        "good_for": "Changing one part of an image and leaving the rest alone: brush over an area and describe the edit. Also layout control (draw boxes where things go), exact colors by hex code, and keeping a person or product consistent across several reference images.",
+        "new": "Replaces FLUX 3 Image (October). Black Forest Labs says it makes a 1-megapixel image in about 3 seconds and goes up to 16 megapixels. FLUX 3.1 Video (December) makes video with sound from images, clips, and audio you supply. FLUX.1 Kontext (2025), the first FLUX editing model, is still widely hosted.",
+        "where": "Black Forest Labs' website and API. Other tools, such as Krea, Adobe Firefly, and Magnific, may still offer FLUX 3.",
         "sources": [
           {
-            "title": "VentureBeat on FLUX 3",
-            "url": "https://venturebeat.com/ai/black-forest-labs-launches-flux-3-capable-of-generating-images-and-20-second-video-with-audio-but-in-limited-release-to-start"
+            "title": "Black Forest Labs, December 2026",
+            "url": "https://bfl.ai/blog/flux-3-1"
+          },
+          {
+            "title": "Black Forest Labs on FLUX 3.1 Video, December 2026",
+            "url": "https://bfl.ai/blog/flux-3-1-video"
           }
         ]
       },
@@ -881,19 +885,24 @@
     "intro": "Models that make 3D objects or spaces you can move through. Early, but useful for previsualization, virtual sets, and AR props.",
     "items": [
       {
-        "name": "Marble 1.1",
+        "name": "Atlas",
         "maker": "World Labs",
-        "released": "April 2026",
+        "released": "September 2026 (open to everyone in November)",
         "status": "lesser known",
-        "url": "https://www.worldlabs.ai",
-        "good_for": "Persistent 3D worlds from a prompt, photo, or video that you can export (as Gaussian splats or meshes) and edit; previs and virtual sets.",
-        "new": "Better lighting and scale, fewer artifacts.",
+        "url": "https://www.worldlabs.ai/atlas",
+        "good_for": "Turning photos or generated images into 3D scenes you can move a camera through, then exporting video or a mesh for games, previs, and virtual sets. You can also block out a scene with simple shapes first.",
+        "new": "Replaces Marble, which closes January 8, 2027. It makes up to a minute of 1440p video along a camera path you set, and it can relight scenes and connect to Blender.",
         "sources": [
           {
-            "title": "World Labs release notes",
-            "url": "https://docs.worldlabs.ai/marble/release-notes.md"
+            "title": "World Labs, September 2026",
+            "url": "https://www.worldlabs.ai/blog/atlas"
+          },
+          {
+            "title": "Radiance Fields, November 2026",
+            "url": "https://radiancefields.com/world-labs-will-discontinue-marble-on-january-8-2027"
           }
-        ]
+        ],
+        "where": "atlas.worldlabs.ai and API. It needs its own account; Marble accounts, worlds, and credits don't carry over."
       },
       {
         "name": "Genie 4 (in Project Genie)",

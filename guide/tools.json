@@ -1048,6 +1048,17 @@
         "name": "Claude Design → Claude",
         "maker": "Anthropic",
         "what": "In December 2026, Claude Design moved into regular Claude chats and its separate site closed. Chats and comments from the old site can't be opened, and old projects will be deleted later."
+      },
+      {
+        "name": "Marble → Atlas",
+        "maker": "World Labs",
+        "what": "Marble closes January 8, 2027, and Atlas replaces it. Download any Marble worlds you want to keep before then; all account content is deleted after February 28, 2027.",
+        "sources": [
+          {
+            "title": "World Labs",
+            "url": "https://docs.worldlabs.ai/discontinuation"
+          }
+        ]
       }
     ]
   }
