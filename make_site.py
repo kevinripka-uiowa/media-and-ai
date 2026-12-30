@@ -44,7 +44,13 @@ def site_header(current):
     return f"""<header class="site-top">
   <a class="name" href="{SITE}/">Kevin Ripka</a>
   <nav aria-label="Main">
-    <a href="{SITE}/ai/">AI in Media Education</a>
+    <div class="dd first">
+      <button type="button" class="dd-btn" aria-expanded="false" aria-controls="nav-ai">AI in Media Education</button>
+      <div class="dd-menu" id="nav-ai">
+        <a href="{SITE}/ai/">The framework</a>
+        <a href="{SITE}/ai/design/">Learning design with AI</a>
+      </div>
+    </div>
     <a href="{SITE}/teaching/">Teaching</a>
     <a href="{SITE}/work/">Work</a>
     <a href="{SITE}/about/">About</a>
@@ -103,22 +109,23 @@ SITE_SCRIPT = """<script>
   }, true);
   matchMedia('(max-width: 760px)').addEventListener('change', function (m) { if (!m.matches) set(false); });
 })();
-// "AI & Media Updates" dropdown: opens on click, closes on Escape or a click elsewhere.
-// In the phone menu it always stays open.
+// Dropdowns: open on click, close on Escape or a click elsewhere.
+// In the phone menu they always stay open.
 (function () {
-  var dd = document.querySelector('.site-top .dd');
-  if (!dd) return;
-  var b = dd.querySelector('.dd-btn'), phone = matchMedia('(max-width: 760px)');
+  var phone = matchMedia('(max-width: 760px)');
   document.documentElement.classList.add('dd-js');
-  function set(open) { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open || phone.matches)); }
-  set(false);
-  phone.addEventListener('change', function () { set(false); });
-  b.addEventListener('click', function () { if (!phone.matches) set(!dd.classList.contains('open')); });
-  dd.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); }
-  }, true);
-  dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) set(false); });
-  document.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
+  document.querySelectorAll('.site-top .dd').forEach(function (dd) {
+    var b = dd.querySelector('.dd-btn');
+    function set(open) { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open || phone.matches)); }
+    set(false);
+    phone.addEventListener('change', function () { set(false); });
+    b.addEventListener('click', function () { if (!phone.matches) set(!dd.classList.contains('open')); });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); }
+    }, true);
+    dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
+  });
 })();
 </script>"""
 
@@ -186,15 +193,18 @@ body{-webkit-font-smoothing:antialiased}
 .dd-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .dd-menu{display:none;position:absolute;z-index:40;top:100%;right:-16px;margin-top:10px;min-width:max-content;flex-direction:column;background:#fff;border:1px solid #111;padding:6px 0}
 .dd-menu a{padding:7px 16px}
+.dd.first .dd-menu{right:auto;left:-16px}
 .dd.open .dd-menu,html:not(.dd-js) .dd:hover .dd-menu,html:not(.dd-js) .dd:focus-within .dd-menu{display:flex}
 @media (max-width:760px){
   .has-menu .site-top nav .dd{border-top:1px solid #111;border-bottom:1px solid #111}
+  .has-menu .site-top nav .dd.first{border-bottom:0}
   .has-menu .site-top nav .dd-btn{display:block;width:100%;text-align:left;padding:14px 0 18px;font-weight:700;letter-spacing:-.035em;cursor:default;color:inherit}
   .has-menu .site-top nav .dd-btn::after{display:none}
   .has-menu .site-top nav .dd-menu{display:flex;position:static;margin:0 0 14px;border:0;padding:0 0 0 .6em;font-size:.6em;background:none}
   .has-menu .site-top nav .dd-menu a{border-top:0;padding:8px 0}
   .has-menu .site-top nav .dd-menu a:last-child{border-bottom:0}
   .menu-open .site-top nav .dd{animation:menuRiso .4s steps(4) both;animation-delay:.16s}
+  .menu-open .site-top nav .dd.first{animation-delay:0s}
 }
 @keyframes menuRiso{
   0%{text-shadow:.06em 0 var(--red),-.06em 0 var(--blue);transform:translateX(-.04em)}
